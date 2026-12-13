@@ -1,16 +1,35 @@
 # Strategy Is Criteria
 
-[English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
+[한국어](README.md) | [English](README.en.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-Indiquez à votre agent IA quelle décision vous devez prendre et dans quel délai. Avec Strategy Is Criteria, il vous propose une prochaine étape, explique son choix et précise ce qui pourrait le faire changer d’avis.
+Strategy Is Criteria est une compétence pour agents IA qui vous aide à décider quoi faire et quels faits vérifier. L’agent choisit la méthode d’analyse. Après avoir [configuré votre agent](#agents-compatibles), collez cette question dans une nouvelle conversation.
 
-[Téléchargez le ZIP](https://github.com/strategycriteria-ai/strategy_criteria/archive/refs/heads/main.zip) sans vous connecter à GitHub. Décompressez-le et renommez le dossier `strategy_criteria-main` en `strategy-is-criteria`.
+**Question à copier (cas fictif)**
 
-**Choisissez un seul outil**
+```text
+Utilise Strategy Is Criteria.
+Dois-je signer le bail de mon
+deuxième café ? Je ne signerai que
+si les 90 cafés prévus par jour
+suffisent à couvrir mes frais.
 
-- [Claude](docs/installation.md#claude-hosted) · Recompressez le dossier au format ZIP, puis importez l’archive via **Plugins → Add → Upload plugin**.
-- [Cursor](docs/installation.md#cursor) · Placez le dossier `strategy-is-criteria` dans `.cursor/skills/` à la racine de votre projet.
-- [ChatGPT](docs/installation.md#chatgpt) · Si l’option est activée, sélectionnez **Plugins → Skills → Add → Upload**.
+Ouverture : 25 jours par mois.
+Frais fixes : 6 000 000 KRW par mois.
+Prix du café : 5 000 KRW.
+Ingrédients et emballage par café :
+2 000 ou 2 500 KRW. Le fournisseur
+confirmera son prix d’ici vendredi.
+Réponds brièvement dès maintenant.
+```
+
+**Exemple de réponse · Attendez le devis avant de signer.**
+
+| Coût par tasse | Minimum par jour | À 90 tasses |
+|---|---:|---:|
+| 2 000 KRW | 80 | +10 tasses |
+| 2 500 KRW | 96 | −6 tasses |
+
+**Vendredi**, demandez le devis au fournisseur. S’il confirme un coût de 2 000 KRW par tasse, vous pourrez à nouveau envisager de signer.
 
 [Installation et agents compatibles](#agents-compatibles) · [Essayer l’exemple](#démarrage-rapide) · [Autres exemples](#autres-exemples) · [Le livre](#le-livre)
 
@@ -78,7 +97,7 @@ L’agent peut recommander d’**aller de l’avant**, d’**attendre** ou de **
 
 ## Autres exemples
 
-Ces trois cas sont fictifs. Cliquez sur une question, copiez le message et remplacez les chiffres par les vôtres.
+Ces trois cas sont fictifs. Cliquez sur la question qui vous intéresse. Pour le café, reprenez la conversation du [premier exemple](#strategy-is-criteria).
 
 <details>
 <summary>Avant d’investir : le chiffre d’affaires a augmenté de 20 %. Qu’en est-il si on exclut le premier client ?</summary>
@@ -106,17 +125,13 @@ Ces trois cas sont fictifs. Cliquez sur une question, copiez le message et rempl
 </details>
 
 <details>
-<summary>Vendre 90 cafés par jour suffira-t-il à couvrir les frais d’un deuxième établissement ?</summary>
+<summary>Deuxième café : que change le devis reçu vendredi ?</summary>
 
-> Utilise Strategy Is Criteria. Ouvrir un deuxième café ajouterait 6 000 000 KRW de charges fixes par mois. Chaque tasse se vend 5 000 KRW et son coût variable est de 2 000 KRW. Nous prévoyons d’ouvrir 25 jours par mois et de vendre 90 tasses par jour. Combien faut-il en vendre pour couvrir les frais ? Et si le coût variable passe à 2 500 KRW ?
+> Le fournisseur m’a confirmé vendredi que les ingrédients et l’emballage coûtent 2 500 KRW par tasse. Le reste ne change pas. Si je vends 90 cafés par jour, combien me manquera-t-il par mois pour couvrir mes frais ? Réponds maintenant.
 
-**Exemple de réponse**
+**Il vous manquera 375 000 KRW par mois.** Il reste 2 500 KRW par tasse. À 90 cafés par jour pendant 25 jours, cela représente 5 625 000 KRW pour couvrir 6 000 000 KRW de frais fixes.
 
-**À 90 tasses par jour, vous ne couvrez vos frais que dans le premier cas.** Avec un coût variable de 2 000 KRW, il faut vendre 80 tasses par jour. S’il passe à 2 500 KRW, il en faut 96.
-
-**Méthode.** Pour calculer le seuil de rentabilité (F077), soustrayez le coût variable du prix de vente d’une tasse. Divisez les charges fixes mensuelles par cette marge, puis par les 25 jours d’ouverture.
-
-**À vérifier.** Demandez un devis à jour au fournisseur pour confirmer le coût par tasse.
+**Méthode.** Avec le prix confirmé, le seuil de rentabilité (F077) est de 96 cafés par jour. Il manque donc 6 cafés × 2 500 KRW × 25 jours, soit 375 000 KRW par mois.
 
 </details>
 
@@ -136,6 +151,14 @@ Ces trois cas sont fictifs. Cliquez sur une question, copiez le message et rempl
 </details>
 
 ## Agents compatibles
+
+[Téléchargez le ZIP](https://github.com/strategycriteria-ai/strategy_criteria/archive/refs/heads/main.zip) sans vous connecter à GitHub. Décompressez-le et renommez le dossier `strategy_criteria-main` en `strategy-is-criteria`.
+
+**Choisissez un seul outil**
+
+- [Claude](docs/installation.md#claude-hosted) · Recompressez le dossier au format ZIP, puis importez l’archive via **Plugins → Add → Upload plugin**.
+- [Cursor](docs/installation.md#cursor) · Placez le dossier `strategy-is-criteria` dans `.cursor/skills/` à la racine de votre projet.
+- [ChatGPT](docs/installation.md#chatgpt) · Si l’option est activée, sélectionnez **Plugins → Skills → Add → Upload**.
 
 **Vous utilisez Grok Bot ou Muse (Meta) ?** Rien à installer sur votre appareil. Joignez `strategy-is-criteria.txt` à la conversation. Si vous n’avez que le ZIP, décompressez-le et [préparez la pièce jointe](docs/installation.md#chat-file) à partir du dossier obtenu.
 
@@ -178,7 +201,7 @@ OpenClaw · `openclaw skills check` · [Configurer `OPENCLAW_STATE_DIR`](docs/in
 
 Dans *CRITERIA: 비즈니스 판단의 기준* (« Les critères de décision en entreprise »), Joonmo Park et Eungang Choi présentent les 100 méthodes d’analyse qu’utilise Strategy Is Criteria. Vous pouvez utiliser l’outil sans acheter le livre.
 
-Dans l’[exemple du café](#autres-exemples), l’une de ces méthodes, le calcul du seuil de rentabilité, permet de savoir si vendre 90 tasses par jour suffit. À 2 000 KRW de coût variable par tasse, vous couvrez vos frais dès 80 tasses par jour. Si ce coût passe à 2 500 KRW, il faut en vendre 96. Les 90 tasses prévues ne suffisent plus.
+Dans l’[exemple du café](#strategy-is-criteria), l’une de ces méthodes, le calcul du seuil de rentabilité, permet de savoir si vendre 90 tasses par jour suffit. À 2 000 KRW de coût variable par tasse, vous couvrez vos frais dès 80 tasses par jour. Si ce coût passe à 2 500 KRW, il faut en vendre 96. Les 90 tasses prévues ne suffisent plus.
 
 ## Six étapes de décision et six domaines d’analyse
 

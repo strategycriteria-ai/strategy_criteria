@@ -40,7 +40,7 @@ For another tool, see [platform setup](#platform-setup).
 
 > Find F077 in the attached file. What is its title, and which printed pages does it cite? If you cannot find the entry, say so.
 
-The entry is **BEP, pages 172–173**. This checks that the agent can read one framework, not that it has saved the whole file. If the entry is missing, reattach the file or send `references/domain-5-finance-investment.md` separately. Then try a [sample question](../README.md#more-examples).
+The entry is **BEP, pages 172–173**. This checks that the agent can read one framework, not that it has saved the whole file. If the entry is missing, reattach the file or send `references/domain-5-finance-investment.md` separately. Then try a [sample question](../README.en.md#strategy-is-criteria).
 
 ## Shared checkout
 
@@ -158,7 +158,7 @@ committed to pay. We have six weeks to test a new market and need a partner
 to sell there. Should we launch now? Answer with what we know.
 ```
 
-Compare the reply with the [fictional example](../README.md#quick-start). See [Codex Skills](https://developers.openai.com/codex/skills/) for more setup options.
+Compare the reply with the [fictional example](../README.en.md#quick-start). See [Codex Skills](https://developers.openai.com/codex/skills/) for more setup options.
 
 ### Gemini CLI
 
@@ -220,7 +220,7 @@ See [Hermes Agent Skills](https://hermes-agent.nousresearch.com/docs/user-guide/
 
 ### Grok Bot
 
-1. In a direct chat with your Bot, [attach the file](https://docs.grok.com/grok-bot/files-and-results). Run the [file check](#chat-file), then ask a question: “Use the attached Strategy Is Criteria guide. Would 90 cups a day cover the costs in this café example?” Include the [figures](../README.md#more-examples).
+1. In a direct chat with your Bot, [attach the file](https://docs.grok.com/grok-bot/files-and-results). Run the [file check](#chat-file), then paste the [café question and figures](../README.en.md#strategy-is-criteria).
 2. If the process works, you can ask: “Save this analysis workflow as a private skill called `strategy-is-criteria`. When the reference file is missing, ask me for it.” Skip this step for one-time use.
 3. Ask the Bot to use `strategy-is-criteria` by name. A saved workflow may still need the attachment. If the Bot can’t find the skill, look under **Connect apps → connected count → Private skills**. Private skills can be available to your other Bots. See [Grok Bot skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations).
 
@@ -301,4 +301,4 @@ If the skill is missing, first check the folder depth. A common ZIP mistake is `
 2. Start a new session and use the check in the [platform table](#platform-setup). Restart the agent if it still shows an older version.
 3. Check that your agent is allowed to load skills in this workspace. For Claude Code or Hermes, check the link or directory setting above.
 
-Return to the [README](../README.md), read the [two-turn walkthrough](use-case-market-entry.md), or see the [maintenance contract](maintaining.md).
+Return to the [README](../README.en.md), read the [two-turn walkthrough](use-case-market-entry.md), or see the [maintenance contract](maintaining.md).

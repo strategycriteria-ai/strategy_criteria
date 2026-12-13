@@ -1,16 +1,34 @@
 # Strategy Is Criteria
 
-[English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
+[한국어](README.md) | [English](README.en.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-Cuéntale a tu agente de IA qué tienes que decidir y para cuándo. Con Strategy Is Criteria, te dirá qué paso dar a continuación, por qué y qué podría cambiar su recomendación.
+Strategy Is Criteria es una habilidad para agentes de IA que te ayuda a decidir qué hacer y qué datos comprobar. El agente elige el método de análisis. Tras [configurar tu agente](#agentes-compatibles), pega esta pregunta en un chat nuevo.
 
-[Descarga el ZIP](https://github.com/strategycriteria-ai/strategy_criteria/archive/refs/heads/main.zip) sin iniciar sesión en GitHub. Descomprímelo y cambia el nombre de la carpeta `strategy_criteria-main` a `strategy-is-criteria`.
+**Pregunta para copiar (caso ficticio)**
 
-**Elige una sola herramienta**
+```text
+Usa Strategy Is Criteria.
+¿Alquilo un segundo local?
+Solo firmaré si cubro los costes
+con los 90 cafés diarios que preveo.
 
-- [Claude](docs/installation.md#claude-hosted) · Vuelve a comprimir la carpeta en formato ZIP y súbela desde **Plugins → Add → Upload plugin**.
-- [Cursor](docs/installation.md#cursor) · Coloca la carpeta `strategy-is-criteria` en `.cursor/skills/` dentro de tu proyecto.
-- [ChatGPT](docs/installation.md#chatgpt) · Si tienes la opción habilitada, ve a **Plugins → Skills → Add → Upload**.
+Abriré 25 días al mes. Costes fijos:
+6 000 000 KRW al mes.
+Precio por café: 5 000 KRW.
+Ingredientes y envase por café:
+2 000 o 2 500 KRW. El proveedor
+lo confirmará el viernes.
+Dame una respuesta breve ahora.
+```
+
+**Respuesta de ejemplo · Espera a recibir el presupuesto antes de firmar.**
+
+| Coste por café | Mínimo diario | Con 90 cafés |
+|---|---:|---:|
+| 2 000 KRW | 80 | +10 cafés |
+| 2 500 KRW | 96 | −6 cafés |
+
+**El viernes**, pide el presupuesto al proveedor. Si confirma un coste de 2 000 KRW por café, vuelve a plantearte la firma.
 
 [Instalación y agentes compatibles](#agentes-compatibles) · [Probar el ejemplo](#inicio-rápido) · [Más ejemplos](#más-ejemplos) · [El libro](#el-libro)
 
@@ -78,7 +96,7 @@ La recomendación puede ser **seguir adelante**, **esperar** o **descartar la pr
 
 ## Más ejemplos
 
-Los tres casos son ficticios. Haz clic en una pregunta, copia el mensaje y cambia las cifras por las tuyas.
+Los tres casos son ficticios. Despliega la pregunta que te interese. Para la cafetería, sigue en el chat del [primer ejemplo](#strategy-is-criteria).
 
 <details>
 <summary>Antes de invertir: las ventas crecieron un 20 %. ¿También crecieron si excluimos al cliente principal?</summary>
@@ -106,17 +124,13 @@ Los tres casos son ficticios. Haz clic en una pregunta, copia el mensaje y cambi
 </details>
 
 <details>
-<summary>¿Basta con vender 90 cafés al día para cubrir los costes de un segundo local?</summary>
+<summary>Segunda cafetería: ¿qué cambia al llegar el presupuesto del viernes?</summary>
 
-> Usa Strategy Is Criteria. Abrir una segunda cafetería supondría 6 000 000 KRW más de costes fijos al mes. Cada café se vende a 5 000 KRW y tiene un coste variable de 2 000 KRW. Abriremos 25 días al mes y esperamos vender 90 cafés al día. ¿Cuántos necesitamos vender para cubrir los costes? ¿Y si el coste variable sube a 2 500 KRW?
+> El proveedor me ha confirmado este viernes que los ingredientes y el envase cuestan 2 500 KRW por café. Lo demás no cambia. Si vendo 90 cafés al día, ¿cuánto me faltará al mes para cubrir los costes? Respóndeme ahora.
 
-**Respuesta de ejemplo**
+**Te faltarán 375 000 KRW al mes.** Cada café deja 2 500 KRW. A 90 cafés al día durante 25 días, te quedarán 5 625 000 KRW para cubrir los 6 000 000 KRW de costes fijos.
 
-**Con 90 cafés al día cubres los costes solo en el primer caso.** Con un coste variable de 2 000 KRW necesitas vender 80 cafés al día. Si sube a 2 500 KRW, necesitas vender 96.
-
-**Método.** Para calcular el punto de equilibrio (F077), divide los costes fijos mensuales entre lo que deja cada café tras descontar el coste variable. Divide el resultado entre los 25 días de apertura.
-
-**Qué comprobar.** Pide al proveedor un presupuesto actualizado para confirmar el coste por café.
+**Método.** Con el precio confirmado, el punto de equilibrio (F077) es de 96 cafés al día. Faltan 6 cafés diarios × 2 500 KRW × 25 días = 375 000 KRW al mes.
 
 </details>
 
@@ -136,6 +150,14 @@ Los tres casos son ficticios. Haz clic en una pregunta, copia el mensaje y cambi
 </details>
 
 ## Agentes compatibles
+
+[Descarga el ZIP](https://github.com/strategycriteria-ai/strategy_criteria/archive/refs/heads/main.zip) sin iniciar sesión en GitHub. Descomprímelo y cambia el nombre de la carpeta `strategy_criteria-main` a `strategy-is-criteria`.
+
+**Elige una sola herramienta**
+
+- [Claude](docs/installation.md#claude-hosted) · Vuelve a comprimir la carpeta en formato ZIP y súbela desde **Plugins → Add → Upload plugin**.
+- [Cursor](docs/installation.md#cursor) · Coloca la carpeta `strategy-is-criteria` en `.cursor/skills/` dentro de tu proyecto.
+- [ChatGPT](docs/installation.md#chatgpt) · Si tienes la opción habilitada, ve a **Plugins → Skills → Add → Upload**.
 
 **¿Usas Grok Bot o Muse (Meta)?** No necesitas instalar nada en tu equipo. Adjunta `strategy-is-criteria.txt` al chat. Si solo tienes el ZIP, descomprímelo y [prepara el archivo adjunto](docs/installation.md#chat-file) con el contenido de la carpeta.
 
@@ -178,7 +200,7 @@ OpenClaw · `openclaw skills check` · [Configurar `OPENCLAW_STATE_DIR`](docs/in
 
 En *CRITERIA: 비즈니스 판단의 기준* («Criterios para tomar decisiones empresariales»), Joonmo Park y Eungang Choi presentan los 100 métodos de análisis que utiliza Strategy Is Criteria. No necesitas comprar el libro para usar la herramienta.
 
-En el [ejemplo de la cafetería](#más-ejemplos), uno de esos métodos, el cálculo del punto de equilibrio, permite saber si basta con vender 90 cafés al día. Con un coste variable de 2 000 KRW por café, cubres los costes a partir de 80. Si el coste sube a 2 500 KRW, necesitas vender 96 al día y los 90 previstos ya no bastan.
+En el [ejemplo de la cafetería](#strategy-is-criteria), uno de esos métodos, el cálculo del punto de equilibrio, permite saber si basta con vender 90 cafés al día. Con un coste variable de 2 000 KRW por café, cubres los costes a partir de 80. Si el coste sube a 2 500 KRW, necesitas vender 96 al día y los 90 previstos ya no bastan.
 
 ## Seis etapas de decisión y seis áreas de análisis
 

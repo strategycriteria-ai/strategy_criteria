@@ -1,18 +1,31 @@
 # Strategy Is Criteria
 
-[English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
+[한국어](README.md) | [English](README.en.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-告诉 AI 智能体你要做什么决定、最迟什么时候要定下来。Strategy Is Criteria 会建议你下一步怎么做，解释原因，并说明什么情况会让它改变建议。
+Strategy Is Criteria 是一项帮助你做决策的 AI 技能。它会告诉你下一步怎么做、哪些信息还需核实。你不用自己选分析框架。[设置好智能体](#支持的智能体)后，新建对话，粘贴下面的问题。
 
-[下载 ZIP 压缩包](https://github.com/strategycriteria-ai/strategy_criteria/archive/refs/heads/main.zip)，无需登录 GitHub。解压后，将文件夹 `strategy_criteria-main` 重命名为 `strategy-is-criteria`。
+**可复制的提问（虚构案例）**
 
-**按你用的工具选一种安装方式**
+```text
+请用 Strategy Is Criteria 分析。
+第二家咖啡店现在能签租约吗？
+预计每天卖 90 杯，保本才签。
+每月营业 25 天，
+固定成本每月 600 万韩元。
+每杯售价 5000 韩元，原料和包装
+每杯要花 2000 或 2500 韩元。
+供应商最迟周五会确认报价。
+请根据现有信息简短回答。
+```
 
-- [Claude](docs/installation.md#claude-hosted) · 将改名后的文件夹重新压缩为 ZIP，通过 **Plugins → Add → Upload plugin** 上传。
-- [Cursor](docs/installation.md#cursor) · 将 `strategy-is-criteria` 文件夹放入项目的 `.cursor/skills/` 目录。
-- [ChatGPT](docs/installation.md#chatgpt) · 如果已启用技能上传功能，依次选择 **Plugins → Skills → Add → Upload**。
+**回答示例：建议暂缓签约，等供应商确认报价。**
 
-[查看其他工具的用法](#支持的智能体)
+| 每杯成本 | 每天保本杯数 | 每天卖 90 杯 |
+|---|---:|---:|
+| 2000 韩元 | 80 | +10 杯 |
+| 2500 韩元 | 96 | −6 杯 |
+
+**周五**向供应商索取报价。如果确认每杯变动成本为 2000 韩元，再考虑签约。
 
 [安装技能](docs/installation.md) · [试用示例](#快速开始) · [看看建议为何改变](#为什么暂缓进入新市场) · [更多示例](#更多示例) · [查找你的智能体](#支持的智能体) · [关于本书](#关于本书)
 
@@ -79,7 +92,7 @@
 
 ## 更多示例
 
-以下案例均为虚构。点击问题展开示例，复制提问，把数字换成你的实际数据。
+以下案例均为虚构。点击问题查看示例。咖啡店的追问请接着[开头的对话](#strategy-is-criteria)继续。
 
 <details>
 <summary>投资前调研：公司营收增长了 20%，扣除第一大客户的销售额后还有增长吗？</summary>
@@ -105,15 +118,13 @@
 </details>
 
 <details>
-<summary>第二家咖啡店每天卖 90 杯，能保本吗？</summary>
+<summary>第二家咖啡店：周五拿到报价后，怎么算每月还差多少钱？</summary>
 
-> 开第二家店每月会增加 600 万韩元的固定成本。咖啡每杯卖 5000 韩元，每杯变动成本为 2000 韩元。每月营业 25 天，预计每天卖 90 杯。每天卖多少杯能保本？如果每杯变动成本涨到 2500 韩元呢？
+> 今天是周五，供应商确认每杯咖啡的原料和包装合计 2500 韩元。其他条件不变。每天卖 90 杯，每月还差多少钱才能保本？请直接回答。
 
-**示例回答：每天卖 90 杯，按目前的成本能保本，成本上涨后就不够了。** 目前每杯可用于分摊固定成本的金额是 3000 韩元，每天卖 80 杯就能保本。变动成本上涨后，每杯只剩 2500 韩元，每天要卖 96 杯。
+**每月还差 37.5 万韩元。** 扣除原料和包装费后，每杯还剩 2500 韩元。每天卖 90 杯，每月营业 25 天，就有 562.5 万韩元可以用来支付每月 600 万韩元的固定成本。
 
-请先向供应商确认最新报价，核实每杯的变动成本。
-
-**分析方法** · 盈亏平衡分析（F077）用每月固定成本除以每杯售价与变动成本之差，再除以每月营业天数，算出每天至少要卖多少杯。
+**分析方法** · 按供应商确认的价格，用盈亏平衡分析（F077）算出每天要卖 96 杯才能保本。每天少卖 6 杯，所以每月还差 6 × 2500 × 25 = 375000 韩元。
 
 </details>
 
@@ -131,6 +142,14 @@
 </details>
 
 ## 支持的智能体
+
+[下载 ZIP 压缩包](https://github.com/strategycriteria-ai/strategy_criteria/archive/refs/heads/main.zip)，无需登录 GitHub。解压后，将文件夹 `strategy_criteria-main` 重命名为 `strategy-is-criteria`。
+
+**按你用的工具选一种安装方式**
+
+- [Claude](docs/installation.md#claude-hosted) · 将改名后的文件夹重新压缩为 ZIP，通过 **Plugins → Add → Upload plugin** 上传。
+- [Cursor](docs/installation.md#cursor) · 将 `strategy-is-criteria` 文件夹放入项目的 `.cursor/skills/` 目录。
+- [ChatGPT](docs/installation.md#chatgpt) · 如果已启用技能上传功能，依次选择 **Plugins → Skills → Add → Upload**。
 
 **使用 Grok Bot 或 Muse（Meta）？** 无需在本地安装，直接在对话中上传 `strategy-is-criteria.txt` 即可。如果你手头只有 ZIP 压缩包，先解压，再用解压后的文件夹[制作附件](docs/installation.md#chat-file)。
 
@@ -173,7 +192,7 @@ OpenClaw · `openclaw skills check` · [自定义 `OPENCLAW_STATE_DIR`](docs/ins
 
 Strategy Is Criteria 采用的 100 种分析方法来自 Joonmo Park 和 Eungang Choi 合著的韩文书《CRITERIA: 비즈니스 판단의 기준》（书名意为“商业判断的标准”）。无需购买本书即可使用这项技能。
 
-[咖啡店的例子](#更多示例)用到的就是其中一种方法：盈亏平衡分析。每天卖 90 杯够不够？每杯变动成本为 2000 韩元时，每天卖 80 杯就能保本。如果每杯变动成本涨到 2500 韩元，每天就得卖 96 杯，原先预计的 90 杯就不够了。
+[咖啡店的例子](#strategy-is-criteria)用到的就是其中一种方法：盈亏平衡分析。每天卖 90 杯够不够？每杯变动成本为 2000 韩元时，每天卖 80 杯就能保本。如果每杯变动成本涨到 2500 韩元，每天就得卖 96 杯，原先预计的 90 杯就不够了。
 
 ## 六个决策阶段与六类分析框架
 

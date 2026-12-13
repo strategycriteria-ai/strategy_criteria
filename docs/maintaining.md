@@ -98,7 +98,7 @@ The unit suite copies the repository into temporary directories and mutates one 
 
 Human guidance has these entry points:
 
-- [`README.md`](../README.md): outcome, quick start, output format, compatibility, decision journey, and navigation.
+- [`README.md`](../README.md) (Korean) and [`README.en.md`](../README.en.md) (English): question, sample answer, setup, output formats and decision examples.
 - [`references/output-formats.md`](../references/output-formats.md): written report or slide deck, including Korean wording.
 - [`LICENSE`](../LICENSE) and [`NOTICE`](../NOTICE): project license, separate book rights and third-party credits.
 - [`docs/installation.md`](installation.md): platform setup, update, uninstall, and troubleshooting.
@@ -117,11 +117,13 @@ When documentation changes:
 
 ## Localized READMEs
 
-`README.md` is the semantic source for `README.ko.md`, `README.zh-CN.md`, `README.es.md`, and `README.fr.md`. Translate by meaning, with natural rhythm in each language; do not translate line by line.
+`README.md` is the Korean landing page and the source for `README.en.md`, `README.zh-CN.md`, `README.es.md`, and `README.fr.md`. Translate by meaning, with natural rhythm in each language; do not translate line by line.
+
+`README.ko.md` is a short link for people who bookmarked the previous Korean page. Keep Korean first in all five language selectors. Open each guide with a copyable café question, an answer comparing 80 and 96 cups to expected sales of 90, and the Friday quote check. Put setup instructions after the example, with a link near the top.
 
 Keep the book introduction and MIT license section in every language. Keep the language selector reciprocal and preserve commands, code blocks, paths, filenames, product names, tool IDs, URLs, and the source checksum exactly. Run the validator and unit suite, then review each language as prose; structural parity cannot judge fluency.
 
-Keep the framework selector and both Harborlight replies in [docs/images](images/). Each README uses its own language suffix (`en`, `ko`, `zh-CN`, `es`, or `fr`). The English README also reuses all three Korean images in a collapsible preview. Update the SVG labels, title, description, and Markdown alt text together. Check the images at phone and desktop widths.
+Keep the framework selector and both Harborlight replies in [docs/images](images/). Each README uses its own language suffix (`en`, `ko`, `zh-CN`, `es`, or `fr`). Update the SVG labels, title, description, and Markdown alt text together. Check the images at phone and desktop widths.
 
 The selector illustrates three alternatives from [the decision frameworks](../references/domain-6-problem-decision.md), not a required sequence. In [Harborlight](use-case-market-entry.md), the first review uses F090. The second checks new evidence against the existing deadline without adding another framework.
 
@@ -157,4 +159,4 @@ git rev-parse HEAD
 
 Verify that visibility is public, the default branch is `main`, and the remote SHA matches the local release commit.
 
-Return to the [README](../README.md), review [installation](installation.md), or replay the [two-turn story](use-case-market-entry.md).
+Return to the [README](../README.en.md), review [installation](installation.md), or replay the [two-turn story](use-case-market-entry.md).

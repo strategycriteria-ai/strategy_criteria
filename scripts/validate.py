@@ -11,11 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "SKILL.md"
 README = ROOT / "README.md"
-README_KO = ROOT / "README.ko.md"
+README_EN = ROOT / "README.en.md"
 README_ZH_CN = ROOT / "README.zh-CN.md"
 README_ES = ROOT / "README.es.md"
 README_FR = ROOT / "README.fr.md"
-LOCALIZED_READMES = (README, README_KO, README_ZH_CN, README_ES, README_FR)
+LOCALIZED_READMES = (README, README_EN, README_ZH_CN, README_ES, README_FR)
 LANGUAGE_TARGETS = tuple(path.name for path in LOCALIZED_READMES)
 INDEX = ROOT / "references/tool-index.md"
 OUTPUT_FORMATS = ROOT / "references/output-formats.md"
@@ -145,6 +145,14 @@ DOMAIN_SUMMARIES = {
 }
 DOCUMENTATION_MARKERS = {
     README: (
+        "이렇게 물어보세요",
+        "답변 예시",
+        "## 내 상황에 맞게 질문하기",
+        "## 설치와 사용법",
+        "## 책 소개",
+        "## 라이선스",
+    ),
+    README_EN: (
         "## Before you start",
         "## Quick start",
         "## How to use it",
@@ -385,11 +393,16 @@ def validate() -> list[str]:
             if marker not in text:
                 errors.append(f"{path.relative_to(ROOT)} missing documentation contract: {marker}")
 
-    english = read(README)
-    expected_blocks = shell_blocks(english)
-    expected_headings = major_heading_levels(english)
+    korean = read(README)
+    expected_blocks = shell_blocks(korean)
+    expected_headings = major_heading_levels(korean)
     for path in LOCALIZED_READMES:
         text = read(path)
+        intro = text.split("\n## ", 1)[0]
+        if not intro.startswith("# Strategy Is Criteria\n\n[한국어](README.md) | [English](README.en.md)"):
+            errors.append(f"{path.name} must link to Korean first and English second")
+        if not re.search(r"(?ms)^```text\n.+?^```\n.*?^\|[^\n]+\|$", intro):
+            errors.append(f"{path.name} must open with a copyable question and a comparison table")
         for target in LANGUAGE_TARGETS:
             if f"]({target})" not in text:
                 errors.append(f"{path.name} missing language target: {target}")
@@ -453,7 +466,7 @@ def validate() -> list[str]:
     formats = read(OUTPUT_FORMATS)
     require_markers(formats, OUTPUT_FORMAT_MARKERS, "references/output-formats.md", errors)
     hold = re.search(r"`(보류 — [^`\n]+ 확인 후 결정)`", skill_text)
-    if not hold or hold[1] not in formats or hold[1] not in read(README_KO):
+    if not hold or hold[1] not in formats or hold[1] not in korean:
         errors.append("Hold example must match the skill, first slide and Korean README")
     notice = read(NOTICE)
     require_markers(notice, NOTICE_MARKERS, "NOTICE", errors)

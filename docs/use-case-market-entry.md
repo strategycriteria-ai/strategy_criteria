@@ -329,4 +329,4 @@ strategy_state:
 
 The replacement state contains current decision values only. Changed values explain the transition; Stable values preserve the governing conditions. It does not append a transcript.
 
-Return to the [README](../README.md), install another runtime with the [installation guide](installation.md), or inspect the [maintenance contract](maintaining.md).
+Return to the [README](../README.en.md), install another runtime with the [installation guide](installation.md), or inspect the [maintenance contract](maintaining.md).

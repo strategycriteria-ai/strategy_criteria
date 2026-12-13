@@ -1,149 +1,172 @@
 # Strategy Is Criteria
 
-[English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
+[한국어](README.md) | [English](README.en.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-Tell your AI agent what you need to decide and by when. Strategy Is Criteria explains what to do next, why, and what would change its advice.
+**사업 결정을 돕는 AI 스킬입니다.** 결정할 일과 조건을 적으면 AI가 100가지 분석 방법 중 필요한 것을 골라 **결론과 이유, 다음에 확인할 일**을 알려 줍니다.
 
-[Download the ZIP](https://github.com/strategycriteria-ai/strategy_criteria/archive/refs/heads/main.zip) without signing in to GitHub. Extract it and rename `strategy_criteria-main` to `strategy-is-criteria`.
+[사용하는 AI에 설치하기](#설치와-사용법) · [다른 사례 보기](#상황별-사용-예시) · [책 소개](#책-소개)
 
-**Pick just the tool you use.**
+**이렇게 물어보세요** · 설치 후 새 대화에 붙여 넣기
 
-- [Claude](docs/installation.md#claude-hosted) · Compress the renamed folder as a ZIP and upload it via **Plugins → Add → Upload plugin**.
-- [Cursor](docs/installation.md#cursor) · Place the `strategy-is-criteria` folder in your project’s `.cursor/skills/`.
-- [ChatGPT](docs/installation.md#chatgpt) · If uploads are enabled, go to **Plugins → Skills → Add → Upload**.
+```text
+Strategy Is Criteria로 검토해 주세요.
+카페 2호점, 지금 계약해도 될까요?
+하루 90잔을 팔아 본전은 나와야 해요.
+월 25일 영업에 고정비는 월 600만 원,
+커피는 한 잔에 5,000원이에요.
+재료비와 포장비는 잔당 2,000원이나
+2,500원인데 금요일에 견적이 나와요.
+지금 정보로 짧게 답해 주세요.
+```
 
-[Try the example](#quick-start) · [Three more examples](#more-examples) · [Install the skill](#supported-agents) · [About the book](#about-the-book) · [한국어 사용 안내](README.ko.md)
+**답변 예시 · 견적이 나올 때까지 계약을 보류하세요.**
+
+| 잔당 비용 | 손익분기점 | 90잔을 팔면 |
+|---|---:|---:|
+| 2,000원 | 하루 80잔 | 10잔 여유 |
+| 2,500원 | 하루 96잔 | 6잔 부족 |
+
+**금요일에 납품업체의 견적을 확인하세요.** 잔당 2,000원이면 예상 판매량으로 비용을 충당할 수 있습니다. 2,500원이면 하루에 6잔을 더 팔아야 합니다.
 
 <details>
-<summary>한국어로 예시 보기</summary>
+<summary>왜 손익분기점을 계산했나요?</summary>
+
+질문의 핵심은 “하루에 몇 잔을 팔아야 비용을 모두 낼 수 있나?”입니다. 그 판매량을 손익분기점이라고 합니다. 월 고정비를 한 잔 팔 때 남는 금액으로 나누고, 다시 한 달 영업일 수로 나눕니다.
+
+- 잔당 2,000원일 때: 600만 원 ÷ (5,000원 − 2,000원) ÷ 25일 = 하루 80잔
+- 잔당 2,500원일 때: 600만 원 ÷ (5,000원 − 2,500원) ÷ 25일 = 하루 96잔
+
+</details>
+
+## 내 상황에 맞게 질문하기
+
+**무엇을 결정할지, 어떤 조건을 지켜야 하는지, 지금까지 무엇을 확인했는지** 적어 주세요. 모르는 수치는 비워 두세요. 분석 방법을 직접 고를 필요는 없습니다.
+
+> [결정할 일]을 [기한]까지 정해야 해요. 꼭 지켜야 할 조건은 [조건]이고, 지금 확인한 건 [사실]이에요. 지금 정보로 판단해 주고, 어떤 경우에 결론이 바뀌는지도 알려 주세요.
+
+## 빠른 시작
+
+이번에는 새 시장에 진출하려는 회사의 사례입니다. 이 문서의 예시는 모두 가상입니다.
+
+> Strategy Is Criteria로 검토해 주세요. 고객사 네 곳이 구매의향서에 서명했지만 아직 주문을 확정한 곳은 없어요. 새 시장에서 6주 안에 판매를 시작하려면 협력사가 필요해요. 지금 정식 출시해도 될까요? 일단 아는 범위에서 답해 주세요.
+
+![6월 30일 답변 예시. 구매의향서에 서명한 고객사는 4곳이지만 구매를 확정한 곳은 없습니다. 정식 출시는 미루고 협력사에 6주 안에 시범 판매를 시작할 수 있는지 확인하세요.](docs/images/decision-flow.ko.svg)
+
+“일단 아는 범위에서 답해 주세요”라고 하면 현재 정보로 판단한 내용을 먼저 알려 줍니다. 이 말이 없으면 답하기 전에 필요한 정보를 물어볼 수 있습니다.
+
+## 2주 뒤, 답이 달라진 이유
+
+같은 대화에서 새로 확인한 내용을 알려 주세요.
+
+> 오늘은 7월 14일이에요. 고객사 두 곳이 구매의향서를 철회했어요. 남은 28일 안에 판매를 시작할 수 있다는 확답을 받아야 해요. A사는 45일이 걸린다고 했고, B사는 30일 정도로 예상해요. 그래도 시범 판매를 해 볼까요? 지금 정보로 답해 주세요.
+
+![7월 14일 답변 예시. 남은 28일보다 A사의 확정 일정은 17일, B사의 예상 일정은 2일 더 걸립니다. 시범 판매도 보류하는 편이 좋습니다.](docs/images/harborlight.ko.svg)
+
+**언제 다시 검토할까요?** 협력사가 기한 안에 판매를 시작할 수 있다고 확답할 때입니다. [하버라이트의 전체 사례 보기(영어)](docs/use-case-market-entry.md)
+
+## 프레임워크는 어떻게 고를까요?
+
+스킬은 먼저 **무엇을 알면 결정이 달라질지** 따져 봅니다. 100개 프레임워크 중 지금 가진 자료로 그 질문에 답할 수 있는 방법만 고릅니다. 역할이 겹치면 하나만 쓰고, 한 번에 최대 세 가지를 사용합니다.
 
 ![시범 판매가 가능한지 검증하려고 가설 트리를 선택합니다. 사용자가 정한 조건은 28일 안에 판매를 시작한다는 확답입니다. A사는 45일이 걸리고 B사도 30일을 예상하므로 시범 판매를 보류합니다.](docs/images/framework-choice.ko.svg)
 
-![구매의향서를 낸 고객사는 4곳이지만 구매를 확정한 곳은 없습니다. 정식 출시는 미루고 협력사에 6주 안에 시범 판매를 시작할 수 있는지 확인하세요.](docs/images/decision-flow.ko.svg)
+**왜 가설 트리를 썼을까요?** B사가 더 빠르더라도 28일을 넘기면 시범 판매를 시작할 수 없습니다. 그래서 두 회사를 비교하기 전에 ‘한 곳이라도 기한을 맞출 수 있다’는 가정부터 확인했습니다.
 
-![2주 뒤, 기한까지 28일 남았습니다. A사는 17일, B사는 예상대로여도 2일이 더 필요해 시범 판매도 미루는 게 좋습니다.](docs/images/harborlight.ko.svg)
+그림의 세 갈래는 각각 다른 질문에 쓰는 방법입니다. 비교 기준이나 근거가 부족하면 점수를 매기지 않고 무엇을 더 확인해야 할지 알려 줍니다.
 
-[질문과 답변을 한국어로 읽기](README.ko.md#빠른-시작) · [투자 전 기업 조사 등 사례 3가지](README.ko.md#상황별-사용-예시)
+## 사용 순서
 
-</details>
+새로운 사실이 확인되면 같은 대화에서 알려 주세요. 시범 판매 사례라면 “처음에는 소규모 시범 판매를 검토했는데 지금은 왜 보류하는 건가요?”라고 물어보세요. 발표가 필요하면 근거와 결론은 그대로 두고 형식만 바꿔 달라고 하면 됩니다.
 
-## Before you start
+## 보고서와 슬라이드 중 고르기
 
-**Quick start** · [Choose your agent](#supported-agents), then describe the decision, the deadline and what you already know. For Grok Bot or Muse, [attach the guide](docs/installation.md#chat-file) instead of installing it.
+원하는 형식을 미리 말하면 스킬이 다시 묻지 않습니다. 형식을 정하지 않으면 “어떤 형식으로 받을까요?”라고 한 번 묻습니다. 형식 없이 “지금 답해 주세요”라고 하면 바로 보고서를 씁니다.
 
-## How does the skill choose a framework?
+- **보고서** · “이번 분기에 카페 2호점을 열어도 될까요? 지금 답해 주세요. 판단 근거를 한 장짜리 보고서로 써 주세요.”
+- **슬라이드** · “시범 판매를 보류한 이유를 슬라이드로 써 주세요. 먼저 개요를 보여 주세요.” 5~7장 분량의 개요를 확인한 뒤 본문을 받습니다. “지금 전체를 작성해 주세요”라고 하면 바로 작성합니다.
+- **기존 분석을 발표 자료로** · “방금 보고서를 슬라이드로 바꿔 주세요. 수치와 출처, 선택지 순위는 그대로 유지해 주세요.”
 
-The skill asks **what could change the decision**. From 100 frameworks, it picks only those that fit the question, work with the available evidence and add something new.
+보고서 첫 줄과 첫 슬라이드 제목에는 **진행·보류·중단** 중 같은 판단과 그 이유가 들어갑니다. 자료가 부족하면 중단으로 단정하지 않습니다. 한 가지만 확인하면 될 때는 그 조건만 적습니다.
 
-![The hypothesis tree tests whether a partner can start in time. A confirmed start within 28 days is required. A needs 45 days and B estimates 30, so the pilot goes on hold.](docs/images/framework-choice.en.svg)
-
-**Why a hypothesis tree?** The question is whether either partner can start on time. Knowing which one is faster doesn’t answer that.
-
-The three methods are alternatives, not steps. The skill uses up to three per reply and flags missing criteria or evidence before scoring.
-
-## Quick start
-
-Try this fictional example in a new chat. In Codex, start with `$strategy-is-criteria`.
-
-> Use Strategy Is Criteria. Four buyers signed letters of intent, but none has committed to pay. We have six weeks to test a new market and need a partner to sell there. Should we launch now? Answer with what we know.
-
-![June 30. Four letters of intent, no commitments to pay. Wait on a full launch. Ask the partner to confirm whether a pilot can start within six weeks.](docs/images/decision-flow.en.svg)
-
-“Answer with what we know” gets you a first take. Otherwise, the agent may ask for missing details first.
-
-## From question to approval
-
-Two weeks later, send this update in the same chat.
-
-> July 14 update. Two buyers withdrew. We need a confirmed start within 28 days. Partner A needs 45 days. Partner B estimates 30. Should we still run the pilot? Answer now.
-
-![July 14. Put the pilot on hold. Partner A would miss the deadline by 17 days. Even Partner B’s estimate runs 2 days over.](docs/images/harborlight.en.svg)
-
-**When should we reconsider?** When a partner confirms it can start by the deadline. [See the full Harborlight case](docs/use-case-market-entry.md).
-
-## How to use it
-
-When a fact changes, give the agent the new evidence and ask which options still qualify. To present the same decision to someone else, ask for a different format. The numbers and ranking stay the same unless the evidence changes.
-
-## Choose a written report or a slide deck
-
-Name the format in your request. Otherwise, the agent asks once, unless you say “answer now.” The default is a report.
-
-- **Written report (Recommended)** · “Should we open a second café this quarter? Write a report with what we know now.”
-- **Slide deck** · “Show the case for a small pilot in 5–7 slides. Start with an outline.” The agent waits for approval unless you request the full deck now.
-- **Same decision, new audience** · “Convert it into a slide deck. Keep the figures, sources and ranking.”
-
-The report and the first slide share the same verdict (**Proceed, Hold or Stop**) and condition. Missing evidence means wait, not reject. If only one check matters, the title names just that check.
-
-> **Hold — decide after checking daily paid orders and monthly fixed costs**
+> **보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정**
 >
-> Paid orders per day: [To verify] · Monthly fixed costs: [To verify]
+> 하루 유료 주문 수: [확인 필요] · 월 고정비: [확인 필요]
 >
-> Next step: Ask the landlord for a quote separating rent from fixed monthly fees. Due: [To verify]
+> 다음 행동: 임대인에게 월세와 고정 관리비를 구분한 견적을 요청하세요. 기한: [확인 필요]
 
-A `.pptx` file is available only if the host can create one. [Output formats](references/output-formats.md)
+`.pptx` 파일은 사용 중인 앱에서 만들 수 있을 때만 제공됩니다. [형식별 작성 기준(영어)](references/output-formats.md)
 
-## More examples
+## 상황별 사용 예시
 
-Open a question and copy the prompt into a new chat. All three cases are fictional.
+궁금한 질문을 펼쳐 보세요. 카페 사례는 [첫 질문](#strategy-is-criteria)을 보낸 대화에서 이어 가세요. 세 사례 모두 가상입니다.
 
 <details>
-<summary>Research before investing: Revenue grew 20%. Did sales to customers other than the largest one grow too?</summary>
+<summary>투자 전 기업 조사 · 매출이 20% 늘었는데, 최대 고객사를 빼도 성장했을까요?</summary>
 
-> Use Strategy Is Criteria. Compare Gaon Tech’s 2024 and 2025 annual reports. Consolidated revenue rose from KRW 100 billion to 120 billion. Sales to Customer A, the largest customer in both years, rose from KRW 20 billion to 40 billion. I’ll only research this investment further if sales to the other customers grew in total. Did they? Cite the filing date and table for each figure you can verify. Flag anything you can’t check.
+> 가온테크에 투자할지 검토 중이에요. 2024년에서 2025년 사이에 연결 매출이 1,000억 원에서 1,200억 원으로 늘었어요. 두 해 모두 가장 큰 고객이었던 A사 매출은 200억 원에서 400억 원으로 늘었고요. A사를 뺀 매출도 늘었을 때만 더 조사하려고 해요. 이 조건에 맞나요? 두 해의 사업보고서에서 확인한 수치는 공시일과 표 이름을 적어 주세요.
 
-**Sample answer: No. Sales to all other customers totaled KRW 80 billion in both years.** Customer A accounts for the entire net increase of KRW 20 billion. The company doesn’t meet your condition for further research.
+**답변 예시 · A사를 제외한 매출은 두 해 모두 800억 원입니다.** 전체 매출이 200억 원 늘어난 건 A사에 그만큼 더 팔았기 때문입니다. 다른 고객사 매출도 늘어야 한다는 조건은 충족하지 못했습니다.
 
-| Revenue (KRW billions) | 2024 | 2025 | Change |
+| 매출(억 원) | 2024년 | 2025년 | 증감 |
 |---|---:|---:|---:|
-| Total | 100 | 120 | +20 |
-| Customer A | 20 | 40 | +20 |
-| All other customers | 80 | 80 | 0 |
+| 전체 | 1,000 | 1,200 | +200 |
+| A사 | 200 | 400 | +200 |
+| A사 제외 | 800 | 800 | 0 |
 
-I used your figures. Without the reports, I can’t verify the filing dates or tables. Check the major customer disclosures in both reports to confirm they cover the same customer on the same basis.
+주신 수치로 계산한 결과입니다. 보고서 원문이 없어 공시일과 표는 확인하지 못했습니다. 두 보고서의 ‘주요 고객’ 주석에서 같은 고객사의 매출을 같은 기준으로 집계했는지 먼저 확인해 보세요.
 
-**Why an issue tree (F089)?** To find the source of growth, split revenue into two parts: Customer A and everyone else. Compare each part across years.
+**왜 이슈 트리(F089)를 썼나요?** 매출이 어디서 늘었는지 보려면 전체 성장률만으로는 부족합니다. 그래서 A사와 나머지 고객사로 나눠 매출 변화를 비교합니다.
 
-**Don’t have the figures yet?** Attach the two public reports or link to them and ask:
+**아직 수치를 모른다면** 두 해의 사업보고서나 공시 링크를 첨부하고 이렇게 물어보세요.
 
-> Find consolidated revenue and sales to the largest customer in [company]’s two annual reports. Compare the figures by year. If you can’t tell whether the largest customer was the same in both years, tell me what’s missing instead of assuming it was.
-
-</details>
-
-<details>
-<summary>Opening a second café: Will 90 cups a day cover expenses?</summary>
-
-> Use Strategy Is Criteria. A second café would add KRW 6 million in monthly fixed costs. We charge KRW 5,000 per cup and spend KRW 2,000 per cup on ingredients and packaging. We expect to sell 90 cups a day, 25 days a month. How many cups a day would we need to break even? What if our cost per cup rises to KRW 2,500?
-
-**Sample answer: At 90 cups a day, you’d cover costs today but fall six cups short if costs rise.** Each cup now leaves KRW 3,000 toward fixed costs, so you need 80 cups a day. At the higher cost, you’d need 96. Get an updated supplier quote to check the cost per cup.
-
-**Why break-even analysis (F077)?** You need a minimum sales volume to compare with your forecast. Divide monthly fixed costs by what each cup contributes, then by days open: 6,000,000 ÷ 3,000 ÷ 25 = 80 cups a day.
+> [회사명]의 두 사업보고서에서 연결 매출과 최대 고객사 매출을 찾아 연도별로 비교해 주세요. 두 해의 최대 고객사가 같은 회사인지 알 수 없다면, 같은 회사라고 가정하지 말고 어떤 정보가 더 필요한지 알려 주세요.
 
 </details>
 
 <details>
-<summary>Choosing a supplier: What if the cheaper one misses the deadline?</summary>
+<summary>카페 2호점 · 금요일에 견적을 받았다면 어떻게 이어 가나요?</summary>
 
-> Use Strategy Is Criteria. Two suppliers have confirmed prices and delivery times for the same order. A quotes KRW 9 million and 14 days. B quotes KRW 10 million and 8 days. We need delivery within 10 calendar days. Which supplier offers the lowest total price among those that meet the deadline?
+> 금요일에 견적을 받았어요. 한 잔에 재료비와 포장비를 합쳐 2,500원으로 확정됐어요. 다른 조건은 그대로예요. 하루 90잔을 팔면 한 달에 얼마가 모자라나요? 지금 답해 주세요.
 
-**Sample answer: Only B can deliver on time.** A costs KRW 1 million less but would arrive four days late. Ask A to confirm whether it can deliver within 10 days for the same price. If it can, switch to A.
+**답변 예시 · 한 달에 37만 5천 원이 부족합니다.** 한 잔에 2,500원이 남습니다. 하루 90잔씩 25일 팔면 562만 5천 원이 남아 월 고정비 600만 원을 다 낼 수 없습니다.
 
-**Why a decision matrix (F097)?** Both offers face the same two tests. Delivery is mandatory, so check it first. Compare prices only among suppliers that qualify.
+**왜 손익분기점 분석(F077)을 이어서 썼나요?** 처음에는 두 견적을 비교했습니다. 이제는 확정된 금액을 넣어 부족분을 계산할 수 있습니다. 하루 6잔 × 잔당 2,500원 × 25일 = 월 37만 5천 원입니다.
 
 </details>
 
-## Supported agents
+<details>
+<summary>납품업체 선정 · 100만 원 더 저렴한 곳이 납기를 못 맞춘다면요?</summary>
 
-**Grok Bot or Muse (Meta)?** Skip the local install. Attach `strategy-is-criteria.txt` in a chat and try the prompt below. If you only have the ZIP, extract it and [prepare the attachment](docs/installation.md#chat-file).
+> 같은 물량에 대해 두 업체가 가격과 납기를 확정했어요. A사는 900만 원에 14일, B사는 1,000만 원에 8일이 걸려요. 주말을 포함해 10일 안에 꼭 받아야 해요. 이 조건을 지키는 곳 중 총액이 싼 쪽을 고르려면 어디에 맡겨야 할까요?
 
-> Use Strategy Is Criteria from the attachment to answer this question: [your question]. If you can’t read the relevant framework, tell me what’s missing.
+**답변 예시 · B사만 기한을 맞출 수 있습니다.** A사는 100만 원 저렴하지만 납기가 4일 늦습니다. A사가 900만 원에 10일 이내 납품을 확약할 수 있는지 확인해 보세요. 가능하다면 A사가 더 유리합니다.
 
-**Already have the ZIP?** [Check the folder structure](docs/installation.md#install-from-a-zip) and [set up your agent](docs/installation.md#platform-setup). To get a fresh copy on GitHub, select **Code → Download ZIP**.
+**왜 의사결정표(F097)를 썼나요?** 두 제안을 같은 기준으로 비교하되, 반드시 지켜야 하는 조건이 있습니다. 납기를 지킬 수 있는 업체만 남긴 뒤 총액을 비교합니다.
+
+</details>
+
+## 설치와 사용법
+
+[ZIP 다운로드](https://github.com/strategycriteria-ai/strategy_criteria/archive/refs/heads/main.zip) · GitHub 계정이 없어도 됩니다. 저장소의 **Code → Download ZIP**으로 받아도 같습니다.
+
+압축을 풀고 `SKILL.md`와 `references/`가 들어 있는 `strategy_criteria-main` 폴더의 이름을 `strategy-is-criteria`로 바꾸세요. 아래에서 사용하는 도구 하나만 고르면 됩니다.
+
+- [Claude](docs/installation.md#claude-hosted) · 이름을 바꾼 폴더를 다시 압축해 **Plugins → Add → Upload plugin**에서 올리세요.
+- [Cursor](docs/installation.md#cursor) · `strategy-is-criteria` 폴더를 프로젝트의 `.cursor/skills/`에 넣으세요.
+- [ChatGPT](docs/installation.md#chatgpt) · 업로드가 허용된 계정에서 **Plugins → Skills → Add → Upload**를 선택하세요.
+
+설치한 뒤 새 대화에서 위의 [카페 질문](#strategy-is-criteria)을 보내세요. Codex에서는 첫 줄을 `$strategy-is-criteria`로 바꾸면 됩니다.
+
+**Grok Bot이나 Muse(Meta)를 쓴다면** 별도로 설치할 필요가 없습니다. 대화창에 `strategy-is-criteria.txt`를 첨부하고 아래처럼 질문하세요. ZIP만 있다면 압축을 푼 뒤 [첨부 파일 만들기](docs/installation.md#chat-file)를 참고하세요.
+
+> 첨부한 Strategy Is Criteria를 활용해서 다음 질문에 답해 주세요. 필요한 프레임워크를 읽을 수 없다면 어떤 자료가 빠졌는지 알려 주세요. 질문: [궁금한 내용]
+
+[ZIP 설치 안내(영어)](docs/installation.md#install-from-a-zip) · [에이전트별 설정(영어)](docs/installation.md#platform-setup)
 
 <details>
-<summary>Install with Git on macOS or Linux</summary>
+<summary>macOS·Linux에서 Git으로 설치하기</summary>
 
-Run these commands once. For Windows, see the [PowerShell instructions](docs/installation.md#shared-checkout).
+아래 명령을 한 번만 실행하세요. Windows 사용자는 [PowerShell 설치 안내](docs/installation.md#shared-checkout)를 참고하세요.
 
 ```bash
 mkdir -p ~/.agents/skills
@@ -153,71 +176,75 @@ test -f ~/.agents/skills/strategy-is-criteria/SKILL.md
 
 </details>
 
-**Keep sensitive details out of prompts.** Anonymize personal data and use ranges for confidential figures. Leave out trade secrets, unpublished financials, and contract text.
+**민감한 정보는 입력하지 마세요.** 개인을 식별할 수 있는 내용은 가리고, 민감한 수치는 범위로 표시하세요. 영업비밀, 미공개 재무 정보, 계약서 원문은 제외하세요.
 
-| Agent | [How to start](docs/installation.md) |
+| 에이전트 | [시작하는 방법](docs/installation.md) |
 |---|---|
 | Claude Code | [`/strategy-is-criteria`](docs/installation.md#claude-code) |
-| Claude hosted | Enable the [uploaded skill](docs/installation.md#claude-hosted) and ask your question. |
-| ChatGPT | Use [Skills → Add → Upload](docs/installation.md#chatgpt) if enabled in your workspace. |
+| Claude hosted | [업로드한 스킬](docs/installation.md#claude-hosted)을 켜고 질문하세요. |
+| ChatGPT | 업로드를 허용하는 워크스페이스에서 [스킬을 추가](docs/installation.md#chatgpt)하세요. |
 | Codex | [`$strategy-is-criteria`](docs/installation.md#codex) |
-| Cursor | Ask Agent to use [`strategy-is-criteria`](docs/installation.md#cursor). |
-| Gemini CLI | [`/skills list`](docs/installation.md#gemini-cli), then ask for `strategy-is-criteria`. |
+| Cursor | Agent에게 [`strategy-is-criteria`](docs/installation.md#cursor) 사용을 요청하세요. |
+| Gemini CLI | [`/skills list`](docs/installation.md#gemini-cli)로 확인한 뒤 이름으로 요청하세요. |
 | OpenClaw | [`/skill strategy-is-criteria`](docs/installation.md#openclaw) |
-| OpenCode | Ask for [`strategy-is-criteria`](docs/installation.md#opencode). |
+| OpenCode | [`strategy-is-criteria`](docs/installation.md#opencode) 사용을 요청하세요. |
 | Hermes Agent | [`/strategy-is-criteria`](docs/installation.md#hermes-agent) |
-| Grok Bot | [Try the file in chat](docs/installation.md#grok-bot). You can then ask the Bot to save the workflow as a private skill called `strategy-is-criteria`. |
-| Muse | [Attach the file in chat](docs/installation.md#muse) and ask Muse to apply it to your question. No skill installation needed. |
+| Grok Bot | [파일을 첨부해 먼저 써 보세요.](docs/installation.md#grok-bot) 마음에 들면 분석 절차를 `strategy-is-criteria`라는 비공개 스킬로 저장해 달라고 하세요. |
+| Muse | [대화창에 파일을 첨부](docs/installation.md#muse)하고 그 내용을 바탕으로 분석해 달라고 하세요. |
 
-OpenClaw · `openclaw skills check` · [Custom `OPENCLAW_STATE_DIR`](docs/installation.md#openclaw)
+OpenClaw · `openclaw skills check` · [별도 경로 설정(`OPENCLAW_STATE_DIR`)](docs/installation.md#openclaw)
 
-## About the book
+## 책 소개
 
-In *CRITERIA: 비즈니스 판단의 기준* (Korean for “Criteria for business decisions”), Joonmo Park and Eungang Choi introduce 100 ways to analyze a business decision. Strategy Is Criteria picks a method that fits your question and puts it to work with your numbers.
+**『CRITERIA: 비즈니스 판단의 기준』** · Joonmo Park, Eungang Choi 지음
 
-Take the [second café example](#more-examples). Will 90 cups a day cover costs? At KRW 2,000 per cup in ingredients and packaging, the café breaks even at 80 cups. At KRW 2,500, it needs 96. The sales forecast hasn’t changed, but the supplier’s quote can change the decision.
+이 책은 경영 문제를 분석하는 100가지 방법을 소개합니다. Strategy Is Criteria는 그중에서 질문에 맞는 방법을 골라 실제 결정에 필요한 기준을 짚어 줍니다.
 
-You can use the entire skill without buying the book.
+첫 번째 [카페 사례](#strategy-is-criteria)에서는 비용을 감당할 수 있는 판매량을 구했고, [시장 진출 사례](#빠른-시작)에서는 협력사가 기한을 맞출 수 있는지부터 확인했습니다. 책에서는 이렇게 질문에 따라 달라지는 분석 방법을 여섯 분야로 나눠 살펴봅니다.
 
-## Six decision stages, six framework domains
+책을 구매하지 않아도 스킬의 모든 기능을 쓸 수 있습니다.
 
-You can ask about one step, such as comparing suppliers, or work through a decision over several replies. To resume later, ask for the compact decision record, `strategy_state`, and include it with your next update.
+## 의사결정 6단계와 프레임워크 6개 분야
+
+공급업체 두 곳을 비교하는 것처럼 필요한 부분만 물어봐도 됩니다. 처음부터 차근차근 검토하고 싶다면 결정할 일과 기한, 중요하게 생각하는 조건을 알려 주세요. 스킬이 근거를 유형별로 표시하고 확인된 사실과 추정치를 구분해 줍니다.
+
+다른 대화에서 이어 가려면 “지금까지 논의한 내용을 `strategy_state`로 정리해 주세요”라고 요청한 뒤, 새 대화에 그 요약을 붙여 넣으세요.
 
 <details>
-<summary>How the skill uses its 100 frameworks</summary>
+<summary>프레임워크 100개를 어떻게 활용하나요?</summary>
 
-The six stages describe the work. Define the question, check the evidence, identify constraints, compare options, test the numbers, and set conditions for approval.
+질문 하나만 살펴볼 수도 있고, 여러 번 대화를 이어 가면서 결정을 내릴 수도 있습니다. 먼저 질문과 제약 조건을 정리한 뒤 선택지를 비교하고, 수치를 검토하고, 어떤 조건에서 진행할지 정합니다.
 
-The six domains group the [100 frameworks](references/tool-index.md) by topic. Each framework has a short guide called a card. The skill uses up to three per reply.
+[프레임워크 100개](references/tool-index.md)는 주제에 따라 여섯 분야로 나뉩니다. 각 프레임워크를 언제 어떻게 쓸지 간단히 정리한 안내문을 ‘카드’라고 합니다. 한 번 답할 때는 최대 세 개의 프레임워크를 사용합니다.
 
-| Domain | Cards |
+| 분야 | 카드 번호 |
 |---|---|
-| External environment and industry | [F001–F015](references/domain-1-external-industry.md) |
-| Customers and markets | [F016–F035](references/domain-2-customer-market.md) |
-| Capabilities and operations | [F036–F055](references/domain-3-capability-operations.md) |
-| Organization and change | [F056–F070](references/domain-4-organization-change.md) |
-| Finance and investment | [F071–F085](references/domain-5-finance-investment.md) |
-| Problem solving and decisions | [F086–F100](references/domain-6-problem-decision.md) |
+| 외부 환경과 산업 | [F001–F015](references/domain-1-external-industry.md) |
+| 고객과 시장 | [F016–F035](references/domain-2-customer-market.md) |
+| 역량과 운영 | [F036–F055](references/domain-3-capability-operations.md) |
+| 조직과 변화 | [F056–F070](references/domain-4-organization-change.md) |
+| 재무와 투자 | [F071–F085](references/domain-5-finance-investment.md) |
+| 문제 해결과 의사결정 | [F086–F100](references/domain-6-problem-decision.md) |
 
 </details>
 
-## Further reading
+## 더 알아보기
 
-- [How the skill handles incomplete information](references/lay-path.md) · [Full instructions](SKILL.md)
-- [Maintenance and tests](docs/maintaining.md)
+- [정보가 부족할 때 답하는 방법](references/lay-path.md) · [스킬 실행 지침](SKILL.md)
+- [유지관리와 테스트](docs/maintaining.md)
 
 <details>
-<summary>Source, credits, and original example wording</summary>
+<summary>출처와 저작자 표시, 사례 원문</summary>
 
-The frameworks come from `criteria-business-judgment-frameworks-100-v2.55.pdf`. The repository excludes the PDF.
+프레임워크의 출처는 `criteria-business-judgment-frameworks-100-v2.55.pdf`입니다. 원본 PDF는 저장소에 포함되어 있지 않습니다.
 
 - Page count: 288
 - `PDF viewer page = printed footer + 2`
 - SHA-256 `ed3d001b685b1fb05f2c7878b0ea83f15ea0aaf8fb6f08fd494a33908289eb59`
 
-The evaluation used synthetic personas from NVIDIA’s [Nemotron-Personas-Korea](https://huggingface.co/datasets/nvidia/Nemotron-Personas-Korea) and [Nemotron-Personas-USA](https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The datasets are available from those links.
+평가에는 NVIDIA의 [Nemotron-Personas-Korea](https://huggingface.co/datasets/nvidia/Nemotron-Personas-Korea)와 [Nemotron-Personas-USA](https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA)에 수록된 가상 인물 정보를 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)에 따라 사용했습니다. 데이터는 NVIDIA에서 별도로 제공합니다.
 
-The following excerpt summarizes Harborlight’s initial choice and the condition that would change it.
+하버라이트의 첫 판단과 그 결론을 바꿀 조건을 담은 영어 원문입니다.
 
 ```text
 Preferred: bounded pilot within the approved limit.
@@ -226,10 +253,10 @@ Reversal threshold: prefer hold if no confirmed activation path fits the six-wee
 
 </details>
 
-## License
+## 라이선스
 
 Copyright (c) 2026 Joonmo Park, Eungang Choi
 
-The [MIT License](LICENSE) covers the project's original skill instructions, framework guides, code, documentation and diagrams. You may use them commercially, modify, redistribute or sell them. Keep the copyright and permission notices in all copies or substantial portions.
+이 프로젝트에서 작성한 스킬 지침, 프레임워크 해설, 코드, 문서, 도식에는 [MIT 라이선스](LICENSE)를 적용합니다. 상업적으로 이용하거나 수정·재배포·판매할 수 있습니다. 전체 또는 상당 부분을 복사할 때는 저작권 표시와 이용 허락 문구를 그대로 포함해 주세요.
 
-The book is a separate work. Its manuscript, PDF, cover and page layout are not covered by this license. All rights in the book are reserved. See [book rights and third-party credits](NOTICE).
+책은 별도의 저작물입니다. 원고, PDF, 표지, 본문 편집 디자인에는 이 라이선스가 적용되지 않으며, 도서에 관한 모든 권리는 각 권리자에게 있습니다. [도서 저작권과 외부 자료 출처](NOTICE)를 참고하세요.

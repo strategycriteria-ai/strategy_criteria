@@ -21,18 +21,12 @@ HUMAN_DOCS = (
 )
 LOCALIZED_READMES = (
     ROOT / "README.md",
-    ROOT / "README.ko.md",
+    ROOT / "README.en.md",
     ROOT / "README.zh-CN.md",
     ROOT / "README.es.md",
     ROOT / "README.fr.md",
 )
-LANGUAGE_TARGETS = (
-    "README.md",
-    "README.ko.md",
-    "README.zh-CN.md",
-    "README.es.md",
-    "README.fr.md",
-)
+LANGUAGE_TARGETS = tuple(path.name for path in LOCALIZED_READMES)
 Mutation = Callable[[Path], None]
 
 
@@ -499,10 +493,12 @@ class ValidatorTests(unittest.TestCase):
 
     def test_rejects_localization_contract_drift(self) -> None:
         cases = (
-            ("README.ko.md", "](README.fr.md)", "](README.md)"),
-            ("README.ko.md", "Page count: 288", "Page count: 287"),
-            ("README.ko.md", "| Codex |", "| C0dex |"),
-            ("README.ko.md", "](docs/installation.md#grok-bot)", "](docs/installation.md#muse)"),
+            ("README.md", "](README.fr.md)", "](README.md)"),
+            ("README.md", "Page count: 288", "Page count: 287"),
+            ("README.md", "| Codex |", "| C0dex |"),
+            ("README.md", "](docs/installation.md#grok-bot)", "](docs/installation.md#muse)"),
+            ("README.md", "[한국어](README.md)", "[English](README.md)"),
+            ("README.md", "```text", "```"),
             ("README.fr.md", "](docs/installation.md#muse)", "](docs/installation.md#grok-bot)"),
             (
                 "README.zh-CN.md",
@@ -539,7 +535,7 @@ class ValidatorTests(unittest.TestCase):
 
     def test_rejects_documentation_contract_drift(self) -> None:
         cases = (
-            ("README.md", "## Quick start", "## Start"),
+            ("README.en.md", "## Quick start", "## Start"),
             ("docs/installation.md", "### Muse", "### Another app"),
             (
                 "docs/installation.md",
@@ -649,12 +645,12 @@ class ValidatorTests(unittest.TestCase):
         )
 
     def test_rejects_readme_format_section_drift(self) -> None:
-        self.assert_invalid(lambda root: replace(root / "README.md", "## How to use it", "## Usage"))
+        self.assert_invalid(lambda root: replace(root / "README.en.md", "## How to use it", "## Usage"))
 
     def test_rejects_localized_shell_fence_drift(self) -> None:
         self.assert_invalid(
             lambda root: replace(
-                root / "README.ko.md",
+                root / "README.md",
                 "git clone https://github.com/strategycriteria-ai/strategy_criteria.git",
                 "git clone https://github.com/example/other.git",
             )
@@ -663,7 +659,7 @@ class ValidatorTests(unittest.TestCase):
     def test_allows_localized_prompt_fence(self) -> None:
         def mutate(root: Path) -> None:
             replace(
-                root / "README.ko.md",
+                root / "README.md",
                 "어떤 형식으로 받을까요?",
                 "결과를 어떤 모양으로 받을까요?",
             )
@@ -672,7 +668,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_rejects_localized_notice_link_drift(self) -> None:
-        self.assert_invalid(lambda root: replace(root / "README.ko.md", "](NOTICE)", "](README.md)"))
+        self.assert_invalid(lambda root: replace(root / "README.md", "](NOTICE)", "](README.md)"))
 
     def test_rejects_lay_path_format_pointer_drift(self) -> None:
         self.assert_invalid(
@@ -890,17 +886,27 @@ class DocumentationTests(unittest.TestCase):
         for path in LOCALIZED_READMES:
             self.assertTrue(path.is_file(), path.name)
 
+    def test_previous_korean_bookmark_links_home(self) -> None:
+        self.assertIn("](README.md)", self.read_doc("README.ko.md"))
+
+    def test_first_answer_compares_daily_sales_to_break_even(self) -> None:
+        for path in LOCALIZED_READMES:
+            intro = self.read_localized_readme(path).split("\n## ", 1)[0]
+            prompt, answer = intro.split("```text\n", 1)[1].split("\n```", 1)
+            self.assertIn("Strategy Is Criteria", prompt, path.name)
+            self.assertIn("90", prompt, path.name)
+            rows = [line for line in answer.splitlines() if line.startswith("| ")]
+            self.assertEqual(len(rows), 3, path.name)
+            for row, cost in ((rows[1], 2000), (rows[2], 2500)):
+                cups = 6_000_000 // (5000 - cost) // 25
+                values = re.findall(r"\d+", re.sub(r"(?<=\d)[,\s](?=\d)", "", row))
+                self.assertEqual(values, [str(cost), str(cups), str(abs(90 - cups))], path.name)
+
     def test_readme_diagrams_match_reader_language(self) -> None:
         for path in LOCALIZED_READMES:
-            lang = path.stem.partition(".")[2] or "en"
+            lang = path.stem.partition(".")[2] or "ko"
             text = self.read_localized_readme(path)
-            preview = re.search(r"<details>\s*<summary>한국어로 예시 보기</summary>(.*?)</details>", text, re.S)
             with self.subTest(readme=path.name):
-                if lang == "en":
-                    self.assertIsNotNone(preview)
-                if preview:
-                    self.assert_diagrams(preview.group(1), "ko")
-                    text = text.replace(preview.group(0), "")
                 self.assert_diagrams(text, lang)
 
     def assert_diagrams(self, text: str, lang: str) -> None:
@@ -921,21 +927,21 @@ class DocumentationTests(unittest.TestCase):
             for target in LANGUAGE_TARGETS:
                 self.assertIn(f"]({target})", text, f"{path.name}: {target}")
 
-    def test_localized_shell_blocks_match_english(self) -> None:
+    def test_localized_shell_blocks_match_korean(self) -> None:
         expected = shell_blocks(self.read_localized_readme(LOCALIZED_READMES[0]))
         self.assertTrue(expected)
         for path in LOCALIZED_READMES[1:]:
             self.assertEqual(shell_blocks(self.read_localized_readme(path)), expected, path.name)
 
     def test_korean_readme_uses_korean_prompt_examples(self) -> None:
-        text = self.read_doc("README.ko.md")
+        text = self.read_doc("README.md")
         for marker in (
             "진행·보류·중단",
             "보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정",
             "기한: [확인 필요]",
             "소규모 시범",
-            "## 시작 전 준비물",
-            "3분 시작하기",
+            "## 내 상황에 맞게 질문하기",
+            "이렇게 물어보세요",
             "Download ZIP",
             "어떤 형식으로 받을까요?",
             "보고서로 써 주세요",
@@ -947,13 +953,12 @@ class DocumentationTests(unittest.TestCase):
 
     def test_first_three_setup_choices_work_without_a_terminal(self) -> None:
         for path in (*LOCALIZED_READMES, ROOT / "docs/installation.md"):
-            before_sections = self.read_doc(path.relative_to(ROOT).as_posix()).split("\n## ", 1)[0]
+            before_git = self.read_doc(path.relative_to(ROOT).as_posix()).split("git clone", 1)[0]
             prefix = "" if path.parent.name == "docs" else "docs/installation.md"
             for app, section in (("Claude", "claude-hosted"), ("Cursor", "cursor"), ("ChatGPT", "chatgpt")):
-                self.assertIn(f"- [{app}]({prefix}#{section})", before_sections, path.name)
-            self.assertNotIn("git clone", before_sections)
+                self.assertIn(f"- [{app}]({prefix}#{section})", before_git, path.name)
 
-    def test_localized_headings_match_english(self) -> None:
+    def test_localized_headings_match_korean(self) -> None:
         expected = major_heading_levels(self.read_localized_readme(LOCALIZED_READMES[0]))
         for path in LOCALIZED_READMES[1:]:
             self.assertEqual(major_heading_levels(self.read_localized_readme(path)), expected, path.name)
@@ -990,7 +995,7 @@ class DocumentationTests(unittest.TestCase):
 
     def test_localized_readmes_preserve_workflow_meaning(self) -> None:
         anchors = {
-            "README.ko.md": "근거를 유형별로 표시하고",
+            "README.md": "근거를 유형별로 표시하고",
             "README.zh-CN.md": "有界状态约定",
         }
         for relative, anchor in anchors.items():
@@ -1055,7 +1060,7 @@ class DocumentationTests(unittest.TestCase):
         self.assertNotIn('approval_conditions: ["analysis proposal: Stay within', story)
 
     def test_readme_explains_the_v255_decision_journey(self) -> None:
-        readme = self.read_doc("README.md")
+        readme = self.read_doc("README.en.md")
         for marker in (
             "## From question to approval",
             "## Six decision stages, six framework domains",
@@ -1145,7 +1150,7 @@ class DocumentationTests(unittest.TestCase):
 
     def test_readme_has_quick_start_invocation(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("## Quick start", readme)
+        self.assertIn("## 빠른 시작", readme)
         self.assertIn("$strategy-is-criteria", readme)
 
     def test_hosted_claude_packages_tracked_files_only(self) -> None:
@@ -1490,7 +1495,7 @@ class DocumentationTests(unittest.TestCase):
             self.assertIn(marker, skill, marker)
 
     def test_readme_explains_format_choice_and_examples(self) -> None:
-        readme = self.read_doc("README.md")
+        readme = self.read_doc("README.en.md")
         for marker in (
             "## Before you start",
             "**Quick start**",
@@ -1509,9 +1514,9 @@ class DocumentationTests(unittest.TestCase):
             text = self.read_localized_readme(path)
             self.assertIn("](references/output-formats.md)", text, path.name)
             self.assertIn("](NOTICE)", text, path.name)
-            if path.name == "README.md":
+            if path.name == "README.en.md":
                 self.assertIn("Convert it into a slide deck.", text)
-            if path.name == "README.ko.md":
+            if path.name == "README.md":
                 self.assertIn("슬라이드로 써 주세요", text)
 
 
