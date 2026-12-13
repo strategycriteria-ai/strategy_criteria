@@ -599,8 +599,8 @@ class ValidatorTests(unittest.TestCase):
         self.assert_invalid(
             lambda root: replace(
                 root / "references/output-formats.md",
-                "보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정",
-                "중단 — 하루 유료 주문 수와 월 고정비가 없습니다",
+                "보류 — [핵심 수치 2개] 확인 후 결정",
+                "중단 — 수치가 없으니 하지 마라",
             )
         )
 
@@ -1625,6 +1625,53 @@ class DocumentationTests(unittest.TestCase):
         self.assertGreater(scanned, 0)
         for path in (*LOCALIZED_READMES, ROOT / "docs/installation.md"):
             self.assertIn(public, path.read_text(encoding="utf-8"), path.name)
+
+    def test_user_facing_rules_hide_internal_state(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            text = self.read_doc(relative)
+            self.assertIn("Do not print `strategy_state`", text, relative)
+            self.assertIn("`analysis proposal:` is not a source", text, relative)
+            self.assertIn("[To verify]", text, relative)
+        skill = self.read_doc("SKILL.md")
+        self.assertIn("prefix agent proposals with `analysis proposal:`", skill)
+        self.assertIn("only when the user asks for `strategy_state`", skill)
+
+    def test_language_rule_is_symmetric(self) -> None:
+        english = "English request: English report and English deck"
+        korean = "Korean request: Korean report and Korean deck"
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            text = self.read_doc(relative)
+            self.assertIn(english, text, relative)
+            self.assertIn(korean, text, relative)
+            self.assertLess(text.index(english), text.index(korean), relative)
+            self.assertIn("`Speaker notes:`", text, relative)
+            self.assertIn("`발표자 노트:`", text, relative)
+            self.assertIn("Do not write `원`", text, relative)
+
+    def test_hold_title_names_this_decision_not_a_cafe_sample(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            text = self.read_doc(relative)
+            self.assertIn("this decision's own", text, relative)
+            self.assertNotIn("하루 유료 주문 수", text, relative)
+            self.assertNotIn("월 고정비", text, relative)
+        self.assertIn("하루 유료 주문 수", self.read_doc("README.md"))
+
+    def test_personal_career_question_stops_on_every_turn(self) -> None:
+        skill = self.read_doc("SKILL.md")
+        formats = self.read_doc("references/output-formats.md")
+        lay = self.read_doc("references/lay-path.md")
+        for text in (skill, lay):
+            self.assertIn("Should I change jobs?", text)
+            self.assertIn("every turn", text)
+            self.assertIn("No report and no deck.", text)
+        self.assertIn("career direction", skill)
+        self.assertIn("No interview, format menu, business verdict, frameworks or state.", skill)
+        self.assertIn("three-line checklist", formats)
+        self.assertIn("report turn and the deck turn", formats)
+
+    def test_a_deck_request_writes_the_slides(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            self.assertIn("write Slide 1 through Slide N in that reply", self.read_doc(relative))
 
 
 if __name__ == "__main__":

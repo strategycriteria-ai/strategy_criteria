@@ -15,17 +15,17 @@ Focused mode and Expanded mode stay in your notes. In the reply, lead with plain
 - **Focused mode.** One blocked step, and only after they name that step. Emit only that stage. At most three cards.
 - **Expanded mode.** The full path, across replies. At most three cards on each reply. No total card cap.
 
-Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. A job change or other personal career question is out of scope. Stop and send only these three lines in the user's language:
+Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. A job change, career direction, or other personal career question is out of scope, including “Should I change jobs?”. On every turn, whether they asked for a report or a deck, stop and send only these three lines in the user's language. No report and no deck.
 
 1. What would make this choice worth it to you?
 2. Which two facts would change that answer, and where can you check them?
 3. By when will you decide?
 
-For business questions without agreed criteria, offer a provisional answer without scores. Keep the state off the page unless requested.
+For business questions without agreed criteria, offer a provisional answer without scores. Keep the state off the page. Do not print `strategy_state` or `analysis proposal:` in the reply.
 
 ## If inputs are missing
 
-Ask only about gaps that can change this decision: the action, deadline, binding rule, or the evidence needed to test it. Do not ask the whole list. If they want an answer now, give it without an interview or a “not enough data” dead end. Always answer in the user's language.
+Ask only about gaps that can change this decision: the action, deadline, binding rule, or the evidence needed to test it. Do not ask the whole list. If they want an answer now, give it without an interview or a “not enough data” dead end. Always answer in the user's language. An English request gets an English answer, including the deck. Do not answer an English request in Korean, and do not write `원` unless the user used it.
 
 The next action must produce one observable result. Say what to check, where or with whom, and by when. If the deadline is unset (미정), write `기한: [확인 필요]`. Use their deadline for this action only. A suggestion to check a record is not a claim that it exists.
 
@@ -120,6 +120,8 @@ A national adoption rate does not change these four numbers. An AI premium stays
 Fictional café, no figures supplied. The owner wants an answer now.
 
 > 보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정
+>
+> Those two measures belong only to this café. Any other decision names its own two missing measures.
 >
 > 주문이 얼마나 들어올지, 매달 얼마가 나갈지 아직 모릅니다. 지금 자료로는 비용을 감당할 수 있을지 판단하기 어렵습니다.
 >

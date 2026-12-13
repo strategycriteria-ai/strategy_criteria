@@ -295,6 +295,15 @@ OUTPUT_FORMAT_MARKERS = (
     "하지 마라",
     "열지 마라",
     "800만 원",
+    "English request: English report and English deck",
+    "Korean request: Korean report and Korean deck",
+    "Do not print `strategy_state`",
+    "`analysis proposal:` is not a source",
+    "Do not write `원`",
+    "write Slide 1 through Slide N in that reply",
+    "this decision's own",
+    "three-line checklist",
+    "report turn and the deck turn",
 )
 NOTICE_MARKERS = (
     COPYRIGHT,
@@ -338,6 +347,15 @@ SKILL_FORMAT_MARKERS = (
     "focus phase (Focused mode)",
     "growth phase (Expanded mode)",
     "go/no-go threshold (decision boundary)",
+    "English request: English report and English deck",
+    "Korean request: Korean report and Korean deck",
+    "Do not print `strategy_state`",
+    "`analysis proposal:` is not a source",
+    "Do not write `원`",
+    "Should I change jobs?",
+    "No report and no deck.",
+    "write Slide 1 through Slide N in that reply",
+    "this decision's own",
 )
 ARTIFACT_SUFFIXES = {".jpeg", ".jpg", ".pdf", ".png", ".tar", ".txt", ".zip"}
 ALLOWED_GAP = "[" + "T" + "BD" + "]"
@@ -547,6 +565,9 @@ def validate() -> list[str]:
         "focus phase (Focused mode)",
         "growth phase (Expanded mode)",
         "go/no-go threshold (decision boundary)",
+        "No report and no deck.",
+        "Should I change jobs?",
+        "Do not print `strategy_state`",
     ):
         if marker not in lay_text:
             errors.append(f"references/lay-path.md missing contract: {marker}")
