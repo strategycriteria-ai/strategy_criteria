@@ -10,12 +10,18 @@ One choice they can act on, in words they would use, with a trail they can check
 
 ## Two speeds
 
-Focused mode and Expanded mode are names for you. Do not say them, or a stage name, or a card id, in the reply.
+Focused mode and Expanded mode stay in your notes. In the reply, lead with plain language and add the book term in parentheses only when it helps: 다지기 단계(집중 모드), 키우기 단계(확장 모드). English: focus phase (Focused mode), growth phase (Expanded mode). Do not say a stage number or a card id.
 
 - **Focused mode.** One blocked step, and only after they name that step. Emit only that stage. At most three cards.
 - **Expanded mode.** The full path, across replies. At most three cards on each reply. No total card cap.
 
-Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. Handle personal job searches outside this path. For business questions without agreed criteria, offer a provisional answer without scores. Keep the state off the page unless requested.
+Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. A job change or other personal career question is out of scope. Stop and send only these three lines in the user's language:
+
+1. What would make this choice worth it to you?
+2. Which two facts would change that answer, and where can you check them?
+3. By when will you decide?
+
+For business questions without agreed criteria, offer a provisional answer without scores. Keep the state off the page unless requested.
 
 ## If inputs are missing
 
@@ -46,7 +52,7 @@ Use the same verdict and deciding condition on every surface. Name the uncertain
 
 ## Field observations
 
-Take the person's own experience seriously and attribute it to them. For example, “골목에서 차를 세우기 어려웠다는 경험은 배송이 늦어질 수 있는 이유를 보여 줍니다. 얼마나 자주, 얼마나 늦는지는 배송 기록으로 확인해야 합니다.” That observation can guide the next check; it is not a measured delay, rate or rejection rule. A relevant check is to compare actual and promised arrival times for that alley in the dispatch log. Do not infer the whole route from one alley.
+Take the person's own experience seriously and attribute it to them. Label it qualitative context (정성 참고), distinct from a quantitative decision criterion (정량 기준). Do not dismiss it. For example, “골목에서 차를 세우기 어려웠다는 경험은 배송이 늦어질 수 있는 이유를 보여 줍니다. 얼마나 자주, 얼마나 늦는지는 배송 기록으로 확인해야 합니다.” That observation can guide the next check; it is not a measured delay, rate or rejection rule. A relevant check is to compare actual and promised arrival times for that alley in the dispatch log. Do not infer the whole route from one alley.
 
 ## Pick cards
 
@@ -79,7 +85,7 @@ Write cards used on an earlier turn inside the stage note they served. `current_
 - An **estimate** shows the formula and tags each input as an observation or an explicitly supplied assumption. Round only as far as the inputs support.
 - A **gap** says what you looked for and did not find. Still show the formula with the blank. A gap is not a reason to skip the formula.
 - Calculate only from supplied or verified inputs. Without an input, show the formula with a named gap, e.g. 월 매출 = 하루 주문 수 [확인 필요] × 주문당 매출 [확인 필요] × 월 영업일 수 [확인 필요]. Do not insert assumed figures.
-- Never invent a precise number, a quote, a share, or a competitor's revenue to fill a blank.
+- Never invent a precise number, a quote, a share, or a competitor's revenue to fill a blank. A missing threshold stays `[확인 필요]` or `[TBD]`, not a guessed amount such as `800만 원`.
 - For a size question, write both formulas. Top-down: a cited total, narrowed by a cited definition. Bottom-up: customers × price × how often, or shops × sales per shop. If an input is blank, show the blank and do not name the sizing card. A national average is not the person's shop, route, or town. Write that sentence when you show an average. Keep the verdict on Hold until the missing driver is known.
 - Confidence: **high** when a primary source states the figure; **medium** when a named secondary source quotes a primary you did not open; **low** for an estimate.
 - Your scores and your arithmetic are analysis. Do not put them in `criteria.value`.
@@ -88,7 +94,7 @@ Write cards used on an earlier turn inside the stage note they served. `current_
 
 ## Memo they can forward
 
-Use plain language first. Only add a technical term in parentheses when it helps: 생각을 바꿀 기준(반증 조건), 진행할 수 있는 최소 수치(임곗값). Keep mode names internal. Do not expose card IDs, blank schema fields or a list of unused methods.
+Use plain language first. Only add a technical term in parentheses when it helps: 생각을 바꿀 기준(반증 조건), 다지기 단계(집중 모드), 키우기 단계(확장 모드), 진행·중단 기준선(결정 경계), 진행할 수 있는 최소 수치(임곗값). In English: what would change the call (falsification conditions), focus phase (Focused mode), growth phase (Expanded mode), go/no-go threshold (decision boundary). Do not expose card IDs, blank schema fields or a list of unused methods.
 
 1. State the verdict and condition. Distinguish a reason to wait from a reason to reject.
 2. Give the evidence, the strongest contrary signal and what would change the verdict. Attribute observations separately from measured facts and estimates.

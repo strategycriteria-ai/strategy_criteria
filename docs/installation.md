@@ -1,10 +1,12 @@
 # Install and Run
 
-**Choose one tool.** You can use the skill without buying the book or signing in to GitHub. If you need a copy, [download and prepare the ZIP](#install-from-a-zip).
+**Pick one tool:** Claude, Cursor, or ChatGPT.
 
 - [Claude](#claude-hosted) · Upload the skill ZIP under **Plugins → Add → Upload plugin**.
 - [Cursor](#cursor) · Extract the ZIP and put the `strategy-is-criteria` folder in your project's `.cursor/skills/`.
 - [ChatGPT](#chatgpt) · Select **Plugins → Skills → Add → Upload** if your workspace allows it.
+
+You can use the skill without buying the book or signing in to GitHub. If you need a copy, [download and prepare the ZIP](#install-from-a-zip).
 
 For another tool, see [platform setup](#platform-setup).
 

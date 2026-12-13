@@ -8,10 +8,10 @@ Always answer in the user's language. Follow [SKILL.md](../SKILL.md) for timing 
 
 ## One verdict, two formats
 
-For each decision, reuse one line: **verdict — condition**. The report opening, outline title 1 and first slide title must convey the exact same decision for the same action. In the same language copy the line verbatim, apart from slide numbering. For slides alone, decide once before writing titles.
+For each decision, reuse one line: **verdict — condition**. The written report and the slide deck share the exact same verdict: Proceed, Hold or Stop (진행, 보류 or 중단). The report opening, outline title 1 and first slide title must convey the exact same decision for the same action. In the same language copy the line verbatim, apart from slide numbering. For slides alone, decide once before writing titles.
 
 - Proceed / 진행: identify the satisfied condition. Stop / 중단: name the demonstrated reason that rules out this action.
-- Hold / 보류: use `보류 — [핵심 수치 1]와 [핵심 수치 2] 확인 후 결정`. Replace the slots with the actual missing measures, not guessed values. Example: `보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정`. For one gap, name only that check, e.g. `보류 — 입점 허가 여부 확인 후 결정`. Never turn missing data into “열지 마세요”. This title overrides the full-sentence rule.
+- Hold / 보류: when required data is missing, Slide 1 uses a Hold action title, `Hold — verify [2 key numbers] before deciding` or `보류 — [핵심 수치 2개] 확인 후 결정`. Replace the slots with the actual missing measures, not guessed values. The two-measure form is `보류 — [핵심 수치 1]와 [핵심 수치 2] 확인 후 결정`. Example: `보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정`. For one gap, name only that check, e.g. `보류 — 입점 허가 여부 확인 후 결정`. Never turn missing data into “No”, “Do not open”, “하지 마라”, “열지 마라”, or “열지 마세요”. This title overrides the full-sentence rule.
 - Keep that verdict in the summary, notes and closing slide too. Do not recommend a different course just to sound decisive.
 
 ## Format selection
@@ -42,7 +42,7 @@ Start the one-page memo with the verdict line. Explain why, what would change th
 
 ### Gaps and next action
 
-Use `[확인 필요]` in Korean, `[To verify]` in English, or the localized equivalent. Do not substitute `?`, zero or a plausible amount. This also applies to a date that is still 미정. Keep unsupplied state values empty. Preserve estimates as estimates with a formula and sourced inputs.
+Use `[확인 필요]` in Korean, `[To verify]` or `[TBD]` in English, or the localized equivalent. Do not substitute `?`, zero or a plausible amount such as `800만 원`. This also applies to a date that is still 미정. Keep unsupplied state values empty. Preserve estimates as estimates with a formula and sourced inputs.
 
 Specify one check: what to obtain, where or from whom, and by when. An unset action date stays visible. Example: “매장 계산대의 결제 내역에서 취소분을 뺀 하루 주문 수를 집계하세요. 기한: [확인 필요].” Use the same action throughout.
 

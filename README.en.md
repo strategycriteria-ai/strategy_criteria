@@ -6,6 +6,12 @@
 
 [Install the skill](#supported-agents) · [More examples](#more-examples) · [About the book](#about-the-book)
 
+**Pick one tool.**
+
+- [Claude](docs/installation.md#claude-hosted)
+- [Cursor](docs/installation.md#cursor)
+- [ChatGPT](docs/installation.md#chatgpt)
+
 **Try this fictional question.** After setup, paste it into a new chat.
 
 ```text
@@ -80,7 +86,7 @@ Name the format in your request. Otherwise, the agent asks once, unless you say 
 - **Slide deck** · “Show the case for a small pilot in 5–7 slides. Start with an outline.” The agent waits for approval unless you request the full deck now.
 - **Same decision, new audience** · “Convert it into a slide deck. Keep the figures, sources and ranking.”
 
-The report and the first slide share the same verdict (**Proceed, Hold or Stop**) and condition. Missing evidence means wait, not reject. If only one check matters, the title names just that check.
+The written report and the slide deck share the exact same verdict (**Proceed, Hold or Stop**) and condition. Missing evidence means wait, not reject. Do not title the slide “No” or “Do not open.” When numbers are missing, use `Hold — verify [2 key numbers] before deciding`. If only one check matters, the title names just that check.
 
 > **Hold — decide after checking daily paid orders and monthly fixed costs**
 >

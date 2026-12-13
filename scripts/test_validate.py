@@ -604,6 +604,22 @@ class ValidatorTests(unittest.TestCase):
             )
         )
 
+    def test_rejects_stale_private_install_url(self) -> None:
+        stale = "https://github.com/peter" + "1125/strategy-is-criteria-skill.git"
+
+        def mutate(root: Path) -> None:
+            path = root / "docs/use-case-market-entry.md"
+            path.write_text(path.read_text(encoding="utf-8") + "\n" + stale + "\n", encoding="utf-8")
+
+        self.assert_invalid(mutate)
+
+    def test_rejects_bare_unfilled_marker(self) -> None:
+        def mutate(root: Path) -> None:
+            path = root / "references/lay-path.md"
+            path.write_text(path.read_text(encoding="utf-8") + "\n" + "T" + "BD\n", encoding="utf-8")
+
+        self.assert_invalid(mutate)
+
     def test_rejects_missing_check_and_scope_boundaries(self) -> None:
         for path, rule in (
             ("SKILL.md", "Missing evidence alone never means Stop."),
@@ -1518,6 +1534,97 @@ class DocumentationTests(unittest.TestCase):
                 self.assertIn("Convert it into a slide deck.", text)
             if path.name == "README.md":
                 self.assertIn("슬라이드로 써 주세요", text)
+
+    def test_report_and_slide_share_one_verdict(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            text = self.read_doc(relative)
+            self.assertIn("exact same verdict", text, relative)
+            for verdict in ("Proceed", "Hold", "Stop", "진행", "보류", "중단"):
+                self.assertIn(verdict, text, f"{relative}: {verdict}")
+
+    def test_missing_data_uses_hold_slide_title(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            text = self.read_doc(relative)
+            self.assertIn("Hold — verify [2 key numbers] before deciding", text, relative)
+            self.assertIn("보류 — [핵심 수치 2개] 확인 후 결정", text, relative)
+            self.assertIn("Do not open", text, relative)
+            self.assertIn("하지 마라", text, relative)
+            self.assertIn("열지 마라", text, relative)
+        korean = self.read_doc("README.md")
+        self.assertIn("보류 — [핵심 수치 2개] 확인 후 결정", korean)
+        self.assertIn("하지 마라", korean)
+        self.assertIn("열지 마라", korean)
+        english = self.read_doc("README.en.md")
+        self.assertIn("Hold — verify [2 key numbers] before deciding", english)
+        self.assertIn("Do not open", english)
+
+    def test_next_step_names_context_and_career_exit(self) -> None:
+        skill = self.read_doc("SKILL.md")
+        lay = self.read_doc("references/lay-path.md")
+        formats = self.read_doc("references/output-formats.md")
+        for text in (skill, lay, formats):
+            self.assertIn("by when", text)
+            self.assertIn("800만 원", text)
+        gap = "[" + "T" + "BD" + "]"
+        self.assertIn(gap, skill)
+        self.assertIn(gap, formats)
+        for text in (skill, lay):
+            self.assertIn("정성 참고", text)
+            self.assertIn("정량 기준", text)
+            for line in (
+                "1. What would make this choice worth it to you?",
+                "2. Which two facts would change that answer, and where can you check them?",
+                "3. By when will you decide?",
+            ):
+                self.assertIn(line, text)
+
+    def test_plain_language_leads_and_book_terms_follow(self) -> None:
+        for relative in ("SKILL.md", "references/lay-path.md"):
+            text = self.read_doc(relative)
+            for phrase in (
+                "생각을 바꿀 기준(반증 조건)",
+                "다지기 단계(집중 모드)",
+                "키우기 단계(확장 모드)",
+                "진행·중단 기준선(결정 경계)",
+                "what would change the call (falsification conditions)",
+                "focus phase (Focused mode)",
+                "growth phase (Expanded mode)",
+                "go/no-go threshold (decision boundary)",
+            ):
+                self.assertIn(phrase, text, f"{relative}: {phrase}")
+
+    def test_pick_one_tool_selector_opens_each_guide(self) -> None:
+        links = (
+            ("Claude", "claude-hosted"),
+            ("Cursor", "cursor"),
+            ("ChatGPT", "chatgpt"),
+        )
+        for path in (*LOCALIZED_READMES, ROOT / "README.ko.md"):
+            intro = self.read_doc(path.relative_to(ROOT).as_posix()).split("\n## ", 1)[0]
+            for app, section in links:
+                self.assertIn(f"- [{app}](docs/installation.md#{section})", intro, path.name)
+        head = "\n".join(self.read_doc("docs/installation.md").splitlines()[:12])
+        self.assertIn("Pick one tool", head)
+        for app, section in links:
+            self.assertIn(f"- [{app}](#{section})", head)
+
+    def test_public_repository_urls_have_no_stale_install_path(self) -> None:
+        stale = "peter" + "1125/strategy-is-criteria-skill"
+        public = "https://github.com/strategycriteria-ai/strategy_criteria"
+        scanned = 0
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in {
+                ".md",
+                ".py",
+                ".yaml",
+                ".json",
+            }:
+                continue
+            scanned += 1
+            self.assertNotIn(stale, path.read_text(encoding="utf-8"), path.as_posix())
+        self.assertGreater(scanned, 0)
+        for path in (*LOCALIZED_READMES, ROOT / "docs/installation.md"):
+            self.assertIn(public, path.read_text(encoding="utf-8"), path.name)
 
 
 if __name__ == "__main__":
