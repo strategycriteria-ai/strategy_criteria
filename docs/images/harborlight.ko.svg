@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="436" viewBox="0 0 720 436" lang="ko" role="img" aria-labelledby="harborlight-ko-title harborlight-ko-desc" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <title id="harborlight-ko-title">시범 판매도 미루는 게 좋습니다</title>
+  <desc id="harborlight-ko-desc">남은 28일에 비해 A사는 17일이 더 필요하고 B사도 예상대로라면 이틀이 더 필요합니다.</desc>
+  <rect x="0" y="0" width="720" height="436" fill="#faf9f6"/>
+  <rect x="40" y="36" width="8" height="24" fill="#752337"/>
+  <text x="60" y="56" font-size="24" font-weight="700" fill="#752337">그럼 시범 판매는요?</text>
+  <text x="680" y="56" font-size="24" font-weight="500" fill="#505655" text-anchor="end">7월 14일 · 2주 뒤</text>
+  <text x="40" y="112" font-size="40" font-weight="700" fill="#20201f" letter-spacing="-1">시범 판매도 미루는 게 좋습니다</text>
+  <text x="40" y="156" font-size="28" font-weight="500" fill="#505655">기한까지 28일 남았습니다.</text>
+  <text x="40" y="212" font-size="28" font-weight="600" fill="#20201f">A사  ·  45일 확정</text>
+  <text x="680" y="212" font-size="28" font-weight="700" fill="#752337" text-anchor="end">17일 초과</text>
+  <rect x="40" y="228" width="392" height="24" fill="#c3c9c7"/>
+  <rect x="432" y="228" width="238" height="24" fill="#752337"/>
+  <text x="40" y="304" font-size="28" font-weight="600" fill="#20201f">B사  ·  30일 예상</text>
+  <text x="680" y="304" font-size="28" font-weight="700" fill="#752337" text-anchor="end">2일 초과</text>
+  <rect x="40" y="320" width="392" height="24" fill="#c3c9c7"/>
+  <rect x="432" y="320" width="28" height="24" fill="#752337"/>
+  <path d="M432 220V268M432 312V356" stroke="#20201f" stroke-width="2" fill="none"/>
+  <rect x="0" y="380" width="720" height="56" fill="#efede8"/>
+  <text x="40" y="416" font-size="28" font-weight="600" fill="#20201f">가장 빠른 일정으로도 이틀이 모자랍니다.</text>
+</svg>

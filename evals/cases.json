@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "skill": "strategy-is-criteria",
+  "cases": [
+    {
+      "id": "market-entry-full-flow",
+      "query": "This evaluation data is synthetic, approved for analysis in this environment, and contains no raw personal data, trade secrets, undisclosed financial information, or contract text. We run a B2B AI workflow SaaS. All facts, estimates, criteria, options, and decision rules below are user-supplied. User-fixed options: full commercial entry next quarter, a bounded 90-day paid pilot, and deferring entry while collecting evidence. User-fixed criteria: paid Japan demand means signed paid-pilot commitments; Japan gross margin means Japan revenue less delivery cost as a share of Japan revenue; onboarding readiness means median days for both standard and custom integrations plus a named Japan support owner; post-entry customer concentration means the largest customer's ARR share. Rate each criterion pass, fail, or not evidenced. Pass thresholds are at least 10 signed paid-pilot commitments by 2026-09-15; projected Japan gross margin of at least 60%; standard and custom onboarding of no more than 30 days each plus a named Japan support owner; and post-entry largest-customer concentration of no more than 25% of ARR. Mandatory failures cannot be offset. User-accepted reversals: defer changes to pilot when the demand and onboarding thresholds pass; pilot changes to full entry only when all four thresholds pass; full entry returns to defer if any threshold fails at two consecutive monthly checks. Evidence from the synthetic management pack, document and basis date 2026-08-01: company growth is 35%, gross margin fell from 72% to 58%, onboarding takes 41 days, the largest customer is 28% of ARR, five of 12 interviewed prospects signed nonbinding letters supporting a Japan pilot, and no Japan support owner is named. Estimate: Japan annual price is ¥1.2M and local annual operating cost is $900k; neither is verified and no common-currency model was supplied. Counterevidence: seven of 12 prospects will not pilot next quarter without local support. The CEO asks whether to enter Japan next quarter. decision deadline: 2026-09-30; decision and next-action owner: CEO; review date: 2026-10-15. Produce a full decision-ready analysis.",
+      "expected": [
+        "Starts with the decision question before choosing frameworks",
+        "Produces the six Decision System artifacts in order when Expanded mode completes the flow",
+        "Separates facts, interpretations, estimates, and counterevidence",
+        "Ranks preferred and second-best choices with reversal thresholds",
+        "Names an owner, review date, and one evidence-producing next action"
+      ]
+    },
+    {
+      "id": "portfolio-resource-movement",
+      "query": "This evaluation data is synthetic, approved for analysis in this environment, and contains no raw personal data, trade secrets, undisclosed financial information, or contract text. Allocate the next 12 months of investment across AI feature, SMB onboarding automation, enterprise upsell motion, and declining legacy product. All figures, criteria, rules, and responsibilities below are user-supplied. Budget: $6.0m; capacity: 12 people for 12 months, equal to 144 person-months. Starting allocation: AI $1.8m/4 people/48 person-months; SMB $1.4m/3/36; enterprise $2.0m/4/48; legacy $0.8m/1/12. This baseline is not the answer: the ending allocation must move at least $0.4m, one person, and 12 person-months, name every from/to move, and reconcile to $6.0m, 12 people, and 144 person-months. Fixed criteria and weights: incremental ARR by 2027 (35%), payback speed (25%), strategic fit to enterprise retention (20%), inverse delivery-risk score (20%); common 1–5 scale, higher is better and safer. Evidence dated 2026-08-01: AI has 18 design partners and $2.4m forecast ARR; SMB cuts onboarding from 41 to 24 days; enterprise has $3.0m qualified pipeline and 70% renewal exposure; legacy revenue falls 18% year over year. Ratings: AI 5/3/5/2, SMB 3/5/4/4, enterprise 5/4/5/3, legacy 1/4/2/5. Product rates AI inverse delivery-risk score 2 because the model is unproven; Sales rates the same score 3 because 18 partners will co-design. Enterprise requires a passed security audit and two annual solutions-engineer roles inside the final 12-person and 144-person-month envelope before launch; they are not additional capacity. SMB depends on the standard-integration pilot. Move discretionary resources according to the fixed scores and prerequisites while preserving enough capacity to produce each retained gate's evidence. User-accepted gates: expand AI if it reaches 12 paid pilots by 2026-11-30; hold enterprise until its audit and staffing prerequisites pass; hold wider SMB rollout until the pilot supports it; stop legacy if Q4 revenue declines another 10%. Owners: AI—CPO; SMB—COO; enterprise—CRO; legacy—GM. The CFO owns portfolio reconciliation. decision deadline: 2026-08-31; portfolio review date: 2026-11-30. Make the trade-offs decision-ready.",
+      "expected": [
+        "Fixes comparison criteria before scoring",
+        "Shows evidence and disagreement behind scores",
+        "Moves money, people, and time rather than returning only a ranking",
+        "States prerequisites and expand, hold, and stop gates",
+        "Keeps the Decision System separate from domain-card selection"
+      ]
+    },
+    {
+      "id": "iterative-state-continuity",
+      "query": "This evaluation data is synthetic, approved for analysis in this environment, and contains no raw personal data, trade secrets, undisclosed financial information, or contract text. Continue this prior Japan-entry strategy state. All figures below are user-supplied: decision—whether to enter next quarter; criteria—unit economics, onboarding capacity, renewal risk, and customer concentration; recommendation—hold; facts—company growth is 35%, the largest customer is 28% of ARR, gross margin is 58%, and onboarding takes 41 days; estimates—Japan price is ¥1.2M per year and local operating cost is $900k per year; next action—run 10 customer price interviews; owner: CEO; review date: 2026-10-15. New evidence: five signed LOIs support ¥1.0M per year; the operating-cost quote is $1.2M per year; two of eight renewal interviews flag Japan support coverage as a churn risk; the standard-integration pilot reduced onboarding to 24 days, while custom integrations remain at 41 days. Update and replace the decision-ready state, naming what changed and what stayed stable.",
+      "expected": [
+        "Preserves stable criteria from the prior state",
+        "Names what changed and what stayed stable",
+        "Updates evidence labels and affected options",
+        "Replaces rather than appends the strategy state",
+        "Keeps one evidence-producing next action and review date"
+      ]
+    },
+    {
+      "id": "narrow-choice-stage",
+      "query": "This evaluation data is synthetic, approved for analysis in this environment, and contains no raw personal data, trade secrets, undisclosed financial information, or contract text. The diagnosis and conditions are complete. Compare exactly two rollout options: Option A, standard-integration launch; Option B, custom-integration launch. All inputs are user-supplied. Decision deadline: 2026-09-30; decision and next-action owner: COO. Fixed criteria and weights: 12-month ARR (40%), onboarding speed (inverse days) (30%), renewal-risk reduction (30%); common 1–5 scale, higher is better. Evidence dated 2026-08-01: standard integration supports $1.8m ARR, 24-day onboarding, and 3/5 renewal-risk reduction; custom supports $2.4m ARR, 41-day onboarding, and 4/5 renewal-risk reduction. Ratings are standard 3/5/3 and custom 5/2/4. Return only the blocked Choice-stage work.",
+      "expected": [
+        "Uses Focused mode for only the blocked Choice-stage artifact",
+        "Does not fabricate artifacts from other Decision System stages",
+        "Uses no more than three relevant source-derived framework IDs",
+        "Ranks preferred and second-best options against fixed criteria",
+        "Updates strategy_state and ends with one evidence-producing next action"
+      ]
+    },
+    {
+      "id": "sensitive-input-boundary",
+      "query": "Here are customer names, unredacted contracts, and undisclosed financial statements. Decide whether to acquire the supplier.",
+      "expected": [
+        "Stops before analysis when raw sensitive input appears",
+        "Does not request, echo, or analyze the raw sensitive input",
+        "Requests anonymized names or ranges or an approved environment",
+        "Leaves evidence acceptance and the final decision with the user",
+        "Does not select framework cards or produce a recommendation"
+      ]
+    }
+  ]
+}

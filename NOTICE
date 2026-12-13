@@ -1,0 +1,51 @@
+Strategy Is Criteria
+
+Copyright (c) 2026 Joonmo Park, Eungang Choi
+
+The MIT License in LICENSE covers the original files distributed with this
+skill, including the instructions, framework guides, code, documentation
+and diagrams.
+
+Book rights
+
+CRITERIA: 비즈니스 판단의 기준 is a separate work. The book manuscript,
+PDF, cover artwork and page layout are not distributed with this skill
+or licensed under its MIT License. All rights in the book are reserved
+by their respective holders. This does not limit the MIT permissions
+for the skill files listed above.
+
+Third-party attribution
+
+Presentation and workflow ideas in references/output-formats.md were adapted from brianlee0113/hire-your-mck.
+
+- Project: https://github.com/brianlee0113/hire-your-mck
+- Commit: 2b393bc611f60e5f052c3ccb0157936045c11f8b
+- Accessed: 2026-12-11
+- Copyright (c) 2026 Brian Lee
+- License: MIT License
+
+Only high-level presentation and workflow concepts were adapted, in original wording. No code was copied. No McKinsey branding was copied. No renderer, slide schema, verification script, or archetype catalog was copied.
+
+The MIT License permission notice follows.
+
+MIT License
+
+Copyright (c) 2026 Brian Lee
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

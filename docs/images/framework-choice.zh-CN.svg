@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="752" viewBox="0 0 720 752" lang="zh-CN" role="img" aria-labelledby="framework-choice-zh-CN-title framework-choice-zh-CN-desc" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <title id="framework-choice-zh-CN-title">技能如何选择分析框架？</title>
+  <desc id="framework-choice-zh-CN-desc">用假设树检验合作伙伴能否按时启动销售。用户要求确认能在 28 天内启动。A 需要 45 天，B 预计需要 30 天，因此建议暂缓试点。</desc>
+  <defs>
+    <marker id="framework-choice-zh-CN-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#505655"/></marker>
+    <marker id="framework-choice-zh-CN-chosen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#752337"/></marker>
+    <marker id="framework-choice-zh-CN-link" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#284f66"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="752" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="52" font-size="24" font-weight="600" fill="#505655" text-anchor="middle">提问示例</text>
+  <text x="360" y="104" font-size="40" font-weight="700" fill="#20201f" text-anchor="middle">“现在可以开始试点吗？”</text>
+  <path d="M40 136H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="360" y="180" font-size="28" font-weight="700" fill="#20201f" text-anchor="middle">做决定前，需要弄清楚什么？</text>
+  <path d="M336 196V204Q336 212 328 212H148Q140 212 140 220V236" fill="none" stroke="#505655" stroke-width="2" marker-end="url(#framework-choice-zh-CN-arrow)"/>
+  <path d="M384 196V204Q384 212 392 212H572Q580 212 580 220V236" fill="none" stroke="#505655" stroke-width="2" marker-end="url(#framework-choice-zh-CN-arrow)"/>
+  <path d="M360 196V236" fill="none" stroke="#752337" stroke-width="3" marker-end="url(#framework-choice-zh-CN-chosen)"/>
+  <path d="M360 396V436" fill="none" stroke="#752337" stroke-width="3" marker-end="url(#framework-choice-zh-CN-chosen)"/>
+  <rect x="40" y="240" width="200" height="156" rx="8" fill="#fff" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="140" y="276" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">先核实</text>
+  <text x="140" y="316" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">哪些问题？</text>
+  <path d="M60 332h160" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="140" y="372" font-size="28" font-weight="700" fill="#505655" text-anchor="middle">议题树</text>
+  <rect x="260" y="240" width="200" height="156" rx="8" fill="#f5e9e9" stroke="#752337" stroke-width="2.5"/>
+  <text x="360" y="276" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">这个假设</text>
+  <text x="360" y="316" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">成立吗？</text>
+  <path d="M280 332h160" fill="none" stroke="#d8b4ba" stroke-width="1.5"/>
+  <text x="360" y="372" font-size="28" font-weight="700" fill="#752337" text-anchor="middle">假设树</text>
+  <rect x="480" y="240" width="200" height="156" rx="8" fill="#fff" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="580" y="276" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">哪个方案</text>
+  <text x="580" y="316" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">更合适？</text>
+  <path d="M500 332h160" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="580" y="372" font-size="28" font-weight="700" fill="#505655" text-anchor="middle">决策矩阵</text>
+  <rect x="40" y="440" width="640" height="96" rx="8" fill="#752337" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="476" font-size="24" font-weight="500" fill="#f6e2e5" text-anchor="middle">本例要检验的假设</text>
+  <text x="360" y="516" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">合作伙伴能在期限内启动销售。</text>
+  <text x="40" y="584" font-size="24" font-weight="700" fill="#505655">你的条件</text>
+  <text x="180" y="584" font-size="24" font-weight="500" fill="#20201f">合作伙伴必须确认能在 28 天内启动。</text>
+  <path d="M40 604H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="40" y="644" font-size="24" font-weight="700" fill="#505655">现有信息</text>
+  <text x="180" y="644" font-size="24" font-weight="500" fill="#20201f">A 确认需要 45 天，B 预计需要 30 天。</text>
+  <path d="M40 664H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="40" y="704" font-size="24" font-weight="700" fill="#505655">建议</text>
+  <text x="180" y="704" font-size="24" font-weight="700" fill="#20201f">两家都赶不上期限，先暂缓试点。</text>
+</svg>

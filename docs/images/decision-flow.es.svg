@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="416" viewBox="0 0 720 416" lang="es" role="img" aria-labelledby="decision-flow-es-title decision-flow-es-desc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <title id="decision-flow-es-title">Aún es pronto para lanzar</title>
+  <desc id="decision-flow-es-desc">Cuatro compradores firmaron cartas de intención, pero ninguno se comprometió a pagar. Confirma cuándo podría empezar el piloto.</desc>
+  <rect x="0" y="0" width="720" height="416" fill="#faf9f6"/>
+  <rect x="40" y="36" width="8" height="24" fill="#752337"/>
+  <text x="60" y="56" font-size="24" font-weight="700" fill="#752337">¿Lanzamos el producto ya?</text>
+  <text x="680" y="56" font-size="24" font-weight="500" fill="#505655" text-anchor="end">30 de junio</text>
+  <text x="40" y="112" font-size="40" font-weight="700" fill="#20201f" letter-spacing="-1">Aún es pronto para lanzar</text>
+  <path d="M40 140H680M360 164V272" stroke="#d7d3ca" stroke-width="1.5" fill="none"/>
+  <text x="200" y="180" font-size="24" font-weight="600" fill="#505655" text-anchor="middle">Cartas de intención</text>
+  <text x="200" y="256" font-size="56" font-weight="700" fill="#20201f" text-anchor="middle">4</text>
+  <rect x="108" y="272" width="40" height="12" fill="#505655"/>
+  <rect x="156" y="272" width="40" height="12" fill="#505655"/>
+  <rect x="204" y="272" width="40" height="12" fill="#505655"/>
+  <rect x="252" y="272" width="40" height="12" fill="#505655"/>
+  <text x="520" y="180" font-size="24" font-weight="600" fill="#505655" text-anchor="middle">Compromisos de pago</text>
+  <text x="520" y="256" font-size="56" font-weight="700" fill="#752337" text-anchor="middle">0</text>
+  <rect x="428" y="272" width="40" height="12" fill="none" stroke="#868583" stroke-width="1.5"/>
+  <rect x="476" y="272" width="40" height="12" fill="none" stroke="#868583" stroke-width="1.5"/>
+  <rect x="524" y="272" width="40" height="12" fill="none" stroke="#868583" stroke-width="1.5"/>
+  <rect x="572" y="272" width="40" height="12" fill="none" stroke="#868583" stroke-width="1.5"/>
+  <rect x="0" y="316" width="720" height="100" fill="#efede8"/>
+  <text x="40" y="348" font-size="24" font-weight="600" fill="#505655">Pregunta a tu socio</text>
+  <text x="40" y="396" font-size="28" font-weight="700" fill="#20201f" letter-spacing="-0.6">«¿Podemos iniciar el piloto en seis semanas?»</text>
+</svg>

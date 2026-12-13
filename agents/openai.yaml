@@ -1,0 +1,4 @@
+interface:
+  display_name: "Strategy Is Criteria"
+  short_description: "Make a business choice with the rules fixed first"
+  default_prompt: "Use $strategy-is-criteria to structure this business decision. Use a written report unless I ask for a slide deck, and preserve a compact decision state."

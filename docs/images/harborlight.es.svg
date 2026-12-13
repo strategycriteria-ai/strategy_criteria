@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="436" viewBox="0 0 720 436" lang="es" role="img" aria-labelledby="harborlight-es-title harborlight-es-desc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <title id="harborlight-es-title">Aplaza también la prueba piloto</title>
+  <desc id="harborlight-es-desc">Quedan 28 días. El socio A se pasaría 17 días del plazo y el socio B, según su estimación, 2 días.</desc>
+  <rect x="0" y="0" width="720" height="436" fill="#faf9f6"/>
+  <rect x="40" y="36" width="8" height="24" fill="#752337"/>
+  <text x="60" y="56" font-size="24" font-weight="700" fill="#752337">¿Y la prueba piloto?</text>
+  <text x="680" y="56" font-size="24" font-weight="500" fill="#505655" text-anchor="end">14 de julio · Dos semanas después</text>
+  <text x="40" y="112" font-size="36" font-weight="700" fill="#20201f" letter-spacing="-1">Aplaza también la prueba piloto</text>
+  <text x="40" y="156" font-size="28" font-weight="500" fill="#505655">Quedan 28 días.</text>
+  <text x="40" y="212" font-size="28" font-weight="600" fill="#20201f">Socio A  ·  45 días confirmados</text>
+  <text x="680" y="212" font-size="28" font-weight="700" fill="#752337" text-anchor="end">17 días tarde</text>
+  <rect x="40" y="228" width="392" height="24" fill="#c3c9c7"/>
+  <rect x="432" y="228" width="238" height="24" fill="#752337"/>
+  <text x="40" y="304" font-size="28" font-weight="600" fill="#20201f">Socio B  ·  30 días estimados</text>
+  <text x="680" y="304" font-size="28" font-weight="700" fill="#752337" text-anchor="end">2 días tarde</text>
+  <rect x="40" y="320" width="392" height="24" fill="#c3c9c7"/>
+  <rect x="432" y="320" width="28" height="24" fill="#752337"/>
+  <path d="M432 220V268M432 312V356" stroke="#20201f" stroke-width="2" fill="none"/>
+  <rect x="0" y="380" width="720" height="56" fill="#efede8"/>
+  <text x="40" y="416" font-size="24" font-weight="600" fill="#20201f">Incluso la opción más rápida se pasa dos días.</text>
+</svg>

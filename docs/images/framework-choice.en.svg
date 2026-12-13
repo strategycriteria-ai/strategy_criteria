@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="752" viewBox="0 0 720 752" lang="en" role="img" aria-labelledby="framework-choice-en-title framework-choice-en-desc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <title id="framework-choice-en-title">How does the skill choose a framework?</title>
+  <desc id="framework-choice-en-desc">The hypothesis tree tests whether a partner can start in time. A confirmed start within 28 days is required. A needs 45 days and B estimates 30, so the pilot goes on hold.</desc>
+  <defs>
+    <marker id="framework-choice-en-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#505655"/></marker>
+    <marker id="framework-choice-en-chosen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#752337"/></marker>
+    <marker id="framework-choice-en-link" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#284f66"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="752" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="52" font-size="24" font-weight="600" fill="#505655" text-anchor="middle">Example question</text>
+  <text x="360" y="104" font-size="36" font-weight="700" fill="#20201f" text-anchor="middle">“Should we start a pilot?”</text>
+  <path d="M40 136H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="360" y="180" font-size="28" font-weight="700" fill="#20201f" text-anchor="middle">What do you need to find out?</text>
+  <path d="M336 196V204Q336 212 328 212H148Q140 212 140 220V236" fill="none" stroke="#505655" stroke-width="2" marker-end="url(#framework-choice-en-arrow)"/>
+  <path d="M384 196V204Q384 212 392 212H572Q580 212 580 220V236" fill="none" stroke="#505655" stroke-width="2" marker-end="url(#framework-choice-en-arrow)"/>
+  <path d="M360 196V236" fill="none" stroke="#752337" stroke-width="3" marker-end="url(#framework-choice-en-chosen)"/>
+  <path d="M360 396V436" fill="none" stroke="#752337" stroke-width="3" marker-end="url(#framework-choice-en-chosen)"/>
+  <rect x="40" y="240" width="200" height="156" rx="8" fill="#fff" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="140" y="276" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">What should</text>
+  <text x="140" y="316" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">we check first?</text>
+  <path d="M60 332h160" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="140" y="372" font-size="24" font-weight="700" fill="#505655" text-anchor="middle">Issue tree</text>
+  <rect x="260" y="240" width="200" height="156" rx="8" fill="#f5e9e9" stroke="#752337" stroke-width="2.5"/>
+  <text x="360" y="276" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">Does our</text>
+  <text x="360" y="316" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">idea hold up?</text>
+  <path d="M280 332h160" fill="none" stroke="#d8b4ba" stroke-width="1.5"/>
+  <text x="360" y="372" font-size="24" font-weight="700" fill="#752337" text-anchor="middle">Hypothesis tree</text>
+  <rect x="480" y="240" width="200" height="156" rx="8" fill="#fff" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="580" y="276" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">Which option</text>
+  <text x="580" y="316" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">fits best?</text>
+  <path d="M500 332h160" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="580" y="372" font-size="24" font-weight="700" fill="#505655" text-anchor="middle">Decision matrix</text>
+  <rect x="40" y="440" width="640" height="96" rx="8" fill="#752337" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="476" font-size="24" font-weight="500" fill="#f6e2e5" text-anchor="middle">The assumption to test</text>
+  <text x="360" y="516" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">A partner can start in time.</text>
+  <text x="40" y="584" font-size="24" font-weight="700" fill="#505655">Your rule</text>
+  <text x="180" y="584" font-size="24" font-weight="500" fill="#20201f">Confirm a start within 28 days.</text>
+  <path d="M40 604H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="40" y="644" font-size="24" font-weight="700" fill="#505655">Evidence</text>
+  <text x="180" y="644" font-size="24" font-weight="500" fill="#20201f">A confirms 45 days. B estimates 30.</text>
+  <path d="M40 664H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="40" y="704" font-size="24" font-weight="700" fill="#505655">Advice</text>
+  <text x="180" y="704" font-size="24" font-weight="700" fill="#20201f">Wait. Both timelines exceed 28 days.</text>
+</svg>

@@ -1,0 +1,235 @@
+# Strategy Is Criteria
+
+[English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
+
+Tell your AI agent what you need to decide and by when. Strategy Is Criteria explains what to do next, why, and what would change its advice.
+
+[Download the ZIP](https://github.com/strategycriteria-ai/strategy_criteria/archive/refs/heads/main.zip) without signing in to GitHub. Extract it and rename `strategy_criteria-main` to `strategy-is-criteria`.
+
+**Pick just the tool you use.**
+
+- [Claude](docs/installation.md#claude-hosted) · Compress the renamed folder as a ZIP and upload it via **Plugins → Add → Upload plugin**.
+- [Cursor](docs/installation.md#cursor) · Place the `strategy-is-criteria` folder in your project’s `.cursor/skills/`.
+- [ChatGPT](docs/installation.md#chatgpt) · If uploads are enabled, go to **Plugins → Skills → Add → Upload**.
+
+[Try the example](#quick-start) · [Three more examples](#more-examples) · [Install the skill](#supported-agents) · [About the book](#about-the-book) · [한국어 사용 안내](README.ko.md)
+
+<details>
+<summary>한국어로 예시 보기</summary>
+
+![시범 판매가 가능한지 검증하려고 가설 트리를 선택합니다. 사용자가 정한 조건은 28일 안에 판매를 시작한다는 확답입니다. A사는 45일이 걸리고 B사도 30일을 예상하므로 시범 판매를 보류합니다.](docs/images/framework-choice.ko.svg)
+
+![구매의향서를 낸 고객사는 4곳이지만 구매를 확정한 곳은 없습니다. 정식 출시는 미루고 협력사에 6주 안에 시범 판매를 시작할 수 있는지 확인하세요.](docs/images/decision-flow.ko.svg)
+
+![2주 뒤, 기한까지 28일 남았습니다. A사는 17일, B사는 예상대로여도 2일이 더 필요해 시범 판매도 미루는 게 좋습니다.](docs/images/harborlight.ko.svg)
+
+[질문과 답변을 한국어로 읽기](README.ko.md#빠른-시작) · [투자 전 기업 조사 등 사례 3가지](README.ko.md#상황별-사용-예시)
+
+</details>
+
+## Before you start
+
+**Quick start** · [Choose your agent](#supported-agents), then describe the decision, the deadline and what you already know. For Grok Bot or Muse, [attach the guide](docs/installation.md#chat-file) instead of installing it.
+
+## How does the skill choose a framework?
+
+The skill asks **what could change the decision**. From 100 frameworks, it picks only those that fit the question, work with the available evidence and add something new.
+
+![The hypothesis tree tests whether a partner can start in time. A confirmed start within 28 days is required. A needs 45 days and B estimates 30, so the pilot goes on hold.](docs/images/framework-choice.en.svg)
+
+**Why a hypothesis tree?** The question is whether either partner can start on time. Knowing which one is faster doesn’t answer that.
+
+The three methods are alternatives, not steps. The skill uses up to three per reply and flags missing criteria or evidence before scoring.
+
+## Quick start
+
+Try this fictional example in a new chat. In Codex, start with `$strategy-is-criteria`.
+
+> Use Strategy Is Criteria. Four buyers signed letters of intent, but none has committed to pay. We have six weeks to test a new market and need a partner to sell there. Should we launch now? Answer with what we know.
+
+![June 30. Four letters of intent, no commitments to pay. Wait on a full launch. Ask the partner to confirm whether a pilot can start within six weeks.](docs/images/decision-flow.en.svg)
+
+“Answer with what we know” gets you a first take. Otherwise, the agent may ask for missing details first.
+
+## From question to approval
+
+Two weeks later, send this update in the same chat.
+
+> July 14 update. Two buyers withdrew. We need a confirmed start within 28 days. Partner A needs 45 days. Partner B estimates 30. Should we still run the pilot? Answer now.
+
+![July 14. Put the pilot on hold. Partner A would miss the deadline by 17 days. Even Partner B’s estimate runs 2 days over.](docs/images/harborlight.en.svg)
+
+**When should we reconsider?** When a partner confirms it can start by the deadline. [See the full Harborlight case](docs/use-case-market-entry.md).
+
+## How to use it
+
+When a fact changes, give the agent the new evidence and ask which options still qualify. To present the same decision to someone else, ask for a different format. The numbers and ranking stay the same unless the evidence changes.
+
+## Choose a written report or a slide deck
+
+Name the format in your request. Otherwise, the agent asks once, unless you say “answer now.” The default is a report.
+
+- **Written report (Recommended)** · “Should we open a second café this quarter? Write a report with what we know now.”
+- **Slide deck** · “Show the case for a small pilot in 5–7 slides. Start with an outline.” The agent waits for approval unless you request the full deck now.
+- **Same decision, new audience** · “Convert it into a slide deck. Keep the figures, sources and ranking.”
+
+The report and the first slide share the same verdict (**Proceed, Hold or Stop**) and condition. Missing evidence means wait, not reject. If only one check matters, the title names just that check.
+
+> **Hold — decide after checking daily paid orders and monthly fixed costs**
+>
+> Paid orders per day: [To verify] · Monthly fixed costs: [To verify]
+>
+> Next step: Ask the landlord for a quote separating rent from fixed monthly fees. Due: [To verify]
+
+A `.pptx` file is available only if the host can create one. [Output formats](references/output-formats.md)
+
+## More examples
+
+Open a question and copy the prompt into a new chat. All three cases are fictional.
+
+<details>
+<summary>Research before investing: Revenue grew 20%. Did sales to customers other than the largest one grow too?</summary>
+
+> Use Strategy Is Criteria. Compare Gaon Tech’s 2024 and 2025 annual reports. Consolidated revenue rose from KRW 100 billion to 120 billion. Sales to Customer A, the largest customer in both years, rose from KRW 20 billion to 40 billion. I’ll only research this investment further if sales to the other customers grew in total. Did they? Cite the filing date and table for each figure you can verify. Flag anything you can’t check.
+
+**Sample answer: No. Sales to all other customers totaled KRW 80 billion in both years.** Customer A accounts for the entire net increase of KRW 20 billion. The company doesn’t meet your condition for further research.
+
+| Revenue (KRW billions) | 2024 | 2025 | Change |
+|---|---:|---:|---:|
+| Total | 100 | 120 | +20 |
+| Customer A | 20 | 40 | +20 |
+| All other customers | 80 | 80 | 0 |
+
+I used your figures. Without the reports, I can’t verify the filing dates or tables. Check the major customer disclosures in both reports to confirm they cover the same customer on the same basis.
+
+**Why an issue tree (F089)?** To find the source of growth, split revenue into two parts: Customer A and everyone else. Compare each part across years.
+
+**Don’t have the figures yet?** Attach the two public reports or link to them and ask:
+
+> Find consolidated revenue and sales to the largest customer in [company]’s two annual reports. Compare the figures by year. If you can’t tell whether the largest customer was the same in both years, tell me what’s missing instead of assuming it was.
+
+</details>
+
+<details>
+<summary>Opening a second café: Will 90 cups a day cover expenses?</summary>
+
+> Use Strategy Is Criteria. A second café would add KRW 6 million in monthly fixed costs. We charge KRW 5,000 per cup and spend KRW 2,000 per cup on ingredients and packaging. We expect to sell 90 cups a day, 25 days a month. How many cups a day would we need to break even? What if our cost per cup rises to KRW 2,500?
+
+**Sample answer: At 90 cups a day, you’d cover costs today but fall six cups short if costs rise.** Each cup now leaves KRW 3,000 toward fixed costs, so you need 80 cups a day. At the higher cost, you’d need 96. Get an updated supplier quote to check the cost per cup.
+
+**Why break-even analysis (F077)?** You need a minimum sales volume to compare with your forecast. Divide monthly fixed costs by what each cup contributes, then by days open: 6,000,000 ÷ 3,000 ÷ 25 = 80 cups a day.
+
+</details>
+
+<details>
+<summary>Choosing a supplier: What if the cheaper one misses the deadline?</summary>
+
+> Use Strategy Is Criteria. Two suppliers have confirmed prices and delivery times for the same order. A quotes KRW 9 million and 14 days. B quotes KRW 10 million and 8 days. We need delivery within 10 calendar days. Which supplier offers the lowest total price among those that meet the deadline?
+
+**Sample answer: Only B can deliver on time.** A costs KRW 1 million less but would arrive four days late. Ask A to confirm whether it can deliver within 10 days for the same price. If it can, switch to A.
+
+**Why a decision matrix (F097)?** Both offers face the same two tests. Delivery is mandatory, so check it first. Compare prices only among suppliers that qualify.
+
+</details>
+
+## Supported agents
+
+**Grok Bot or Muse (Meta)?** Skip the local install. Attach `strategy-is-criteria.txt` in a chat and try the prompt below. If you only have the ZIP, extract it and [prepare the attachment](docs/installation.md#chat-file).
+
+> Use Strategy Is Criteria from the attachment to answer this question: [your question]. If you can’t read the relevant framework, tell me what’s missing.
+
+**Already have the ZIP?** [Check the folder structure](docs/installation.md#install-from-a-zip) and [set up your agent](docs/installation.md#platform-setup). To get a fresh copy on GitHub, select **Code → Download ZIP**.
+
+<details>
+<summary>Install with Git on macOS or Linux</summary>
+
+Run these commands once. For Windows, see the [PowerShell instructions](docs/installation.md#shared-checkout).
+
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/strategycriteria-ai/strategy_criteria.git ~/.agents/skills/strategy-is-criteria
+test -f ~/.agents/skills/strategy-is-criteria/SKILL.md
+```
+
+</details>
+
+**Keep sensitive details out of prompts.** Anonymize personal data and use ranges for confidential figures. Leave out trade secrets, unpublished financials, and contract text.
+
+| Agent | [How to start](docs/installation.md) |
+|---|---|
+| Claude Code | [`/strategy-is-criteria`](docs/installation.md#claude-code) |
+| Claude hosted | Enable the [uploaded skill](docs/installation.md#claude-hosted) and ask your question. |
+| ChatGPT | Use [Skills → Add → Upload](docs/installation.md#chatgpt) if enabled in your workspace. |
+| Codex | [`$strategy-is-criteria`](docs/installation.md#codex) |
+| Cursor | Ask Agent to use [`strategy-is-criteria`](docs/installation.md#cursor). |
+| Gemini CLI | [`/skills list`](docs/installation.md#gemini-cli), then ask for `strategy-is-criteria`. |
+| OpenClaw | [`/skill strategy-is-criteria`](docs/installation.md#openclaw) |
+| OpenCode | Ask for [`strategy-is-criteria`](docs/installation.md#opencode). |
+| Hermes Agent | [`/strategy-is-criteria`](docs/installation.md#hermes-agent) |
+| Grok Bot | [Try the file in chat](docs/installation.md#grok-bot). You can then ask the Bot to save the workflow as a private skill called `strategy-is-criteria`. |
+| Muse | [Attach the file in chat](docs/installation.md#muse) and ask Muse to apply it to your question. No skill installation needed. |
+
+OpenClaw · `openclaw skills check` · [Custom `OPENCLAW_STATE_DIR`](docs/installation.md#openclaw)
+
+## About the book
+
+In *CRITERIA: 비즈니스 판단의 기준* (Korean for “Criteria for business decisions”), Joonmo Park and Eungang Choi introduce 100 ways to analyze a business decision. Strategy Is Criteria picks a method that fits your question and puts it to work with your numbers.
+
+Take the [second café example](#more-examples). Will 90 cups a day cover costs? At KRW 2,000 per cup in ingredients and packaging, the café breaks even at 80 cups. At KRW 2,500, it needs 96. The sales forecast hasn’t changed, but the supplier’s quote can change the decision.
+
+You can use the entire skill without buying the book.
+
+## Six decision stages, six framework domains
+
+You can ask about one step, such as comparing suppliers, or work through a decision over several replies. To resume later, ask for the compact decision record, `strategy_state`, and include it with your next update.
+
+<details>
+<summary>How the skill uses its 100 frameworks</summary>
+
+The six stages describe the work. Define the question, check the evidence, identify constraints, compare options, test the numbers, and set conditions for approval.
+
+The six domains group the [100 frameworks](references/tool-index.md) by topic. Each framework has a short guide called a card. The skill uses up to three per reply.
+
+| Domain | Cards |
+|---|---|
+| External environment and industry | [F001–F015](references/domain-1-external-industry.md) |
+| Customers and markets | [F016–F035](references/domain-2-customer-market.md) |
+| Capabilities and operations | [F036–F055](references/domain-3-capability-operations.md) |
+| Organization and change | [F056–F070](references/domain-4-organization-change.md) |
+| Finance and investment | [F071–F085](references/domain-5-finance-investment.md) |
+| Problem solving and decisions | [F086–F100](references/domain-6-problem-decision.md) |
+
+</details>
+
+## Further reading
+
+- [How the skill handles incomplete information](references/lay-path.md) · [Full instructions](SKILL.md)
+- [Maintenance and tests](docs/maintaining.md)
+
+<details>
+<summary>Source, credits, and original example wording</summary>
+
+The frameworks come from `criteria-business-judgment-frameworks-100-v2.55.pdf`. The repository excludes the PDF.
+
+- Page count: 288
+- `PDF viewer page = printed footer + 2`
+- SHA-256 `ed3d001b685b1fb05f2c7878b0ea83f15ea0aaf8fb6f08fd494a33908289eb59`
+
+The evaluation used synthetic personas from NVIDIA’s [Nemotron-Personas-Korea](https://huggingface.co/datasets/nvidia/Nemotron-Personas-Korea) and [Nemotron-Personas-USA](https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The datasets are available from those links.
+
+The following excerpt summarizes Harborlight’s initial choice and the condition that would change it.
+
+```text
+Preferred: bounded pilot within the approved limit.
+Reversal threshold: prefer hold if no confirmed activation path fits the six-week limit.
+```
+
+</details>
+
+## License
+
+Copyright (c) 2026 Joonmo Park, Eungang Choi
+
+The [MIT License](LICENSE) covers the project's original skill instructions, framework guides, code, documentation and diagrams. You may use them commercially, modify, redistribute or sell them. Keep the copyright and permission notices in all copies or substantial portions.
+
+The book is a separate work. Its manuscript, PDF, cover and page layout are not covered by this license. All rights in the book are reserved. See [book rights and third-party credits](NOTICE).

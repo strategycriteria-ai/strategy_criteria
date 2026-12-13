@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="752" viewBox="0 0 720 752" lang="fr" role="img" aria-labelledby="framework-choice-fr-title framework-choice-fr-desc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <title id="framework-choice-fr-title">Comment l’agent choisit-il sa méthode ?</title>
+  <desc id="framework-choice-fr-desc">L’arbre des hypothèses permet de vérifier si un partenaire peut démarrer à temps. Il faut un engagement à démarrer sous 28 jours. A a besoin de 45 jours et B en prévoit 30. Mieux vaut reporter l’essai.</desc>
+  <defs>
+    <marker id="framework-choice-fr-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#505655"/></marker>
+    <marker id="framework-choice-fr-chosen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#752337"/></marker>
+    <marker id="framework-choice-fr-link" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#284f66"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="752" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="52" font-size="24" font-weight="600" fill="#505655" text-anchor="middle">Exemple de question</text>
+  <text x="360" y="104" font-size="36" font-weight="700" fill="#20201f" text-anchor="middle">« Peut-on lancer l’essai pilote ? »</text>
+  <path d="M40 136H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="360" y="180" font-size="28" font-weight="700" fill="#20201f" text-anchor="middle">Que faut-il savoir pour se décider ?</text>
+  <path d="M336 196V204Q336 212 328 212H148Q140 212 140 220V236" fill="none" stroke="#505655" stroke-width="2" marker-end="url(#framework-choice-fr-arrow)"/>
+  <path d="M384 196V204Q384 212 392 212H572Q580 212 580 220V236" fill="none" stroke="#505655" stroke-width="2" marker-end="url(#framework-choice-fr-arrow)"/>
+  <path d="M360 196V236" fill="none" stroke="#752337" stroke-width="3" marker-end="url(#framework-choice-fr-chosen)"/>
+  <path d="M360 396V436" fill="none" stroke="#752337" stroke-width="3" marker-end="url(#framework-choice-fr-chosen)"/>
+  <rect x="40" y="240" width="200" height="156" rx="8" fill="#fff" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="140" y="276" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">Que vérifier</text>
+  <text x="140" y="316" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">en premier ?</text>
+  <path d="M60 332h160" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="140" y="372" font-size="20" font-weight="700" fill="#505655" text-anchor="middle">Arbre des enjeux</text>
+  <rect x="260" y="240" width="200" height="156" rx="8" fill="#f5e9e9" stroke="#752337" stroke-width="2.5"/>
+  <text x="360" y="276" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">L’hypothèse</text>
+  <text x="360" y="316" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">tient-elle ?</text>
+  <path d="M280 332h160" fill="none" stroke="#d8b4ba" stroke-width="1.5"/>
+  <text x="360" y="372" font-size="20" font-weight="700" fill="#752337" text-anchor="middle">Arbre d’hypothèses</text>
+  <rect x="480" y="240" width="200" height="156" rx="8" fill="#fff" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="580" y="276" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">Quelle option</text>
+  <text x="580" y="316" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">retenir ?</text>
+  <path d="M500 332h160" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="580" y="372" font-size="20" font-weight="700" fill="#505655" text-anchor="middle">Matrice de décision</text>
+  <rect x="40" y="440" width="640" height="96" rx="8" fill="#752337" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="476" font-size="24" font-weight="500" fill="#f6e2e5" text-anchor="middle">Hypothèse à vérifier</text>
+  <text x="360" y="516" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">Un partenaire peut démarrer à temps.</text>
+  <text x="40" y="584" font-size="24" font-weight="700" fill="#505655">Critère</text>
+  <text x="180" y="584" font-size="24" font-weight="500" fill="#20201f">Un début sous 28 jours doit être confirmé.</text>
+  <path d="M40 604H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="40" y="644" font-size="24" font-weight="700" fill="#505655">Délais</text>
+  <text x="180" y="644" font-size="24" font-weight="500" fill="#20201f">A confirme 45 jours. B prévoit 30 jours.</text>
+  <path d="M40 664H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="40" y="704" font-size="24" font-weight="700" fill="#505655">Conseil</text>
+  <text x="180" y="704" font-size="24" font-weight="700" fill="#20201f">Reportez l’essai. Aucun délai ne convient.</text>
+</svg>

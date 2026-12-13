@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="436" viewBox="0 0 720 436" lang="zh-CN" role="img" aria-labelledby="harborlight-zh-CN-title harborlight-zh-CN-desc" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <title id="harborlight-zh-CN-title">试点也先缓一缓</title>
+  <desc id="harborlight-zh-CN-desc">只剩 28 天，合作伙伴 A 还差 17 天，B 即使按预计时间启动也会晚 2 天。</desc>
+  <rect x="0" y="0" width="720" height="436" fill="#faf9f6"/>
+  <rect x="40" y="36" width="8" height="24" fill="#752337"/>
+  <text x="60" y="56" font-size="24" font-weight="700" fill="#752337">能先做试点吗？</text>
+  <text x="680" y="56" font-size="24" font-weight="500" fill="#505655" text-anchor="end">7 月 14 日 · 两周后</text>
+  <text x="40" y="112" font-size="40" font-weight="700" fill="#20201f" letter-spacing="-1">试点也先缓一缓</text>
+  <text x="40" y="156" font-size="28" font-weight="500" fill="#505655">只剩 28 天。</text>
+  <text x="40" y="212" font-size="28" font-weight="600" fill="#20201f">合作伙伴 A  ·  确认要 45 天</text>
+  <text x="680" y="212" font-size="28" font-weight="700" fill="#752337" text-anchor="end">晚 17 天</text>
+  <rect x="40" y="228" width="392" height="24" fill="#c3c9c7"/>
+  <rect x="432" y="228" width="238" height="24" fill="#752337"/>
+  <text x="40" y="304" font-size="28" font-weight="600" fill="#20201f">合作伙伴 B  ·  预计要 30 天</text>
+  <text x="680" y="304" font-size="28" font-weight="700" fill="#752337" text-anchor="end">晚 2 天</text>
+  <rect x="40" y="320" width="392" height="24" fill="#c3c9c7"/>
+  <rect x="432" y="320" width="28" height="24" fill="#752337"/>
+  <path d="M432 220V268M432 312V356" stroke="#20201f" stroke-width="2" fill="none"/>
+  <rect x="0" y="380" width="720" height="56" fill="#efede8"/>
+  <text x="40" y="416" font-size="28" font-weight="600" fill="#20201f">即使按最快的估计，也要晚两天。</text>
+</svg>

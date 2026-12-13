@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="752" viewBox="0 0 720 752" lang="ko" role="img" aria-labelledby="framework-choice-ko-title framework-choice-ko-desc" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <title id="framework-choice-ko-title">프레임워크는 어떻게 고를까요?</title>
+  <desc id="framework-choice-ko-desc">시범 판매가 가능한지 검증하려고 가설 트리를 선택합니다. 사용자가 정한 조건은 28일 안에 판매를 시작한다는 확답입니다. A사는 45일이 걸리고 B사도 30일을 예상하므로 시범 판매를 보류합니다.</desc>
+  <defs>
+    <marker id="framework-choice-ko-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#505655"/></marker>
+    <marker id="framework-choice-ko-chosen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#752337"/></marker>
+    <marker id="framework-choice-ko-link" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#284f66"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="752" rx="0" fill="#faf9f6" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="52" font-size="24" font-weight="600" fill="#505655" text-anchor="middle">질문 예시</text>
+  <text x="360" y="104" font-size="40" font-weight="700" fill="#20201f" text-anchor="middle">“시범 판매를 시작해도 될까요?”</text>
+  <path d="M40 136H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="360" y="180" font-size="28" font-weight="700" fill="#20201f" text-anchor="middle">무엇을 확인할지에 따라 프레임워크를 고릅니다</text>
+  <path d="M336 196V204Q336 212 328 212H148Q140 212 140 220V236" fill="none" stroke="#505655" stroke-width="2" marker-end="url(#framework-choice-ko-arrow)"/>
+  <path d="M384 196V204Q384 212 392 212H572Q580 212 580 220V236" fill="none" stroke="#505655" stroke-width="2" marker-end="url(#framework-choice-ko-arrow)"/>
+  <path d="M360 196V236" fill="none" stroke="#752337" stroke-width="3" marker-end="url(#framework-choice-ko-chosen)"/>
+  <path d="M360 396V436" fill="none" stroke="#752337" stroke-width="3" marker-end="url(#framework-choice-ko-chosen)"/>
+  <rect x="40" y="240" width="200" height="156" rx="8" fill="#fff" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="140" y="276" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">무엇부터</text>
+  <text x="140" y="316" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">확인할까?</text>
+  <path d="M60 332h160" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="140" y="372" font-size="28" font-weight="700" fill="#505655" text-anchor="middle">이슈 트리</text>
+  <rect x="260" y="240" width="200" height="156" rx="8" fill="#f5e9e9" stroke="#752337" stroke-width="2.5"/>
+  <text x="360" y="276" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">이 가정이</text>
+  <text x="360" y="316" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">맞을까?</text>
+  <path d="M280 332h160" fill="none" stroke="#d8b4ba" stroke-width="1.5"/>
+  <text x="360" y="372" font-size="28" font-weight="700" fill="#752337" text-anchor="middle">가설 트리</text>
+  <rect x="480" y="240" width="200" height="156" rx="8" fill="#fff" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="580" y="276" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">어느 쪽이</text>
+  <text x="580" y="316" font-size="28" font-weight="600" fill="#20201f" text-anchor="middle">더 나을까?</text>
+  <path d="M500 332h160" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="580" y="372" font-size="28" font-weight="700" fill="#505655" text-anchor="middle">의사결정표</text>
+  <rect x="40" y="440" width="640" height="96" rx="8" fill="#752337" stroke="none" stroke-width="1.5"/>
+  <text x="360" y="476" font-size="24" font-weight="500" fill="#f6e2e5" text-anchor="middle">이 사례에서 검증할 가정</text>
+  <text x="360" y="516" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">협력사가 기한 안에 판매를 시작할 수 있다.</text>
+  <text x="40" y="584" font-size="24" font-weight="700" fill="#505655">판단 기준</text>
+  <text x="180" y="584" font-size="24" font-weight="500" fill="#20201f">28일 안에 시작할 수 있다는 확답이 필요합니다.</text>
+  <path d="M40 604H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="40" y="644" font-size="24" font-weight="700" fill="#505655">근거</text>
+  <text x="180" y="644" font-size="24" font-weight="500" fill="#20201f">A사 45일 확정 · B사 30일 예상</text>
+  <path d="M40 664H680" fill="none" stroke="#d7d3ca" stroke-width="1.5"/>
+  <text x="40" y="704" font-size="24" font-weight="700" fill="#505655">결론</text>
+  <text x="180" y="704" font-size="24" font-weight="700" fill="#20201f">두 일정 모두 28일을 넘겨 시범 판매를 보류합니다.</text>
+</svg>

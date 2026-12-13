@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="436" viewBox="0 0 720 436" lang="en" role="img" aria-labelledby="harborlight-en-title harborlight-en-desc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <title id="harborlight-en-title">Wait on the pilot, too</title>
+  <desc id="harborlight-en-desc">With 28 days left, Partner A needs 17 extra days and even Partner B’s estimate is two days too long.</desc>
+  <rect x="0" y="0" width="720" height="436" fill="#faf9f6"/>
+  <rect x="40" y="36" width="8" height="24" fill="#752337"/>
+  <text x="60" y="56" font-size="24" font-weight="700" fill="#752337">Could we run a pilot?</text>
+  <text x="680" y="56" font-size="24" font-weight="500" fill="#505655" text-anchor="end">July 14 · Two weeks later</text>
+  <text x="40" y="112" font-size="40" font-weight="700" fill="#20201f" letter-spacing="-1">Wait on the pilot, too</text>
+  <text x="40" y="156" font-size="28" font-weight="500" fill="#505655">You have 28 days left.</text>
+  <text x="40" y="212" font-size="28" font-weight="600" fill="#20201f">Partner A  ·  45 days confirmed</text>
+  <text x="680" y="212" font-size="28" font-weight="700" fill="#752337" text-anchor="end">17 days late</text>
+  <rect x="40" y="228" width="392" height="24" fill="#c3c9c7"/>
+  <rect x="432" y="228" width="238" height="24" fill="#752337"/>
+  <text x="40" y="304" font-size="28" font-weight="600" fill="#20201f">Partner B  ·  30 days estimated</text>
+  <text x="680" y="304" font-size="28" font-weight="700" fill="#752337" text-anchor="end">2 days late</text>
+  <rect x="40" y="320" width="392" height="24" fill="#c3c9c7"/>
+  <rect x="432" y="320" width="28" height="24" fill="#752337"/>
+  <path d="M432 220V268M432 312V356" stroke="#20201f" stroke-width="2" fill="none"/>
+  <rect x="0" y="380" width="720" height="56" fill="#efede8"/>
+  <text x="40" y="416" font-size="24" font-weight="600" fill="#20201f">Even the faster option is two days too late.</text>
+</svg>
