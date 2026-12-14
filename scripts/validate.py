@@ -288,6 +288,32 @@ OUTPUT_FORMAT_MARKERS = (
     "5–7",
     "If the user already named a format (written report or slide deck), never ask the format question again",
     "not enough data",
+    "exact same verdict",
+    "language of the user's latest message",
+    "start Slide 1's title with the one verdict word",
+    "Do not put a slash between verdicts.",
+    "Show the calculation for any number you compute.",
+    "Do not open",
+    "하지 마라",
+    "열지 마라",
+    "800만 원",
+    "Do not copy instruction text",
+    "Readers never see a Gaps label",
+    "An English message gets an English report and an English deck.",
+    "A Korean message gets a Korean report and a Korean deck.",
+    "currency symbol only if the user wrote one",
+    "Do not print `strategy_state`",
+    "English shape",
+    "at least 5 slides",
+    "does not recompute",
+    "plain sentence",
+    "write Slide 1 through Slide N in that reply",
+    "Do not stop after Slide 1",
+    "The deck carries the report's verdict",
+    "Do not preview the deck",
+    "say each point once",
+    "this decision's own",
+    "Never append the career checklist to a business answer.",
 )
 NOTICE_MARKERS = (
     COPYRIGHT,
@@ -314,8 +340,54 @@ SKILL_FORMAT_MARKERS = (
     "ask once",
     "Precedence: named-format, immediate-answer, and lay-person path rules override the generic output and `strategy_state` defaults.",
     "100 source-derived cards remain the only analytical method",
+    "exact same verdict",
+    "language of the user's latest message",
+    "start Slide 1's title with the one verdict word",
+    "Do not put a slash between verdicts.",
+    "Show the calculation for any number you compute.",
+    "Do not open",
+    "하지 마라",
+    "열지 마라",
+    "800만 원",
+    "정성 참고",
+    "정량 기준",
+    "1. What would make this choice worth it to you?",
+    "다지기 단계(집중 모드)",
+    "키우기 단계(확장 모드)",
+    "진행·중단 기준선(결정 경계)",
+    "what would change the call (falsification conditions)",
+    "focus phase (Focused mode)",
+    "growth phase (Expanded mode)",
+    "go/no-go threshold (decision boundary)",
+    "Do not copy instruction text",
+    "Readers never see a Gaps label",
+    "An English message gets an English report and an English deck.",
+    "A Korean message gets a Korean report and a Korean deck.",
+    "currency symbol only if the user wrote one",
+    "Do not print `strategy_state`",
+    "English shape",
+    "at least 5 slides",
+    "does not recompute",
+    "plain sentence",
+    "Should I change jobs?",
+    "A company training program is a business question and stays in scope.",
+    "No report and no deck.",
+    "outline approval menu",
+    "write Slide 1 through Slide N in that reply",
+    "Do not stop after Slide 1",
+    "The deck carries the report's verdict",
+    "Do not preview the deck",
+    "say each point once",
+    "this decision's own",
 )
 ARTIFACT_SUFFIXES = {".jpeg", ".jpg", ".pdf", ".png", ".tar", ".txt", ".zip"}
+ALLOWED_GAP = "[" + "T" + "BD" + "]"
+STALE_INSTALL = "peter" + "1125/strategy-is-criteria-skill"
+TOOL_SELECTOR = (
+    ("Claude", "claude-hosted"),
+    ("Cursor", "cursor"),
+    ("ChatGPT", "chatgpt"),
+)
 
 
 def read(path: Path) -> str:
@@ -401,6 +473,9 @@ def validate() -> list[str]:
         intro = text.split("\n## ", 1)[0]
         if not intro.startswith("# Strategy Is Criteria\n\n[한국어](README.md) | [English](README.en.md)"):
             errors.append(f"{path.name} must link to Korean first and English second")
+        for app, anchor in TOOL_SELECTOR:
+            if f"- [{app}](docs/installation.md#{anchor})" not in intro:
+                errors.append(f"{path.name} missing top tool selector: {app}")
         if not re.search(r"(?ms)^```text\n.+?^```\n.*?^\|[^\n]+\|$", intro):
             errors.append(f"{path.name} must open with a copyable question and a comparison table")
         for target in LANGUAGE_TARGETS:
@@ -465,9 +540,37 @@ def validate() -> list[str]:
     require_markers(skill_text, SKILL_FORMAT_MARKERS, "SKILL.md", errors)
     formats = read(OUTPUT_FORMATS)
     require_markers(formats, OUTPUT_FORMAT_MARKERS, "references/output-formats.md", errors)
-    hold = re.search(r"`(보류 — [^`\n]+ 확인 후 결정)`", skill_text)
-    if not hold or hold[1] not in formats or hold[1] not in korean:
-        errors.append("Hold example must match the skill, first slide and Korean README")
+    for label, body in (("SKILL.md", skill_text), ("references/output-formats.md", formats)):
+        if ALLOWED_GAP not in body:
+            errors.append(f"{label} missing English threshold mark")
+    install_head = "\n".join(read(INSTALLATION).splitlines()[:12])
+    if "Pick one tool" not in install_head:
+        errors.append("docs/installation.md missing top tool selector")
+    for app, anchor in TOOL_SELECTOR:
+        if f"- [{app}](#{anchor})" not in install_head:
+            errors.append(f"docs/installation.md missing top tool selector: {app}")
+    bookmark = ROOT / "README.ko.md"
+    if not bookmark.exists():
+        errors.append("missing: README.ko.md")
+    else:
+        bookmark_intro = read(bookmark).split("\n## ", 1)[0]
+        for app, anchor in TOOL_SELECTOR:
+            if f"- [{app}](docs/installation.md#{anchor})" not in bookmark_intro:
+                errors.append(f"README.ko.md missing top tool selector: {app}")
+    copyable = (
+        "[핵심 수치 2개]",
+        "그 수치가 있는 기록이나 담당자에게 확인하세요.",
+        "Hold — verify [2 key numbers] before deciding",
+        "진행/중단",
+    )
+    for path, body in (
+        (SKILL, skill_text),
+        (OUTPUT_FORMATS, formats),
+        (LAY_PATH, read(LAY_PATH)),
+    ):
+        for sample in copyable:
+            if sample in body:
+                errors.append(f"copyable sample in {path.relative_to(ROOT)}: {sample}")
     notice = read(NOTICE)
     require_markers(notice, NOTICE_MARKERS, "NOTICE", errors)
     license_text = read(LICENSE)
@@ -485,6 +588,19 @@ def validate() -> list[str]:
         "the format is already chosen",
         "미정",
         "Always answer in the user's language",
+        "정성 참고",
+        "정량 기준",
+        "800만 원",
+        "다지기 단계(집중 모드)",
+        "키우기 단계(확장 모드)",
+        "진행·중단 기준선(결정 경계)",
+        "what would change the call (falsification conditions)",
+        "focus phase (Focused mode)",
+        "growth phase (Expanded mode)",
+        "go/no-go threshold (decision boundary)",
+        "Never append the career checklist to a business answer.",
+        "The career checklist is defined once",
+        "Do not print `strategy_state`",
     ):
         if marker not in lay_text:
             errors.append(f"references/lay-path.md missing contract: {marker}")
@@ -651,8 +767,11 @@ def validate() -> list[str]:
         if path.suffix not in {".md", ".yaml", ".json", ".py"}:
             continue
         text = read(path)
+        if STALE_INSTALL in text:
+            errors.append(f"stale install URL in {path.relative_to(ROOT)}")
+        scrubbed = text.replace(ALLOWED_GAP, "")
         for term in ("T" + "ODO", "T" + "BD"):
-            if re.search(rf"\b{term}\b", text):
+            if re.search(rf"\b{term}\b", scrubbed):
                 errors.append(f"placeholder {term} in {path.relative_to(ROOT)}")
         if path.suffix == ".md":
             for target in LINK_RE.findall(text):

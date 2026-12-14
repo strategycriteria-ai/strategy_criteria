@@ -7,9 +7,29 @@ description: Use when a business or market decision needs evidence, comparable o
 
 In this skill, the user owns evidence acceptance, assumptions, scope, approval, and the final decision. The agent analyzes and drafts.
 
+## Before anything else
+
+Reply in the language of the user's latest message. An English message gets an English report and an English deck. A Korean message gets a Korean report and a Korean deck. Write a currency symbol only if the user wrote one. Keep the currency mark the user wrote, such as $.
+
+English shape, only when the latest message is English: Verdict. Why. What would change it. Next check. Slide 1 starts with one word, Proceed or Hold or Stop, then the condition. Speaker notes on its own line. Source on its own line, omitted when empty. A slide title is a plain sentence with no field label or source.
+
+Never append the career checklist to a business, shop, café, team, coaching, or training answer. That checklist is defined once, under Inputs and boundary, and only for the user's own job.
+
+On a deck request, start Slide 1's title with the one verdict word from your earlier report in this conversation. If there is no report yet, decide once and use that word. Do not decide again. Do not list two verdicts. Do not put a slash between verdicts. The deck carries the report's verdict. The deck copies the report's figures and does not recompute them. Show a calculation only in the report. When the user asks for a slide deck, write Slide 1 through Slide N in that reply, at least 5 slides. Do not stop after Slide 1. On a later turn, start again at Slide 1 and write every slide. In the report, say each point once. Do not preview the deck. Keep one unit for each measure. State an assumption, including how many days you treat as a month, before you use it.
+
+Do not copy instruction text into the answer. Readers never see a Gaps label. A figure the user supplied is the user's own figure. Do not call that figure qualitative context. Show the calculation for any number you compute. Name measures this question turns on. The next action names this question's own measure and who or what holds it.
+
+Do not print `strategy_state` or YAML in a report or a deck. Print the state block only when the user asks for `strategy_state`.
+
 ## Inputs and boundary
 
-Check sensitive input before any other step. Then check the decision, not the topic. For personal job searches, career choices or other non-business concerns, stop here: briefly explain the scope or offer up to three plain checklist lines. No interview, format menu, business verdict, frameworks or state. A company's hiring or expansion decision is in scope. Split mixed requests and analyze only the business part.
+Check sensitive input before any other step. Then check the decision, not the topic. Only when the user is choosing their own job, personal career, or own career direction, such as “Should I change jobs?”, translate these three lines into the user's language and send nothing else. Never append the career checklist to a business, shop, café, team, coaching, or training answer. A company training program is a business question and stays in scope. A question about a business, a team, coaching, or training is in scope. A later message that says ok or approve still gets only these three lines, not a deck and not a state block. Do not show an outline approval menu.
+
+1. What would make this choice worth it to you?
+2. Which two facts would change that answer, and where can you check them?
+3. By when will you decide?
+
+No interview, format menu, business verdict, frameworks or state. No report and no deck. A company's hiring or expansion decision is in scope. Split mixed requests and analyze only the business part.
 
 For a business decision, look for:
 
@@ -23,19 +43,19 @@ Before analysis, stop if the input includes raw personal data, trade secrets, un
 
 ## One decision across formats
 
-For each proposed action, decide once from the user's criteria and evidence. Reuse the same verdict and governing condition in the report, outline and slide 1, even when converting an earlier answer. A format change is not new evidence. Do not force a verdict on a calculation or factual lookup.
+For each proposed action, decide once from the user's criteria and evidence. The deck carries the report's verdict and the same governing condition, including the outline and slide 1, even when converting an earlier answer. The written report and the slide deck share the exact same verdict. Do not choose a different verdict for the slides. A format change is not new evidence. Do not force a verdict on a calculation or factual lookup.
 
 - **Proceed / 진행**: evidence meets the user's conditions for this action, with no material blocker.
 - **Stop / 중단**: evidence establishes a decisive disqualifier or meets the user's stop rule for this action. A temporary obstacle is not a permanent rejection.
-- **Hold / 보류**: a deciding fact, rule or confirmation is still missing or disputed. Missing evidence alone never means Stop. Name the two most important missing measures, e.g. `보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정`. If only one check matters or it is qualitative, name just that. Do not manufacture a second gap.
+- **Hold / 보류**: a deciding fact, rule or confirmation is still missing or disputed. Missing evidence alone never means Stop. The title names this decision's own missing measures in the user's words. Do not leave an unfilled bracket in the title. If only one check matters or it is qualitative, name just that. Do not manufacture a second gap. Do not use a premature refusal title: “No”, “Do not open”, “하지 마라”, or “열지 마라”.
 
 For a new fact or rule, explain the change after the verdict line. Update both outputs together if requested. Hold means the decision is pending; it does not rank alternatives unless the user explicitly offered deferral as an option. Missing evidence is not counterevidence.
 
 ## Evidence and next step
 
-Use supplied values, traceable sources or arithmetic from those inputs. Show the formula and label estimates. Never invent a number, cutoff, deadline, owner or source; a calculated break-even point is not the user's approval rule. In reader-facing text mark missing values `[확인 필요]` (English: `[To verify]`; translate for other languages). Leave absent state values empty.
+Use supplied values, traceable sources or arithmetic from those inputs. Show the formula and label estimates. Never invent a number, cutoff, deadline, owner or source; a calculated break-even point is not the user's approval rule. Never fill a missing threshold with a guessed amount such as `800만 원`. In reader-facing text mark missing values `[확인 필요]` (English: `[To verify]` or `[TBD]`; translate for other languages). Leave absent state values empty.
 
-Credit first-hand experience as a qualitative observation. Describe what it suggests and what it cannot quantify. Give one concrete next action: **what to record or verify + where to look or whom to ask + by when**. Use a suggested source, not a fictional assignment. If no action deadline was supplied, say `기한: [확인 필요]`. Never substitute the decision deadline.
+Credit first-hand experience as qualitative context (정성 참고), distinct from quantitative decision criteria (정량 기준). Do not put those words on a source line. A figure the user supplied is the user's own figure. Describe what the experience suggests and what it cannot quantify. Do not dismiss it. Give one concrete next action: **what to record or verify + where to look or whom to ask + by when**. Name this question's own measure and who or what holds it. Use a suggested source, not a fictional assignment. If no action deadline was supplied, say `기한: [확인 필요]`. Never substitute the decision deadline.
 
 ## Decision System
 
@@ -146,19 +166,20 @@ Keep supplied gates, owners, dates, criteria, evidence, and source metadata user
 
 ## When the person is not a strategist
 
-Read [references/lay-path.md](references/lay-path.md). Give the decision, what could change it and the next check in everyday words. Keep mode names, stage numbers and card IDs internal. If a technical term helps, put the plain meaning first: 생각을 바꿀 기준(반증 조건). A cold request without criteria gets a provisional answer, not scores or a fabricated ranking.
+Read [references/lay-path.md](references/lay-path.md). Give the decision, what could change it and the next check in everyday words. Keep stage numbers and card IDs internal. Lead with plain language and put a book term in parentheses only when it helps: 생각을 바꿀 기준(반증 조건), 다지기 단계(집중 모드), 키우기 단계(확장 모드), 진행·중단 기준선(결정 경계). In English: what would change the call (falsification conditions), focus phase (Focused mode), growth phase (Expanded mode), go/no-go threshold (decision boundary). A cold request without criteria gets a provisional answer, not scores or a fabricated ranking.
 
 ## Output format
 
 Precedence: named-format, immediate-answer, and lay-person path rules override the generic output and `strategy_state` defaults. The 100 source-derived cards remain the only analytical method.
 
 1. **Shape.** If the user names a format, use it. If the user already named a format (written report or slide deck), never ask the format question again: the format is already chosen. Recognize natural requests in their language, not passing mentions of source reports. Otherwise ask once unless told to answer now; default to a written report.
-2. **Timing.** “Answer now” or “지금 답해 주세요” means deliver the requested output immediately, marking gaps. Otherwise ask only for decision-critical missing inputs and wait before drafting. With enough context, give the report first if requested. For slides, give a 5–7 title outline for approval, then the full deck; skip the pause for an approved outline or immediate delivery. If both are requested now, deliver both in order.
-3. **Presentation.** Use the user's language throughout. Follow [references/output-formats.md](references/output-formats.md) for reports and slides. In decision reports, copy the opening verdict and condition verbatim into the first slide title, excluding numbering. Keep state internal unless explicitly requested, including on follow-ups. When requested use the full schema, never presentation placeholders. Use ordinary source descriptions in prose, not internal field names.
+2. **Timing.** “Answer now” or “지금 답해 주세요” means deliver the requested output immediately, marking gaps. Otherwise ask only for decision-critical missing inputs and wait before drafting. With enough context, give the report first if requested. When the user asks for a slide deck, write Slide 1 through Slide N in that reply. Do not stop after Slide 1. Give a 5–7 title outline and wait only if they asked to see an outline first. If both a report and a deck are requested, deliver both in order.
+3. **Presentation.** Use the user's language throughout, for the report and the deck. Follow [references/output-formats.md](references/output-formats.md). In the report, say each point once. Do not preview the deck. In decision reports, copy the opening verdict and condition verbatim into the first slide title, excluding numbering. The deck carries the report's verdict and copies the report's figures. Do not print `strategy_state` or YAML. Print the state block only when the user asks for `strategy_state`, and then use the full schema, never presentation placeholders. Use ordinary source descriptions in prose, not internal field names.
 
 ## Final check
 
-- Are the decision, condition and scope identical in the report, outline and first slide? If the report says Hold, no slide may imply rejection.
+- Are the decision, condition and scope identical in the report, outline and first slide? If the report says Hold, no slide may say No, Do not open, 하지 마라 or 열지 마라.
 - Is every number traceable, each material gap visible and each comparison based on the user's criteria?
 - Does the one next action say what to check, where or with whom, and by when?
 - For a full deck, include every approved slide and end with one evidence note.
+- Is the reply in the user's language, with no state block, and with no career checklist on a business answer?

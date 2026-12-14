@@ -596,13 +596,30 @@ class ValidatorTests(unittest.TestCase):
         )
 
     def test_rejects_conflicting_hold_titles(self) -> None:
-        self.assert_invalid(
-            lambda root: replace(
-                root / "references/output-formats.md",
-                "보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정",
-                "중단 — 하루 유료 주문 수와 월 고정비가 없습니다",
+        def mutate(root: Path) -> None:
+            path = root / "references/output-formats.md"
+            path.write_text(
+                path.read_text(encoding="utf-8") + "\n보류 — [핵심 수치 2개] 확인 후 결정\n",
+                encoding="utf-8",
             )
-        )
+
+        self.assert_invalid(mutate)
+
+    def test_rejects_stale_private_install_url(self) -> None:
+        stale = "https://github.com/peter" + "1125/strategy-is-criteria-skill.git"
+
+        def mutate(root: Path) -> None:
+            path = root / "docs/use-case-market-entry.md"
+            path.write_text(path.read_text(encoding="utf-8") + "\n" + stale + "\n", encoding="utf-8")
+
+        self.assert_invalid(mutate)
+
+    def test_rejects_bare_unfilled_marker(self) -> None:
+        def mutate(root: Path) -> None:
+            path = root / "references/lay-path.md"
+            path.write_text(path.read_text(encoding="utf-8") + "\n" + "T" + "BD\n", encoding="utf-8")
+
+        self.assert_invalid(mutate)
 
     def test_rejects_missing_check_and_scope_boundaries(self) -> None:
         for path, rule in (
@@ -1518,6 +1535,190 @@ class DocumentationTests(unittest.TestCase):
                 self.assertIn("Convert it into a slide deck.", text)
             if path.name == "README.md":
                 self.assertIn("슬라이드로 써 주세요", text)
+
+    def test_report_and_slide_share_one_verdict(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            text = self.read_doc(relative)
+            self.assertIn("exact same verdict", text, relative)
+            for verdict in ("Proceed", "Hold", "Stop", "진행", "보류", "중단"):
+                self.assertIn(verdict, text, f"{relative}: {verdict}")
+
+    def test_missing_data_uses_hold_slide_title(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            text = self.read_doc(relative)
+            self.assertIn("this decision's own", text, relative)
+            self.assertIn("Do not open", text, relative)
+            self.assertIn("하지 마라", text, relative)
+            self.assertIn("열지 마라", text, relative)
+        self.assertIn("하지 마라", self.read_doc("README.md"))
+        self.assertIn("Do not open", self.read_doc("README.en.md"))
+
+    def test_next_step_names_context_and_career_exit(self) -> None:
+        skill = self.read_doc("SKILL.md")
+        lay = self.read_doc("references/lay-path.md")
+        formats = self.read_doc("references/output-formats.md")
+        for text in (skill, lay, formats):
+            self.assertIn("by when", text)
+            self.assertIn("800만 원", text)
+        gap = "[" + "T" + "BD" + "]"
+        self.assertIn(gap, skill)
+        self.assertIn(gap, formats)
+        for text in (skill, lay):
+            self.assertIn("정성 참고", text)
+            self.assertIn("정량 기준", text)
+        for line in (
+            "1. What would make this choice worth it to you?",
+            "2. Which two facts would change that answer, and where can you check them?",
+            "3. By when will you decide?",
+        ):
+            self.assertIn(line, skill)
+            self.assertNotIn(line, lay)
+
+    def test_plain_language_leads_and_book_terms_follow(self) -> None:
+        for relative in ("SKILL.md", "references/lay-path.md"):
+            text = self.read_doc(relative)
+            for phrase in (
+                "생각을 바꿀 기준(반증 조건)",
+                "다지기 단계(집중 모드)",
+                "키우기 단계(확장 모드)",
+                "진행·중단 기준선(결정 경계)",
+                "what would change the call (falsification conditions)",
+                "focus phase (Focused mode)",
+                "growth phase (Expanded mode)",
+                "go/no-go threshold (decision boundary)",
+            ):
+                self.assertIn(phrase, text, f"{relative}: {phrase}")
+
+    def test_pick_one_tool_selector_opens_each_guide(self) -> None:
+        links = (
+            ("Claude", "claude-hosted"),
+            ("Cursor", "cursor"),
+            ("ChatGPT", "chatgpt"),
+        )
+        for path in (*LOCALIZED_READMES, ROOT / "README.ko.md"):
+            intro = self.read_doc(path.relative_to(ROOT).as_posix()).split("\n## ", 1)[0]
+            for app, section in links:
+                self.assertIn(f"- [{app}](docs/installation.md#{section})", intro, path.name)
+        head = "\n".join(self.read_doc("docs/installation.md").splitlines()[:12])
+        self.assertIn("Pick one tool", head)
+        for app, section in links:
+            self.assertIn(f"- [{app}](#{section})", head)
+
+    def test_public_repository_urls_have_no_stale_install_path(self) -> None:
+        stale = "peter" + "1125/strategy-is-criteria-skill"
+        public = "https://github.com/strategycriteria-ai/strategy_criteria"
+        scanned = 0
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in {
+                ".md",
+                ".py",
+                ".yaml",
+                ".json",
+            }:
+                continue
+            scanned += 1
+            self.assertNotIn(stale, path.read_text(encoding="utf-8"), path.as_posix())
+        self.assertGreater(scanned, 0)
+        for path in (*LOCALIZED_READMES, ROOT / "docs/installation.md"):
+            self.assertIn(public, path.read_text(encoding="utf-8"), path.name)
+
+    def test_user_facing_rules_hide_internal_state(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            text = self.read_doc(relative)
+            self.assertIn("Do not print `strategy_state`", text, relative)
+            self.assertIn("[To verify]", text, relative)
+        skill = self.read_doc("SKILL.md")
+        before = skill.split("## Decision System", 1)[0]
+        after = skill.split("## When the person is not a strategist", 1)[1]
+        formats = self.read_doc("references/output-formats.md")
+        lay = self.read_doc("references/lay-path.md")
+        for label, text in (
+            ("before state", before),
+            ("after state", after),
+            ("formats", formats),
+            ("lay", lay),
+        ):
+            self.assertNotIn("analysis proposal", text, label)
+        self.assertIn("prefix agent proposals with `analysis proposal:`", skill)
+        self.assertIn("only when the user asks for `strategy_state`", skill)
+
+    def test_language_rule_is_plain_prose(self) -> None:
+        banned = (
+            "Gaps:",
+            "진행, 보류, or 중단",
+            "진행/중단",
+            "`Speaker notes:`",
+            "`발표자 노트:`",
+            "English request: English report and English deck",
+        )
+        skill = self.read_doc("SKILL.md")
+        skill_rule = skill.split("## Inputs and boundary", 1)[0]
+        format_rule = self.read_doc("references/output-formats.md").split("## One verdict", 1)[0]
+        language = "language of the user's latest message"
+        self.assertLess(skill_rule.index(language), skill_rule.index("start Slide 1's title"))
+        self.assertNotIn("Should I change jobs?", skill_rule)
+        self.assertNotIn("What would make this choice worth it", skill_rule)
+        for label, text in (("SKILL.md", skill_rule), ("output-formats", format_rule)):
+            self.assertIn(language, text, label)
+            self.assertIn("An English message gets an English report and an English deck.", text, label)
+            self.assertIn("A Korean message gets a Korean report and a Korean deck.", text, label)
+            self.assertIn("currency symbol only if the user wrote one", text, label)
+            self.assertIn("Do not copy instruction text", text, label)
+            self.assertIn("Readers never see a Gaps label", text, label)
+            self.assertIn("start Slide 1's title with the one verdict word", text, label)
+            self.assertIn("Do not put a slash between verdicts.", text, label)
+            self.assertIn("English shape", text, label)
+            self.assertIn("Verdict. Why. What would change it. Next check.", text, label)
+            for item in banned:
+                self.assertNotIn(item, text, f"{label}: {item}")
+        for relative in ("SKILL.md", "references/output-formats.md", "references/lay-path.md"):
+            text = self.read_doc(relative)
+            self.assertNotIn("Gaps:", text, relative)
+            self.assertNotIn("[핵심 수치 2개]", text, relative)
+            self.assertNotIn("그 수치가 있는 기록이나 담당자에게 확인하세요.", text, relative)
+            self.assertNotIn("진행/중단", text, relative)
+
+    def test_hold_title_names_this_decision_not_a_cafe_sample(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md", "references/lay-path.md"):
+            text = self.read_doc(relative)
+            self.assertNotIn("하루 유료 주문 수", text, relative)
+            self.assertNotIn("월 고정비", text, relative)
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            self.assertIn("this decision's own", self.read_doc(relative), relative)
+        self.assertIn("하루 유료 주문 수", self.read_doc("README.md"))
+
+    def test_personal_career_question_stops_on_every_turn(self) -> None:
+        skill = self.read_doc("SKILL.md")
+        formats = self.read_doc("references/output-formats.md")
+        lay = self.read_doc("references/lay-path.md")
+        checklist = "What would make this choice worth it to you?"
+        self.assertEqual(skill.count(checklist), 1)
+        self.assertNotIn(checklist, formats)
+        self.assertNotIn(checklist, lay)
+        self.assertIn("Never append the career checklist to a business", skill)
+        self.assertIn("in the user's language", skill)
+        self.assertIn("not a deck and not a state block", skill)
+        self.assertIn("says ok or approve", skill)
+        self.assertIn("own career direction", skill)
+        self.assertIn("A company training program is a business question and stays in scope.", skill)
+        self.assertIn("a team, coaching, or training is in scope", skill)
+        self.assertIn("No interview, format menu, business verdict, frameworks or state.", skill)
+        self.assertIn("The career checklist is defined once", lay)
+        self.assertIn("Never append the career checklist to a business answer.", formats)
+
+    def test_a_deck_request_writes_the_slides(self) -> None:
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            text = self.read_doc(relative)
+            self.assertIn("write Slide 1 through Slide N in that reply", text, relative)
+            self.assertIn("Do not stop after Slide 1", text, relative)
+            self.assertIn("The deck carries the report's verdict", text, relative)
+            self.assertIn("Do not preview the deck", text, relative)
+            self.assertIn("say each point once", text, relative)
+            self.assertIn("Show the calculation for any number you compute.", text, relative)
+            self.assertIn("at least 5 slides", text, relative)
+            self.assertIn("does not recompute", text, relative)
+            self.assertIn("plain sentence", text, relative)
+            self.assertIn("On a later turn, start again at Slide 1", self.read_doc("SKILL.md"))
 
 
 if __name__ == "__main__":

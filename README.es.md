@@ -4,6 +4,12 @@
 
 Strategy Is Criteria es una habilidad para agentes de IA que te ayuda a decidir qué hacer y qué datos comprobar. El agente elige el método de análisis. Tras [configurar tu agente](#agentes-compatibles), pega esta pregunta en un chat nuevo.
 
+**Elige una sola herramienta.**
+
+- [Claude](docs/installation.md#claude-hosted)
+- [Cursor](docs/installation.md#cursor)
+- [ChatGPT](docs/installation.md#chatgpt)
+
 **Pregunta para copiar (caso ficticio)**
 
 ```text
@@ -82,7 +88,7 @@ Si no indicas el formato, el agente te pregunta una sola vez cuál prefieres, sa
 
 Para una presentación, el agente propone primero los títulos de 5 a 7 diapositivas y espera tu aprobación. Si añades «Respóndeme ahora», entrega la presentación completa de una vez. Solo puedes obtener un archivo `.pptx` si la aplicación que utilizas permite crearlo.
 
-La recomendación puede ser **seguir adelante**, **esperar** o **descartar la propuesta**. La falta de datos no es motivo para descartarla. Si una sola comprobación basta para decidir, el agente solo pide esa.
+La recomendación puede ser **seguir adelante**, **esperar** o **descartar la propuesta**. El informe y la primera diapositiva usan el mismo veredicto. La falta de datos no es motivo para descartarla ni para titular la diapositiva como un rechazo. Si una sola comprobación basta para decidir, el agente solo pide esa.
 
 **Segundo local · La misma recomendación en el informe y en la primera diapositiva**
 

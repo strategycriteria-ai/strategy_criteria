@@ -4,6 +4,12 @@
 
 Strategy Is Criteria est une compétence pour agents IA qui vous aide à décider quoi faire et quels faits vérifier. L’agent choisit la méthode d’analyse. Après avoir [configuré votre agent](#agents-compatibles), collez cette question dans une nouvelle conversation.
 
+**Choisissez un seul outil.**
+
+- [Claude](docs/installation.md#claude-hosted)
+- [Cursor](docs/installation.md#cursor)
+- [ChatGPT](docs/installation.md#chatgpt)
+
 **Question à copier (cas fictif)**
 
 ```text
@@ -83,7 +89,7 @@ Si vous ne précisez pas le format, l’agent vous pose la question une seule fo
 
 Pour un diaporama, l’agent propose d’abord les titres de 5 à 7 diapositives et attend votre accord. Si vous ajoutez « Réponds dès maintenant », il rédige toutes les diapositives en une seule réponse. Vous pouvez obtenir un fichier `.pptx` uniquement si votre application permet d’en créer un.
 
-L’agent peut recommander d’**aller de l’avant**, d’**attendre** ou de **renoncer**. Le manque de données ne justifie pas à lui seul un refus. Si une seule vérification suffit pour trancher, l’agent s’en tient à celle-ci.
+L’agent peut recommander d’**aller de l’avant**, d’**attendre** ou de **renoncer**. Le rapport et la première diapositive portent le même verdict. Le manque de données ne justifie pas à lui seul un refus, ni un titre qui dit de ne pas ouvrir. Si une seule vérification suffit pour trancher, l’agent s’en tient à celle-ci.
 
 **Deuxième magasin · Même recommandation dans le rapport et sur la première diapositive**
 
