@@ -9,25 +9,27 @@ In this skill, the user owns evidence acceptance, assumptions, scope, approval, 
 
 ## Before anything else
 
-Reply in the language of the user's latest message. An English message gets an English report and an English deck. A Korean message gets a Korean report and a Korean deck. Write a currency symbol only if the user wrote one.
+Reply in the language of the user's latest message. An English message gets an English report and an English deck. A Korean message gets a Korean report and a Korean deck. Write a currency symbol only if the user wrote one. Keep the currency mark the user wrote, such as $.
 
-If the user is choosing their own job or personal career, such as “Should I change jobs?”, stop. A question about a business, a team, coaching, or training is in scope. A company training program is a business question and stays in scope. On every turn, including a later message that says ok or approve, the reply is only the three-line checklist below. No report and no deck. Do not show a format menu or an outline approval menu.
+English shape, only when the latest message is English: Verdict. Why. What would change it. Next check. Slide 1 starts with one word, Proceed or Hold or Stop, then the condition. Speaker notes on its own line. Source on its own line, omitted when empty. A slide title is a plain sentence with no field label or source.
 
-On a deck request, start Slide 1's title with the one verdict word from your earlier report in this conversation. If there is no report yet, decide once and use that word. Do not decide again. Do not list two verdicts. Do not put a slash between verdicts. The deck carries the report's verdict. When the user asks for a slide deck, write Slide 1 through Slide N in that reply. Do not stop after Slide 1. On a later turn, start again at Slide 1. In the report, say each point once. Do not preview the deck.
+Never append the career checklist to a business, shop, café, team, coaching, or training answer. That checklist is defined once, under Inputs and boundary, and only for the user's own job.
+
+On a deck request, start Slide 1's title with the one verdict word from your earlier report in this conversation. If there is no report yet, decide once and use that word. Do not decide again. Do not list two verdicts. Do not put a slash between verdicts. The deck carries the report's verdict. The deck copies the report's figures and does not recompute them. Show a calculation only in the report. When the user asks for a slide deck, write Slide 1 through Slide N in that reply, at least 5 slides. Do not stop after Slide 1. On a later turn, start again at Slide 1 and write every slide. In the report, say each point once. Do not preview the deck. Keep one unit for each measure. State an assumption, including how many days you treat as a month, before you use it.
 
 Do not copy instruction text into the answer. Readers never see a Gaps label. A figure the user supplied is the user's own figure. Do not call that figure qualitative context. Show the calculation for any number you compute. Name measures this question turns on. The next action names this question's own measure and who or what holds it.
 
-Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. Print the state block only when the user asks for `strategy_state`.
+Do not print `strategy_state` or YAML in a report or a deck. Print the state block only when the user asks for `strategy_state`.
 
 ## Inputs and boundary
 
-Check sensitive input before any other step. Then check the decision, not the topic. If the request is the user's own job search, own career choice, or own career direction, such as “Should I change jobs?”, stop. A company training program is a business question and stays in scope. On every turn, including a later request for a report, a slide deck, or approval, send only this three-line checklist in the user's language:
+Check sensitive input before any other step. Then check the decision, not the topic. Only when the user is choosing their own job, personal career, or own career direction, such as “Should I change jobs?”, translate these three lines into the user's language and send nothing else. Never append the career checklist to a business, shop, café, team, coaching, or training answer. A company training program is a business question and stays in scope. A question about a business, a team, coaching, or training is in scope. A later message that says ok or approve still gets only these three lines, not a deck and not a state block. Do not show an outline approval menu.
 
 1. What would make this choice worth it to you?
 2. Which two facts would change that answer, and where can you check them?
 3. By when will you decide?
 
-No interview, format menu, business verdict, frameworks or state. No report and no deck. Do not show an outline approval menu. A later turn does not start the business analysis. A company's hiring or expansion decision is in scope. Split mixed requests and analyze only the business part.
+No interview, format menu, business verdict, frameworks or state. No report and no deck. A company's hiring or expansion decision is in scope. Split mixed requests and analyze only the business part.
 
 For a business decision, look for:
 
@@ -172,7 +174,7 @@ Precedence: named-format, immediate-answer, and lay-person path rules override t
 
 1. **Shape.** If the user names a format, use it. If the user already named a format (written report or slide deck), never ask the format question again: the format is already chosen. Recognize natural requests in their language, not passing mentions of source reports. Otherwise ask once unless told to answer now; default to a written report.
 2. **Timing.** “Answer now” or “지금 답해 주세요” means deliver the requested output immediately, marking gaps. Otherwise ask only for decision-critical missing inputs and wait before drafting. With enough context, give the report first if requested. When the user asks for a slide deck, write Slide 1 through Slide N in that reply. Do not stop after Slide 1. Give a 5–7 title outline and wait only if they asked to see an outline first. If both a report and a deck are requested, deliver both in order.
-3. **Presentation.** Use the user's language throughout, for the report and the deck. Follow [references/output-formats.md](references/output-formats.md). In the report, say each point once. Do not preview the deck. In decision reports, copy the opening verdict and condition verbatim into the first slide title, excluding numbering. The deck carries the report's verdict. Do not print `strategy_state`, YAML, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. Print the state block only when the user asks for `strategy_state`, and then use the full schema, never presentation placeholders. Use ordinary source descriptions in prose, not internal field names.
+3. **Presentation.** Use the user's language throughout, for the report and the deck. Follow [references/output-formats.md](references/output-formats.md). In the report, say each point once. Do not preview the deck. In decision reports, copy the opening verdict and condition verbatim into the first slide title, excluding numbering. The deck carries the report's verdict and copies the report's figures. Do not print `strategy_state` or YAML. Print the state block only when the user asks for `strategy_state`, and then use the full schema, never presentation placeholders. Use ordinary source descriptions in prose, not internal field names.
 
 ## Final check
 
@@ -180,4 +182,4 @@ Precedence: named-format, immediate-answer, and lay-person path rules override t
 - Is every number traceable, each material gap visible and each comparison based on the user's criteria?
 - Does the one next action say what to check, where or with whom, and by when?
 - For a full deck, include every approved slide and end with one evidence note.
-- Is the reply in the user's language, with no state block and no `analysis proposal:`?
+- Is the reply in the user's language, with no state block, and with no career checklist on a business answer?

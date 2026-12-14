@@ -1566,12 +1566,13 @@ class DocumentationTests(unittest.TestCase):
         for text in (skill, lay):
             self.assertIn("정성 참고", text)
             self.assertIn("정량 기준", text)
-            for line in (
-                "1. What would make this choice worth it to you?",
-                "2. Which two facts would change that answer, and where can you check them?",
-                "3. By when will you decide?",
-            ):
-                self.assertIn(line, text)
+        for line in (
+            "1. What would make this choice worth it to you?",
+            "2. Which two facts would change that answer, and where can you check them?",
+            "3. By when will you decide?",
+        ):
+            self.assertIn(line, skill)
+            self.assertNotIn(line, lay)
 
     def test_plain_language_leads_and_book_terms_follow(self) -> None:
         for relative in ("SKILL.md", "references/lay-path.md"):
@@ -1625,9 +1626,19 @@ class DocumentationTests(unittest.TestCase):
         for relative in ("SKILL.md", "references/output-formats.md"):
             text = self.read_doc(relative)
             self.assertIn("Do not print `strategy_state`", text, relative)
-            self.assertIn("`analysis proposal:` is not a source", text, relative)
             self.assertIn("[To verify]", text, relative)
         skill = self.read_doc("SKILL.md")
+        before = skill.split("## Decision System", 1)[0]
+        after = skill.split("## When the person is not a strategist", 1)[1]
+        formats = self.read_doc("references/output-formats.md")
+        lay = self.read_doc("references/lay-path.md")
+        for label, text in (
+            ("before state", before),
+            ("after state", after),
+            ("formats", formats),
+            ("lay", lay),
+        ):
+            self.assertNotIn("analysis proposal", text, label)
         self.assertIn("prefix agent proposals with `analysis proposal:`", skill)
         self.assertIn("only when the user asks for `strategy_state`", skill)
 
@@ -1644,8 +1655,9 @@ class DocumentationTests(unittest.TestCase):
         skill_rule = skill.split("## Inputs and boundary", 1)[0]
         format_rule = self.read_doc("references/output-formats.md").split("## One verdict", 1)[0]
         language = "language of the user's latest message"
-        self.assertLess(skill_rule.index(language), skill_rule.index("Should I change jobs?"))
         self.assertLess(skill_rule.index(language), skill_rule.index("start Slide 1's title"))
+        self.assertNotIn("Should I change jobs?", skill_rule)
+        self.assertNotIn("What would make this choice worth it", skill_rule)
         for label, text in (("SKILL.md", skill_rule), ("output-formats", format_rule)):
             self.assertIn(language, text, label)
             self.assertIn("An English message gets an English report and an English deck.", text, label)
@@ -1655,6 +1667,8 @@ class DocumentationTests(unittest.TestCase):
             self.assertIn("Readers never see a Gaps label", text, label)
             self.assertIn("start Slide 1's title with the one verdict word", text, label)
             self.assertIn("Do not put a slash between verdicts.", text, label)
+            self.assertIn("English shape", text, label)
+            self.assertIn("Verdict. Why. What would change it. Next check.", text, label)
             for item in banned:
                 self.assertNotIn(item, text, f"{label}: {item}")
         for relative in ("SKILL.md", "references/output-formats.md", "references/lay-path.md"):
@@ -1677,20 +1691,20 @@ class DocumentationTests(unittest.TestCase):
         skill = self.read_doc("SKILL.md")
         formats = self.read_doc("references/output-formats.md")
         lay = self.read_doc("references/lay-path.md")
-        for text in (skill, lay):
-            self.assertIn("Should I change jobs?", text)
-            self.assertIn("every turn", text)
-            self.assertIn("No report and no deck.", text)
-        self.assertIn("career direction", skill)
+        checklist = "What would make this choice worth it to you?"
+        self.assertEqual(skill.count(checklist), 1)
+        self.assertNotIn(checklist, formats)
+        self.assertNotIn(checklist, lay)
+        self.assertIn("Never append the career checklist to a business", skill)
+        self.assertIn("in the user's language", skill)
+        self.assertIn("not a deck and not a state block", skill)
+        self.assertIn("says ok or approve", skill)
+        self.assertIn("own career direction", skill)
         self.assertIn("A company training program is a business question and stays in scope.", skill)
         self.assertIn("a team, coaching, or training is in scope", skill)
-        self.assertIn("says ok or approve", skill)
         self.assertIn("No interview, format menu, business verdict, frameworks or state.", skill)
-        self.assertIn("outline approval menu", skill)
-        self.assertIn("outline approval menu", formats)
-        self.assertIn("outline approval menu", lay)
-        self.assertIn("three-line checklist", formats)
-        self.assertIn("report turn and the deck turn", formats)
+        self.assertIn("The career checklist is defined once", lay)
+        self.assertIn("Never append the career checklist to a business answer.", formats)
 
     def test_a_deck_request_writes_the_slides(self) -> None:
         for relative in ("SKILL.md", "references/output-formats.md"):
@@ -1701,6 +1715,9 @@ class DocumentationTests(unittest.TestCase):
             self.assertIn("Do not preview the deck", text, relative)
             self.assertIn("say each point once", text, relative)
             self.assertIn("Show the calculation for any number you compute.", text, relative)
+            self.assertIn("at least 5 slides", text, relative)
+            self.assertIn("does not recompute", text, relative)
+            self.assertIn("plain sentence", text, relative)
             self.assertIn("On a later turn, start again at Slide 1", self.read_doc("SKILL.md"))
 
 

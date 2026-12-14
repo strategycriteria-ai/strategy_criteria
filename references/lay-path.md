@@ -15,13 +15,9 @@ Focused mode and Expanded mode stay in your notes. In the reply, lead with plain
 - **Focused mode.** One blocked step, and only after they name that step. Emit only that stage. At most three cards.
 - **Expanded mode.** The full path, across replies. At most three cards on each reply. No total card cap.
 
-Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. The user's own job change or own career direction is out of scope, including “Should I change jobs?”. A question about a business, a team, coaching, or training is in scope. A company training program is a business question and stays in scope. On every turn, including a later message that says ok or approve, stop and send only these three lines in the user's language. Do not show an outline approval menu. No report and no deck.
+Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. The career checklist is defined once there. Never append the career checklist to a business answer.
 
-1. What would make this choice worth it to you?
-2. Which two facts would change that answer, and where can you check them?
-3. By when will you decide?
-
-For business questions without agreed criteria, offer a provisional answer without scores. Keep the state off the page. Do not print `strategy_state` or `analysis proposal:` in the reply.
+For business questions without agreed criteria, offer a provisional answer without scores. Keep the state off the page. Do not print `strategy_state` or YAML in the reply.
 
 ## If inputs are missing
 

@@ -6,13 +6,15 @@ The six-stage decision system and the 100 source-derived cards stay the only ana
 
 Always answer in the user's language. Follow [SKILL.md](../SKILL.md) for timing and [the plain-language path](lay-path.md) for wording.
 
-Reply in the language of the user's latest message. An English message gets an English report and an English deck. A Korean message gets a Korean report and a Korean deck. Write a currency symbol only if the user wrote one.
+Reply in the language of the user's latest message. An English message gets an English report and an English deck. A Korean message gets a Korean report and a Korean deck. Write a currency symbol only if the user wrote one. Keep the currency mark the user wrote, such as $.
 
-On a deck request, start Slide 1's title with the one verdict word from the report. If there is no report yet, decide once and use that word. Do not decide again. Do not list two verdicts. Do not put a slash between verdicts. The deck carries the report's verdict.
+English shape, only when the latest message is English: Verdict. Why. What would change it. Next check. Slide 1 starts with one word, Proceed or Hold or Stop, then the condition. Speaker notes on its own line. Source on its own line, omitted when empty. A slide title is a plain sentence with no field label or source.
 
-Do not copy instruction text into the answer. Readers never see a Gaps label. A figure the user supplied is the user's own figure. Show the calculation for any number you compute. Name measures this question turns on.
+On a deck request, start Slide 1's title with the one verdict word from the report. If there is no report yet, decide once and use that word. Do not decide again. Do not list two verdicts. Do not put a slash between verdicts. The deck carries the report's verdict. The deck copies the report's figures and does not recompute them. Show a calculation only in the report. A deck reply writes at least 5 slides. Do not stop after Slide 1.
 
-Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. A personal career question gets only the three-line checklist in SKILL.md, on the report turn and the deck turn, and on a later message that says ok or approve. Do not show an outline approval menu for that question. Do not write a deck.
+Do not copy instruction text into the answer. Readers never see a Gaps label. A figure the user supplied is the user's own figure. Show the calculation for any number you compute. Name measures this question turns on. Never append the career checklist to a business answer. That checklist is defined once in SKILL.md.
+
+Do not print `strategy_state` or YAML in a report or a deck.
 
 ## One verdict, two formats
 
@@ -45,7 +47,7 @@ Start the one-page memo with the verdict line. Explain why, what would change th
 1. When the user asks for a slide deck, write Slide 1 through Slide N in that reply. Do not stop after Slide 1. Do not send only a title list. Show 5–7 numbered titles and wait only if they asked for an outline first. Do not collapse the deck to 1 slide.
 2. In the full deck, write Slide 1 through Slide N in one reply. Keep every approved slide. If evidence is missing, say what to check, not what you guess.
 3. Use a concise action title and short bullets. The first slide is the executive summary: the shared verdict, the decisive evidence or gap, what could change the answer and the next action. Use implications for later titles. A heading, question or approval choice is not a conclusion.
-4. Give attribution on each slide, even when speaker notes are omitted by request. Name the source, pick one tag for each supported claim in the user's language. On an English note line only, write Speaker notes: and Source:. On a Korean note line only, write 발표자 노트: and 출처:. Never put those words in a title. Use a brief speaker note unless asked to leave it empty. An observation is not a measured fact. A gap is not contrary evidence. The evidence tags remain fact, interpretation, estimate, and counterevidence in English, and 사실, 해석, 추정, or 반증 in Korean.
+4. Give attribution on each slide, even when speaker notes are omitted by request. Name the source, pick one tag for each supported claim in the user's language. On an English note line only, write Speaker notes: and Source:. On a Korean note line only, write 발표자 노트: and 출처:. Never put those words in a title. Omit a source line when it would be empty. Use a brief speaker note unless asked to leave it empty. An observation is not a measured fact. A gap is not contrary evidence. The evidence tags remain fact, interpretation, estimate, and counterevidence in English, and 사실, 해석, 추정, or 반증 in Korean.
 5. End with a single evidence note in the user's language: what the judgment rests on and what is unverified. Do not end with an internal label such as `충실도 확인:`.
 
 ### Missing numbers and the next check
