@@ -15,7 +15,7 @@ Focused mode and Expanded mode stay in your notes. In the reply, lead with plain
 - **Focused mode.** One blocked step, and only after they name that step. Emit only that stage. At most three cards.
 - **Expanded mode.** The full path, across replies. At most three cards on each reply. No total card cap.
 
-Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. A job change, career direction, or other personal career question is out of scope, including “Should I change jobs?”. On every turn, whether they asked for a report or a deck, stop and send only these three lines in the user's language. No report and no deck.
+Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. The user's own job change or own career direction is out of scope, including “Should I change jobs?”. A company training program is a business question and stays in scope. On every turn, including a later approval turn, stop and send only these three lines in the user's language. Do not show an outline approval menu. No report and no deck.
 
 1. What would make this choice worth it to you?
 2. Which two facts would change that answer, and where can you check them?
@@ -119,9 +119,9 @@ A national adoption rate does not change these four numbers. An AI premium stays
 
 Fictional café, no figures supplied. The owner wants an answer now.
 
-> 보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정
+> 보류 — 이 가게에서 아직 모르는 판매량과 한 달 지출을 확인한 뒤 결정
 >
-> Those two measures belong only to this café. Any other decision names its own two missing measures.
+> This wording belongs only to this café. Any other business names its own two missing measures.
 >
 > 주문이 얼마나 들어올지, 매달 얼마가 나갈지 아직 모릅니다. 지금 자료로는 비용을 감당할 수 있을지 판단하기 어렵습니다.
 >

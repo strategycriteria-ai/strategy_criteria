@@ -9,24 +9,23 @@ In this skill, the user owns evidence acceptance, assumptions, scope, approval, 
 
 ## Before anything else
 
-If the request is a personal job search, career choice, or career direction, such as “Should I change jobs?”, stop. On every turn the reply is only the three-line checklist below. No report and no deck.
+If the question is the user's own job search, own career choice, or own career direction, such as “Should I change jobs?”, stop. A company training program is a business question and stays in scope. On every turn, including a later turn about slides or approval, the reply is only the three-line checklist below. No report and no deck. Do not show a format menu or an outline approval menu.
 
-Write the report and the deck in the language of the request.
+Write both the report and the deck in the language of the user's question. An English business question gets an English report and an English deck. Do not answer it in Korean, and do not use the won sign unless the user wrote KRW or won. A Korean question gets a Korean report and a Korean deck. Do not put English field labels on a Korean deck.
 
-- English request: English report and English deck. Proceed, Hold, or Stop. `Speaker notes:`, `Source:`. Gaps: `[To verify]` or `[TBD]`. Do not write `원` unless the user wrote Korean or used 원.
-- Korean request: Korean report and Korean deck. 진행, 보류, or 중단. `발표자 노트:`, `출처:`. Gaps: `[확인 필요]`.
+Do not copy instruction text into the answer. Do not put a list of verdict options or a label name into a report or a slide title. Readers never see a Gaps label. Mark a missing number in place, in the user's language.
 
-Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. A source is a real document, or `[확인 필요]` / `[To verify]` / `[TBD]`. Print the state block only when the user asks for `strategy_state`.
+Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. A source is a real document, or a gap mark written in place. Print the state block only when the user asks for `strategy_state`.
 
 ## Inputs and boundary
 
-Check sensitive input before any other step. Then check the decision, not the topic. If the request is a personal job search, a career choice, a career direction, or another non-business personal question, such as “Should I change jobs?”, stop. On every turn, including a request for a report or a slide deck, send only this three-line checklist in the user's language:
+Check sensitive input before any other step. Then check the decision, not the topic. If the request is the user's own job search, own career choice, or own career direction, such as “Should I change jobs?”, stop. A company training program is a business question and stays in scope. On every turn, including a later request for a report, a slide deck, or approval, send only this three-line checklist in the user's language:
 
 1. What would make this choice worth it to you?
 2. Which two facts would change that answer, and where can you check them?
 3. By when will you decide?
 
-No interview, format menu, business verdict, frameworks or state. No report and no deck. A later turn does not start the business analysis. A company's hiring or expansion decision is in scope. Split mixed requests and analyze only the business part.
+No interview, format menu, business verdict, frameworks or state. No report and no deck. Do not show an outline approval menu. A later turn does not start the business analysis. A company's hiring or expansion decision is in scope. Split mixed requests and analyze only the business part.
 
 For a business decision, look for:
 
@@ -40,7 +39,7 @@ Before analysis, stop if the input includes raw personal data, trade secrets, un
 
 ## One decision across formats
 
-For each proposed action, decide once from the user's criteria and evidence. The written report and the slide deck share the exact same verdict and governing condition, including the outline and slide 1, even when converting an earlier answer: Proceed, Hold or Stop (진행, 보류 or 중단). A format change is not new evidence. Do not force a verdict on a calculation or factual lookup.
+For each proposed action, decide once from the user's criteria and evidence. The deck carries the report's verdict and the same governing condition, including the outline and slide 1, even when converting an earlier answer. The written report and the slide deck share the exact same verdict. Do not choose a different verdict for the slides. A format change is not new evidence. Do not force a verdict on a calculation or factual lookup.
 
 - **Proceed / 진행**: evidence meets the user's conditions for this action, with no material blocker.
 - **Stop / 중단**: evidence establishes a decisive disqualifier or meets the user's stop rule for this action. A temporary obstacle is not a permanent rejection.
@@ -170,8 +169,8 @@ Read [references/lay-path.md](references/lay-path.md). Give the decision, what c
 Precedence: named-format, immediate-answer, and lay-person path rules override the generic output and `strategy_state` defaults. The 100 source-derived cards remain the only analytical method.
 
 1. **Shape.** If the user names a format, use it. If the user already named a format (written report or slide deck), never ask the format question again: the format is already chosen. Recognize natural requests in their language, not passing mentions of source reports. Otherwise ask once unless told to answer now; default to a written report.
-2. **Timing.** “Answer now” or “지금 답해 주세요” means deliver the requested output immediately, marking gaps. Otherwise ask only for decision-critical missing inputs and wait before drafting. With enough context, give the report first if requested. When the user asks for a slide deck, write Slide 1 through Slide N in that reply. Give a 5–7 title outline and wait only if they asked to see an outline first. If both a report and a deck are requested, deliver both in order.
-3. **Presentation.** Use the user's language throughout, for the report and the deck. Follow [references/output-formats.md](references/output-formats.md). In decision reports, copy the opening verdict and condition verbatim into the first slide title, excluding numbering. Do not print `strategy_state`, YAML, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Print the state block only when the user asks for `strategy_state`, and then use the full schema, never presentation placeholders. Use ordinary source descriptions in prose, not internal field names.
+2. **Timing.** “Answer now” or “지금 답해 주세요” means deliver the requested output immediately, marking gaps. Otherwise ask only for decision-critical missing inputs and wait before drafting. With enough context, give the report first if requested. When the user asks for a slide deck, write Slide 1 through Slide N in that reply. Do not stop after Slide 1. Give a 5–7 title outline and wait only if they asked to see an outline first. If both a report and a deck are requested, deliver both in order.
+3. **Presentation.** Use the user's language throughout, for the report and the deck. Follow [references/output-formats.md](references/output-formats.md). In the report, say each point once. Do not preview the deck. In decision reports, copy the opening verdict and condition verbatim into the first slide title, excluding numbering. The deck carries the report's verdict. Do not print `strategy_state`, YAML, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. Print the state block only when the user asks for `strategy_state`, and then use the full schema, never presentation placeholders. Use ordinary source descriptions in prose, not internal field names.
 
 ## Final check
 

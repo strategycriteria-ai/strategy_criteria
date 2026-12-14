@@ -1636,24 +1636,34 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("prefix agent proposals with `analysis proposal:`", skill)
         self.assertIn("only when the user asks for `strategy_state`", skill)
 
-    def test_language_rule_is_symmetric(self) -> None:
-        english = "English request: English report and English deck"
-        korean = "Korean request: Korean report and Korean deck"
+    def test_language_rule_is_plain_prose(self) -> None:
+        banned = (
+            "Gaps:",
+            "진행, 보류, or 중단",
+            "`Speaker notes:`",
+            "`발표자 노트:`",
+            "English request: English report and English deck",
+        )
+        skill_rule = self.read_doc("SKILL.md").split("## Inputs and boundary", 1)[0]
+        format_rule = self.read_doc("references/output-formats.md").split("## One verdict", 1)[0]
+        for label, text in (("SKILL.md", skill_rule), ("output-formats", format_rule)):
+            self.assertIn("Do not copy instruction text", text, label)
+            self.assertIn("Readers never see a Gaps label", text, label)
+            self.assertIn("An English business question", text, label)
+            self.assertIn("A Korean question", text, label)
+            self.assertIn("won sign", text, label)
+            for item in banned:
+                self.assertNotIn(item, text, f"{label}: {item}")
         for relative in ("SKILL.md", "references/output-formats.md"):
-            text = self.read_doc(relative)
-            self.assertIn(english, text, relative)
-            self.assertIn(korean, text, relative)
-            self.assertLess(text.index(english), text.index(korean), relative)
-            self.assertIn("`Speaker notes:`", text, relative)
-            self.assertIn("`발표자 노트:`", text, relative)
-            self.assertIn("Do not write `원`", text, relative)
+            self.assertNotIn("Gaps:", self.read_doc(relative), relative)
 
     def test_hold_title_names_this_decision_not_a_cafe_sample(self) -> None:
-        for relative in ("SKILL.md", "references/output-formats.md"):
+        for relative in ("SKILL.md", "references/output-formats.md", "references/lay-path.md"):
             text = self.read_doc(relative)
-            self.assertIn("this decision's own", text, relative)
             self.assertNotIn("하루 유료 주문 수", text, relative)
             self.assertNotIn("월 고정비", text, relative)
+        for relative in ("SKILL.md", "references/output-formats.md"):
+            self.assertIn("this decision's own", self.read_doc(relative), relative)
         self.assertIn("하루 유료 주문 수", self.read_doc("README.md"))
 
     def test_personal_career_question_stops_on_every_turn(self) -> None:
@@ -1665,13 +1675,22 @@ class DocumentationTests(unittest.TestCase):
             self.assertIn("every turn", text)
             self.assertIn("No report and no deck.", text)
         self.assertIn("career direction", skill)
+        self.assertIn("A company training program is a business question and stays in scope.", skill)
         self.assertIn("No interview, format menu, business verdict, frameworks or state.", skill)
+        self.assertIn("outline approval menu", skill)
+        self.assertIn("outline approval menu", formats)
+        self.assertIn("outline approval menu", lay)
         self.assertIn("three-line checklist", formats)
         self.assertIn("report turn and the deck turn", formats)
 
     def test_a_deck_request_writes_the_slides(self) -> None:
         for relative in ("SKILL.md", "references/output-formats.md"):
-            self.assertIn("write Slide 1 through Slide N in that reply", self.read_doc(relative))
+            text = self.read_doc(relative)
+            self.assertIn("write Slide 1 through Slide N in that reply", text, relative)
+            self.assertIn("Do not stop after Slide 1", text, relative)
+            self.assertIn("The deck carries the report's verdict", text, relative)
+            self.assertIn("Do not preview the deck", text, relative)
+            self.assertIn("say each point once", text, relative)
 
 
 if __name__ == "__main__":

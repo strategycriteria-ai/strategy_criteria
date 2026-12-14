@@ -6,14 +6,15 @@ The six-stage decision system and the 100 source-derived cards stay the only ana
 
 Always answer in the user's language. Follow [SKILL.md](../SKILL.md) for timing and [the plain-language path](lay-path.md) for wording.
 
-- English request: English report and English deck. Proceed, Hold, or Stop. `Speaker notes:`, `Source:`. Gaps: `[To verify]` or `[TBD]`. Do not write `원` unless the user wrote Korean or used 원.
-- Korean request: Korean report and Korean deck. 진행, 보류, or 중단. `발표자 노트:`, `출처:`. Gaps: `[확인 필요]`.
+Write both the report and the deck in the language of the user's question. An English business question gets an English report and an English deck. Do not answer it in Korean, and do not use the won sign unless the user wrote KRW or won. A Korean question gets a Korean report and a Korean deck. Do not put English field labels on a Korean deck.
 
-Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. A source is a real document, or `[확인 필요]` / `[To verify]` / `[TBD]`. A personal career question gets only the three-line checklist in SKILL.md, on the report turn and the deck turn.
+Do not copy instruction text into the answer. Do not put a list of verdict options or a label name into a report or a slide title. Readers never see a Gaps label. Mark a missing number in place, in the user's language.
+
+Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. A source is a real document, or a gap mark written in place. A personal career question gets only the three-line checklist in SKILL.md, on the report turn and the deck turn. Do not show an outline approval menu for that question.
 
 ## One verdict, two formats
 
-For each decision, reuse one line: **verdict — condition**. The written report and the slide deck share the exact same verdict: Proceed, Hold or Stop (진행, 보류 or 중단). The report opening, outline title 1 and first slide title must convey the exact same decision for the same action. In the same language copy the line verbatim, apart from slide numbering. For slides alone, decide once before writing titles.
+For each decision, reuse one line: **verdict — condition**. The deck carries the report's verdict. The written report and the slide deck share the exact same verdict. The report opening, outline title 1 and first slide title must convey the exact same decision for the same action. In the same language copy that one verdict line verbatim, apart from slide numbering. Do not choose a different verdict when you write the slides.
 
 - Proceed / 진행: identify the satisfied condition. Stop / 중단: name the demonstrated reason that rules out this action.
 - Hold / 보류: when required data is missing, Slide 1 uses a Hold action title, `Hold — verify [2 key numbers] before deciding` or `보류 — [핵심 수치 2개] 확인 후 결정`. Replace the slots with this decision's own missing measures, not guessed values and not a sample from these instructions. For one gap, name only that check. Never turn missing data into “No”, “Do not open”, “하지 마라”, “열지 마라”, or “열지 마세요”. This title overrides the full-sentence rule.
@@ -33,19 +34,19 @@ Do not stop at “not enough data” when asked for an immediate answer. Show th
 
 ## Written report
 
-Start the one-page memo with the verdict line. Explain why, what would change the decision, and one specific next check. Include only supported analysis. For a combined request put the report before the outline or full deck, as applicable. Changing format is not a reason to redo the analysis.
+Start the one-page memo with the verdict line. Explain why, what would change the decision, and one specific next check. Include only supported analysis. In the report, say each point once. Do not preview the deck. For a combined request put the report before the full deck. Changing format is not a reason to redo the analysis.
 
 ## Slide deck
 
 ### Slide deck checklist
 
-1. When the user asks for a slide deck, write Slide 1 through Slide N in that reply. Show 5–7 numbered titles and wait only if they asked for an outline first. Do not collapse the deck to 1 slide.
+1. When the user asks for a slide deck, write Slide 1 through Slide N in that reply. Do not stop after Slide 1. Do not send only a title list. Show 5–7 numbered titles and wait only if they asked for an outline first. Do not collapse the deck to 1 slide.
 2. In the full deck, write Slide 1 through Slide N in one reply. Keep every approved slide. If evidence is missing, say what to check, not what you guess.
 3. Use a concise action title and short bullets. The first slide is the executive summary: the shared verdict, the decisive evidence or gap, what could change the answer and the next action. Use implications for later titles. A heading, question or approval choice is not a conclusion.
-4. Give attribution on each slide, even when speaker notes are omitted by request. Name the source, pick one tag for each supported claim in the user's language. English: `Speaker notes:`, `Source:`; fact, interpretation, estimate or counterevidence. Korean: `발표자 노트:`, `출처:`; 사실, 해석, 추정 or 반증. Use a brief speaker note unless asked to leave it empty. An observation is not a measured fact. A gap is not contrary evidence.
+4. Give attribution on each slide, even when speaker notes are omitted by request. Name the source, pick one tag for each supported claim in the user's language. On an English note line only, write Speaker notes: and Source:. On a Korean note line only, write 발표자 노트: and 출처:. Never put those words in a title. Use a brief speaker note unless asked to leave it empty. An observation is not a measured fact. A gap is not contrary evidence. The evidence tags remain fact, interpretation, estimate, and counterevidence in English, and 사실, 해석, 추정, or 반증 in Korean.
 5. End with a single evidence note in the user's language: what the judgment rests on and what is unverified. Do not end with an internal label such as `충실도 확인:`.
 
-### Gaps and next action
+### Missing numbers and the next check
 
 Use `[확인 필요]` in Korean, `[To verify]` or `[TBD]` in English, or the localized equivalent. Do not substitute `?`, zero or a plausible amount such as `800만 원`. This also applies to a date that is still 미정. Keep unsupplied state values empty. Preserve estimates as estimates with a formula and sourced inputs.
 
