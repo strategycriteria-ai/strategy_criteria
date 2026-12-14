@@ -596,13 +596,14 @@ class ValidatorTests(unittest.TestCase):
         )
 
     def test_rejects_conflicting_hold_titles(self) -> None:
-        self.assert_invalid(
-            lambda root: replace(
-                root / "references/output-formats.md",
-                "보류 — [핵심 수치 2개] 확인 후 결정",
-                "중단 — 수치가 없으니 하지 마라",
+        def mutate(root: Path) -> None:
+            path = root / "references/output-formats.md"
+            path.write_text(
+                path.read_text(encoding="utf-8") + "\n보류 — [핵심 수치 2개] 확인 후 결정\n",
+                encoding="utf-8",
             )
-        )
+
+        self.assert_invalid(mutate)
 
     def test_rejects_stale_private_install_url(self) -> None:
         stale = "https://github.com/peter" + "1125/strategy-is-criteria-skill.git"
@@ -1545,18 +1546,12 @@ class DocumentationTests(unittest.TestCase):
     def test_missing_data_uses_hold_slide_title(self) -> None:
         for relative in ("SKILL.md", "references/output-formats.md"):
             text = self.read_doc(relative)
-            self.assertIn("Hold — verify [2 key numbers] before deciding", text, relative)
-            self.assertIn("보류 — [핵심 수치 2개] 확인 후 결정", text, relative)
+            self.assertIn("this decision's own", text, relative)
             self.assertIn("Do not open", text, relative)
             self.assertIn("하지 마라", text, relative)
             self.assertIn("열지 마라", text, relative)
-        korean = self.read_doc("README.md")
-        self.assertIn("보류 — [핵심 수치 2개] 확인 후 결정", korean)
-        self.assertIn("하지 마라", korean)
-        self.assertIn("열지 마라", korean)
-        english = self.read_doc("README.en.md")
-        self.assertIn("Hold — verify [2 key numbers] before deciding", english)
-        self.assertIn("Do not open", english)
+        self.assertIn("하지 마라", self.read_doc("README.md"))
+        self.assertIn("Do not open", self.read_doc("README.en.md"))
 
     def test_next_step_names_context_and_career_exit(self) -> None:
         skill = self.read_doc("SKILL.md")
@@ -1640,22 +1635,34 @@ class DocumentationTests(unittest.TestCase):
         banned = (
             "Gaps:",
             "진행, 보류, or 중단",
+            "진행/중단",
             "`Speaker notes:`",
             "`발표자 노트:`",
             "English request: English report and English deck",
         )
-        skill_rule = self.read_doc("SKILL.md").split("## Inputs and boundary", 1)[0]
+        skill = self.read_doc("SKILL.md")
+        skill_rule = skill.split("## Inputs and boundary", 1)[0]
         format_rule = self.read_doc("references/output-formats.md").split("## One verdict", 1)[0]
+        language = "language of the user's latest message"
+        self.assertLess(skill_rule.index(language), skill_rule.index("Should I change jobs?"))
+        self.assertLess(skill_rule.index(language), skill_rule.index("start Slide 1's title"))
         for label, text in (("SKILL.md", skill_rule), ("output-formats", format_rule)):
+            self.assertIn(language, text, label)
+            self.assertIn("An English message gets an English report and an English deck.", text, label)
+            self.assertIn("A Korean message gets a Korean report and a Korean deck.", text, label)
+            self.assertIn("currency symbol only if the user wrote one", text, label)
             self.assertIn("Do not copy instruction text", text, label)
             self.assertIn("Readers never see a Gaps label", text, label)
-            self.assertIn("An English business question", text, label)
-            self.assertIn("A Korean question", text, label)
-            self.assertIn("won sign", text, label)
+            self.assertIn("start Slide 1's title with the one verdict word", text, label)
+            self.assertIn("Do not put a slash between verdicts.", text, label)
             for item in banned:
                 self.assertNotIn(item, text, f"{label}: {item}")
-        for relative in ("SKILL.md", "references/output-formats.md"):
-            self.assertNotIn("Gaps:", self.read_doc(relative), relative)
+        for relative in ("SKILL.md", "references/output-formats.md", "references/lay-path.md"):
+            text = self.read_doc(relative)
+            self.assertNotIn("Gaps:", text, relative)
+            self.assertNotIn("[핵심 수치 2개]", text, relative)
+            self.assertNotIn("그 수치가 있는 기록이나 담당자에게 확인하세요.", text, relative)
+            self.assertNotIn("진행/중단", text, relative)
 
     def test_hold_title_names_this_decision_not_a_cafe_sample(self) -> None:
         for relative in ("SKILL.md", "references/output-formats.md", "references/lay-path.md"):
@@ -1676,6 +1683,8 @@ class DocumentationTests(unittest.TestCase):
             self.assertIn("No report and no deck.", text)
         self.assertIn("career direction", skill)
         self.assertIn("A company training program is a business question and stays in scope.", skill)
+        self.assertIn("a team, coaching, or training is in scope", skill)
+        self.assertIn("says ok or approve", skill)
         self.assertIn("No interview, format menu, business verdict, frameworks or state.", skill)
         self.assertIn("outline approval menu", skill)
         self.assertIn("outline approval menu", formats)
@@ -1691,6 +1700,8 @@ class DocumentationTests(unittest.TestCase):
             self.assertIn("The deck carries the report's verdict", text, relative)
             self.assertIn("Do not preview the deck", text, relative)
             self.assertIn("say each point once", text, relative)
+            self.assertIn("Show the calculation for any number you compute.", text, relative)
+            self.assertIn("On a later turn, start again at Slide 1", self.read_doc("SKILL.md"))
 
 
 if __name__ == "__main__":

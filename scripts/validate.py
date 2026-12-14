@@ -289,17 +289,19 @@ OUTPUT_FORMAT_MARKERS = (
     "If the user already named a format (written report or slide deck), never ask the format question again",
     "not enough data",
     "exact same verdict",
-    "Hold — verify [2 key numbers] before deciding",
-    "보류 — [핵심 수치 2개] 확인 후 결정",
+    "language of the user's latest message",
+    "start Slide 1's title with the one verdict word",
+    "Do not put a slash between verdicts.",
+    "Show the calculation for any number you compute.",
     "Do not open",
     "하지 마라",
     "열지 마라",
     "800만 원",
     "Do not copy instruction text",
     "Readers never see a Gaps label",
-    "An English business question",
-    "A Korean question",
-    "won sign",
+    "An English message gets an English report and an English deck.",
+    "A Korean message gets a Korean report and a Korean deck.",
+    "currency symbol only if the user wrote one",
     "Do not print `strategy_state`",
     "`analysis proposal:` is not a source",
     "write Slide 1 through Slide N in that reply",
@@ -338,8 +340,10 @@ SKILL_FORMAT_MARKERS = (
     "Precedence: named-format, immediate-answer, and lay-person path rules override the generic output and `strategy_state` defaults.",
     "100 source-derived cards remain the only analytical method",
     "exact same verdict",
-    "Hold — verify [2 key numbers] before deciding",
-    "보류 — [핵심 수치 2개] 확인 후 결정",
+    "language of the user's latest message",
+    "start Slide 1's title with the one verdict word",
+    "Do not put a slash between verdicts.",
+    "Show the calculation for any number you compute.",
     "Do not open",
     "하지 마라",
     "열지 마라",
@@ -356,9 +360,9 @@ SKILL_FORMAT_MARKERS = (
     "go/no-go threshold (decision boundary)",
     "Do not copy instruction text",
     "Readers never see a Gaps label",
-    "An English business question",
-    "A Korean question",
-    "won sign",
+    "An English message gets an English report and an English deck.",
+    "A Korean message gets a Korean report and a Korean deck.",
+    "currency symbol only if the user wrote one",
     "Do not print `strategy_state`",
     "`analysis proposal:` is not a source",
     "Should I change jobs?",
@@ -549,9 +553,20 @@ def validate() -> list[str]:
         for app, anchor in TOOL_SELECTOR:
             if f"- [{app}](docs/installation.md#{anchor})" not in bookmark_intro:
                 errors.append(f"README.ko.md missing top tool selector: {app}")
-    hold = re.search(r"`(보류 — [^`\n]+ 확인 후 결정)`", skill_text)
-    if not hold or hold[1] not in formats or hold[1] not in korean:
-        errors.append("Hold example must match the skill, first slide and Korean README")
+    copyable = (
+        "[핵심 수치 2개]",
+        "그 수치가 있는 기록이나 담당자에게 확인하세요.",
+        "Hold — verify [2 key numbers] before deciding",
+        "진행/중단",
+    )
+    for path, body in (
+        (SKILL, skill_text),
+        (OUTPUT_FORMATS, formats),
+        (LAY_PATH, read(LAY_PATH)),
+    ):
+        for sample in copyable:
+            if sample in body:
+                errors.append(f"copyable sample in {path.relative_to(ROOT)}: {sample}")
     notice = read(NOTICE)
     require_markers(notice, NOTICE_MARKERS, "NOTICE", errors)
     license_text = read(LICENSE)
@@ -583,6 +598,8 @@ def validate() -> list[str]:
         "No report and no deck.",
         "Should I change jobs?",
         "A company training program is a business question and stays in scope.",
+        "a team, coaching, or training",
+        "says ok or approve",
         "outline approval menu",
         "Do not print `strategy_state`",
     ):

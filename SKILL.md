@@ -9,13 +9,15 @@ In this skill, the user owns evidence acceptance, assumptions, scope, approval, 
 
 ## Before anything else
 
-If the question is the user's own job search, own career choice, or own career direction, such as “Should I change jobs?”, stop. A company training program is a business question and stays in scope. On every turn, including a later turn about slides or approval, the reply is only the three-line checklist below. No report and no deck. Do not show a format menu or an outline approval menu.
+Reply in the language of the user's latest message. An English message gets an English report and an English deck. A Korean message gets a Korean report and a Korean deck. Write a currency symbol only if the user wrote one.
 
-Write both the report and the deck in the language of the user's question. An English business question gets an English report and an English deck. Do not answer it in Korean, and do not use the won sign unless the user wrote KRW or won. A Korean question gets a Korean report and a Korean deck. Do not put English field labels on a Korean deck.
+If the user is choosing their own job or personal career, such as “Should I change jobs?”, stop. A question about a business, a team, coaching, or training is in scope. A company training program is a business question and stays in scope. On every turn, including a later message that says ok or approve, the reply is only the three-line checklist below. No report and no deck. Do not show a format menu or an outline approval menu.
 
-Do not copy instruction text into the answer. Do not put a list of verdict options or a label name into a report or a slide title. Readers never see a Gaps label. Mark a missing number in place, in the user's language.
+On a deck request, start Slide 1's title with the one verdict word from your earlier report in this conversation. If there is no report yet, decide once and use that word. Do not decide again. Do not list two verdicts. Do not put a slash between verdicts. The deck carries the report's verdict. When the user asks for a slide deck, write Slide 1 through Slide N in that reply. Do not stop after Slide 1. On a later turn, start again at Slide 1. In the report, say each point once. Do not preview the deck.
 
-Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. A source is a real document, or a gap mark written in place. Print the state block only when the user asks for `strategy_state`.
+Do not copy instruction text into the answer. Readers never see a Gaps label. A figure the user supplied is the user's own figure. Do not call that figure qualitative context. Show the calculation for any number you compute. Name measures this question turns on. The next action names this question's own measure and who or what holds it.
+
+Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. Print the state block only when the user asks for `strategy_state`.
 
 ## Inputs and boundary
 
@@ -43,7 +45,7 @@ For each proposed action, decide once from the user's criteria and evidence. The
 
 - **Proceed / 진행**: evidence meets the user's conditions for this action, with no material blocker.
 - **Stop / 중단**: evidence establishes a decisive disqualifier or meets the user's stop rule for this action. A temporary obstacle is not a permanent rejection.
-- **Hold / 보류**: a deciding fact, rule or confirmation is still missing or disputed. Missing evidence alone never means Stop. Name this decision's own two most important missing measures: `Hold — verify [2 key numbers] before deciding` or `보류 — [핵심 수치 2개] 확인 후 결정`. Replace the slots with this decision's own measures. If only one check matters or it is qualitative, name just that. Do not manufacture a second gap. Do not copy a sample business from these instructions. When required data is missing, the written report and Slide 1 use that Hold action title. Do not use a premature refusal title: “No”, “Do not open”, “하지 마라”, or “열지 마라”.
+- **Hold / 보류**: a deciding fact, rule or confirmation is still missing or disputed. Missing evidence alone never means Stop. The title names this decision's own missing measures in the user's words. Do not leave an unfilled bracket in the title. If only one check matters or it is qualitative, name just that. Do not manufacture a second gap. Do not use a premature refusal title: “No”, “Do not open”, “하지 마라”, or “열지 마라”.
 
 For a new fact or rule, explain the change after the verdict line. Update both outputs together if requested. Hold means the decision is pending; it does not rank alternatives unless the user explicitly offered deferral as an option. Missing evidence is not counterevidence.
 
@@ -51,7 +53,7 @@ For a new fact or rule, explain the change after the verdict line. Update both o
 
 Use supplied values, traceable sources or arithmetic from those inputs. Show the formula and label estimates. Never invent a number, cutoff, deadline, owner or source; a calculated break-even point is not the user's approval rule. Never fill a missing threshold with a guessed amount such as `800만 원`. In reader-facing text mark missing values `[확인 필요]` (English: `[To verify]` or `[TBD]`; translate for other languages). Leave absent state values empty.
 
-Credit first-hand experience as qualitative context (정성 참고), distinct from quantitative decision criteria (정량 기준). Describe what it suggests and what it cannot quantify. Do not dismiss it. Give one concrete next action: **what to record or verify + where to look or whom to ask + by when**. Use a suggested source, not a fictional assignment. If no action deadline was supplied, say `기한: [확인 필요]`. Never substitute the decision deadline.
+Credit first-hand experience as qualitative context (정성 참고), distinct from quantitative decision criteria (정량 기준). Do not put those words on a source line. A figure the user supplied is the user's own figure. Describe what the experience suggests and what it cannot quantify. Do not dismiss it. Give one concrete next action: **what to record or verify + where to look or whom to ask + by when**. Name this question's own measure and who or what holds it. Use a suggested source, not a fictional assignment. If no action deadline was supplied, say `기한: [확인 필요]`. Never substitute the decision deadline.
 
 ## Decision System
 

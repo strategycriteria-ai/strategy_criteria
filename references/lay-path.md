@@ -15,7 +15,7 @@ Focused mode and Expanded mode stay in your notes. In the reply, lead with plain
 - **Focused mode.** One blocked step, and only after they name that step. Emit only that stage. At most three cards.
 - **Expanded mode.** The full path, across replies. At most three cards on each reply. No total card cap.
 
-Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. The user's own job change or own career direction is out of scope, including “Should I change jobs?”. A company training program is a business question and stays in scope. On every turn, including a later approval turn, stop and send only these three lines in the user's language. Do not show an outline approval menu. No report and no deck.
+Follow [SKILL.md](../SKILL.md) for scope, timing and verdicts. The user's own job change or own career direction is out of scope, including “Should I change jobs?”. A question about a business, a team, coaching, or training is in scope. A company training program is a business question and stays in scope. On every turn, including a later message that says ok or approve, stop and send only these three lines in the user's language. Do not show an outline approval menu. No report and no deck.
 
 1. What would make this choice worth it to you?
 2. Which two facts would change that answer, and where can you check them?
@@ -52,7 +52,7 @@ Use the same verdict and deciding condition on every surface. Name the uncertain
 
 ## Field observations
 
-Take the person's own experience seriously and attribute it to them. Label it qualitative context (정성 참고), distinct from a quantitative decision criterion (정량 기준). Do not dismiss it. For example, “골목에서 차를 세우기 어려웠다는 경험은 배송이 늦어질 수 있는 이유를 보여 줍니다. 얼마나 자주, 얼마나 늦는지는 배송 기록으로 확인해야 합니다.” That observation can guide the next check; it is not a measured delay, rate or rejection rule. A relevant check is to compare actual and promised arrival times for that alley in the dispatch log. Do not infer the whole route from one alley.
+Take the person's own experience seriously and attribute it to them. Label it qualitative context (정성 참고), distinct from a quantitative decision criterion (정량 기준). Do not put those words on a source line. A figure the user supplied is the user's own figure. Do not dismiss it. For example, “골목에서 차를 세우기 어려웠다는 경험은 배송이 늦어질 수 있는 이유를 보여 줍니다. 얼마나 자주, 얼마나 늦는지는 배송 기록으로 확인해야 합니다.” That observation can guide the next check; it is not a measured delay, rate or rejection rule. A relevant check is to compare actual and promised arrival times for that alley in the dispatch log. Do not infer the whole route from one alley.
 
 ## Pick cards
 

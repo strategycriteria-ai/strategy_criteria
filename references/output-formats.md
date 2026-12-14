@@ -6,18 +6,20 @@ The six-stage decision system and the 100 source-derived cards stay the only ana
 
 Always answer in the user's language. Follow [SKILL.md](../SKILL.md) for timing and [the plain-language path](lay-path.md) for wording.
 
-Write both the report and the deck in the language of the user's question. An English business question gets an English report and an English deck. Do not answer it in Korean, and do not use the won sign unless the user wrote KRW or won. A Korean question gets a Korean report and a Korean deck. Do not put English field labels on a Korean deck.
+Reply in the language of the user's latest message. An English message gets an English report and an English deck. A Korean message gets a Korean report and a Korean deck. Write a currency symbol only if the user wrote one.
 
-Do not copy instruction text into the answer. Do not put a list of verdict options or a label name into a report or a slide title. Readers never see a Gaps label. Mark a missing number in place, in the user's language.
+On a deck request, start Slide 1's title with the one verdict word from the report. If there is no report yet, decide once and use that word. Do not decide again. Do not list two verdicts. Do not put a slash between verdicts. The deck carries the report's verdict.
 
-Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. A source is a real document, or a gap mark written in place. A personal career question gets only the three-line checklist in SKILL.md, on the report turn and the deck turn. Do not show an outline approval menu for that question.
+Do not copy instruction text into the answer. Readers never see a Gaps label. A figure the user supplied is the user's own figure. Show the calculation for any number you compute. Name measures this question turns on.
+
+Do not print `strategy_state`, YAML, schema field names, or `analysis proposal:` in a report or a deck. `analysis proposal:` is not a source. Never show that prefix to the reader. A personal career question gets only the three-line checklist in SKILL.md, on the report turn and the deck turn, and on a later message that says ok or approve. Do not show an outline approval menu for that question. Do not write a deck.
 
 ## One verdict, two formats
 
 For each decision, reuse one line: **verdict — condition**. The deck carries the report's verdict. The written report and the slide deck share the exact same verdict. The report opening, outline title 1 and first slide title must convey the exact same decision for the same action. In the same language copy that one verdict line verbatim, apart from slide numbering. Do not choose a different verdict when you write the slides.
 
 - Proceed / 진행: identify the satisfied condition. Stop / 중단: name the demonstrated reason that rules out this action.
-- Hold / 보류: when required data is missing, Slide 1 uses a Hold action title, `Hold — verify [2 key numbers] before deciding` or `보류 — [핵심 수치 2개] 확인 후 결정`. Replace the slots with this decision's own missing measures, not guessed values and not a sample from these instructions. For one gap, name only that check. Never turn missing data into “No”, “Do not open”, “하지 마라”, “열지 마라”, or “열지 마세요”. This title overrides the full-sentence rule.
+- Hold / 보류: when required data is missing, the title names this decision's own missing measures in the user's words. Do not leave an unfilled bracket in the title. For one gap, name only that check. Never turn missing data into “No”, “Do not open”, “하지 마라”, “열지 마라”, or “열지 마세요”. This title overrides the full-sentence rule.
 - Keep that verdict in the summary, notes and closing slide too. Do not recommend a different course just to sound decisive.
 
 ## Format selection
@@ -50,7 +52,7 @@ Start the one-page memo with the verdict line. Explain why, what would change th
 
 Use `[확인 필요]` in Korean, `[To verify]` or `[TBD]` in English, or the localized equivalent. Do not substitute `?`, zero or a plausible amount such as `800만 원`. This also applies to a date that is still 미정. Keep unsupplied state values empty. Preserve estimates as estimates with a formula and sourced inputs.
 
-Specify one check: what to obtain, where or from whom, and by when. An unset action date stays visible. Name this decision's own measure. English: “Count [the missing measure] in [the record, or ask the person who has it]. Due: [TBD].” Korean: “그 수치가 있는 기록이나 담당자에게 확인하세요. 기한: [확인 필요].” Use the same action throughout.
+Specify one check: what to obtain, where or from whom, and by when. An unset action date stays visible as a gap mark in the user's language. Name this question's own measure and who or what holds it. Do not copy a sentence from these instructions. Use the same action throughout.
 
 ### Comparison and decision conditions
 
