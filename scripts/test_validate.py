@@ -668,6 +668,11 @@ class ValidatorTests(unittest.TestCase):
             ("SKILL.md", "Missing evidence alone never means Stop."),
             ("SKILL.md", "No interview, format menu, business verdict, frameworks or state."),
             ("SKILL.md", "what to record or verify + where to look or whom to ask + by when"),
+            ("SKILL.md", "If a required figure is still missing, use Hold, not Proceed."),
+            ("SKILL.md", "Never subtract or add the same cost twice."),
+            ("references/output-formats.md", "never repeat a title"),
+            ("references/output-formats.md", "adds no new calculation"),
+            ("references/output-formats.md", "never write `analysis proposal`"),
             ("references/lay-path.md", "Do not insert assumed figures."),
             ("references/lay-path.md", "## Field observations"),
         ):

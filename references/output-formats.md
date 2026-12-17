@@ -4,7 +4,7 @@ Precedence: named-format, immediate-answer, and lay-person path rules override t
 
 The six-stage decision system and the 100 source-derived cards stay the only analysis. This page only chooses how to present artifacts that analysis already produced. It adds no card, no score, and no number. Attribution is in [NOTICE](../NOTICE). Do not import an outside renderer, brand system, or slide schema.
 
-Always answer in the user's language. Follow [SKILL.md](../SKILL.md) for timing and [the plain-language path](lay-path.md) for wording. Show internal state only if requested.
+Always answer in the user's language: the language the user asks for, otherwise the language of their latest message, including labels and menus. Follow [SKILL.md](../SKILL.md) for timing and [the plain-language path](lay-path.md) for wording. Show internal state only if requested.
 
 ## One verdict, two formats
 
@@ -34,17 +34,17 @@ Start the one-page memo with the verdict line. Explain why, what would change th
 
 ### Slide deck checklist
 
-1. Once critical clarifications are resolved, show 5–7 numbered titles for approval. Do not expand the slides until approved unless asked for the complete deck now. Do not collapse the deck to 1 slide.
-2. In the full deck, write Slide 1 through Slide N in one reply. Keep every approved slide. If evidence is missing, say what to check, not what you guess.
+1. Once critical clarifications are resolved, show 5–7 numbered titles for approval, or the number of slides the user asked for. Do not expand the slides until approved unless asked for the complete deck now. Do not collapse the deck to 1 slide.
+2. In the full deck, write Slide 1 through Slide N in one reply. Keep every approved slide. If evidence is missing, say what to check, not what you guess. Each slide has its own non-empty title and content; never repeat a title. The deck reuses the report's figures and verdict and adds no new calculation.
 3. Use a concise action title and short bullets. The first slide is the executive summary: the shared verdict, the decisive evidence or gap, what could change the answer and the next action. Use implications for later titles. A heading, question or approval choice is not a conclusion.
-4. Give attribution on each slide, even when speaker notes are omitted by request. Name the source, pick one tag for each supported claim in the user's language. English: `Speaker notes:`, `Source:`; fact, interpretation, estimate or counterevidence. Korean: `발표자 노트:`, `출처:`; 사실, 해석, 추정 or 반증. Use a brief speaker note unless asked to leave it empty. An observation is not a measured fact. A gap is not contrary evidence.
+4. Give attribution on each slide, even when speaker notes are omitted by request. Name the source, pick one tag for each supported claim in the user's language. A source is the user's own figure, a named document or the gap mark; never write `analysis proposal` or `분석 제안` on a slide. English: `Speaker notes:`, `Source:`; fact, interpretation, estimate or counterevidence. Korean: `발표자 노트:`, `출처:`; 사실, 해석, 추정 or 반증. Use a brief speaker note unless asked to leave it empty. An observation is not a measured fact. A gap is not contrary evidence.
 5. End with a single evidence note in the user's language: what the judgment rests on and what is unverified. Do not end with an internal label such as `충실도 확인:`.
 
 ### Gaps and next action
 
 Use `[확인 필요]` in Korean, `[To verify]` in English, or the localized equivalent. Do not substitute `?`, zero or a plausible amount. This also applies to a date that is still 미정. Keep unsupplied state values empty. Preserve estimates as estimates with a formula and sourced inputs.
 
-Specify one check: what to obtain, where or from whom, and by when. An unset action date stays visible. Example: “매장 계산대의 결제 내역에서 취소분을 뺀 하루 주문 수를 집계하세요. 기한: [확인 필요].” Use the same action throughout.
+Specify one check: what to obtain, where or from whom, and by when. An unset action date stays visible. Name this decision's own measure and who holds it; do not copy an example sentence. Use the same action throughout.
 
 ### Comparison and decision conditions
 

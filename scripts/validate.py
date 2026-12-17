@@ -300,6 +300,9 @@ OUTPUT_FORMAT_MARKERS = (
     "5–7",
     "If the user already named a format (written report or slide deck), never ask the format question again",
     "not enough data",
+    "never repeat a title",
+    "adds no new calculation",
+    "never write `analysis proposal`",
 )
 NOTICE_MARKERS = (
     COPYRIGHT,
@@ -326,6 +329,8 @@ SKILL_FORMAT_MARKERS = (
     "ask once",
     "Precedence: named-format, immediate-answer, and lay-person path rules override the generic output and `strategy_state` defaults.",
     "100 source-derived cards remain the only analytical method",
+    "If a required figure is still missing, use Hold, not Proceed.",
+    "Never subtract or add the same cost twice.",
 )
 ARTIFACT_SUFFIXES = {".jpeg", ".jpg", ".pdf", ".png", ".tar", ".txt", ".zip"}
 
