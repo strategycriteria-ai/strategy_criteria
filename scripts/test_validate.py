@@ -672,6 +672,7 @@ class ValidatorTests(unittest.TestCase):
             ("SKILL.md", "Never subtract or add the same cost twice."),
             ("SKILL.md", "use it without a verdict"),
             ("SKILL.md", "Keep YAML the user asked for."),
+            ("SKILL.md", "When the state is requested, use the full state schema"),
             ("references/output-formats.md", "Do not shorten the deck on your own"),
             ("references/output-formats.md", "never repeat a title"),
             ("references/output-formats.md", "adds no new calculation"),

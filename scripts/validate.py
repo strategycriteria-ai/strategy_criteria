@@ -333,6 +333,7 @@ SKILL_FORMAT_MARKERS = (
     "Never subtract or add the same cost twice.",
     "use it without a verdict",
     "Keep YAML the user asked for.",
+    "When the state is requested, use the full state schema",
 )
 ARTIFACT_SUFFIXES = {".jpeg", ".jpg", ".pdf", ".png", ".tar", ".txt", ".zip"}
 
