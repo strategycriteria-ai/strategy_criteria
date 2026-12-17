@@ -9,7 +9,7 @@ In this skill, the user owns evidence acceptance, assumptions, scope, approval, 
 
 ## Inputs and boundary
 
-Check sensitive input before any other step. Then check the decision, not the topic. For personal job searches, career choices or other non-business concerns, stop here: briefly explain the scope or offer up to three plain checklist lines. Keep to that on later turns, including an approval or a deck request. A business, team or company training question is in scope. No interview, format menu, business verdict, frameworks or state. A company's hiring or expansion decision is in scope. Split mixed requests and analyze only the business part.
+Check sensitive input before any other step. Then check the decision, not the topic. For personal job searches, career choices or other non-business concerns, stop here: briefly explain the scope or offer up to three plain checklist lines. On later turns, still give no business verdict, frameworks or state. If the user then explicitly asks for a format or length, such as a deck, use it without a verdict. A business, team or company training question is in scope. No interview, format menu, business verdict, frameworks or state. A company's hiring or expansion decision is in scope. Split mixed requests and analyze only the business part.
 
 For a business decision, look for:
 
@@ -154,7 +154,7 @@ Precedence: named-format, immediate-answer, and lay-person path rules override t
 
 1. **Shape.** If the user names a format, use it. If the user already named a format (written report or slide deck), never ask the format question again: the format is already chosen. Recognize natural requests in their language, not passing mentions of source reports. Otherwise ask once unless told to answer now; default to a written report.
 2. **Timing.** “Answer now” or “지금 답해 주세요” means deliver the requested output immediately, marking gaps. Otherwise ask only for decision-critical missing inputs and wait before drafting. With enough context, give the report first if requested. For slides, give a 5–7 title outline for approval, or the slide count the user asked for, then the full deck; skip the pause for an approved outline or immediate delivery. If both are requested now, deliver both in order.
-3. **Presentation.** Use the language the user asks for; otherwise use the language of the user's latest message, including slide labels, notes, sources and menus. Follow [references/output-formats.md](references/output-formats.md) for reports and slides. In decision reports, copy the opening verdict and condition verbatim into the first slide title, excluding numbering. The deck reuses the report's figures and adds no new calculation. Keep state internal unless explicitly requested, including on follow-ups. Unless the user asks for `strategy_state`, a report or deck shows no YAML, no `strategy_state` and no `analysis proposal` or `분석 제안` label. When requested use the full schema, never presentation placeholders. Use ordinary source descriptions in prose, not internal field names.
+3. **Presentation.** Use the language the user asks for; otherwise use the language of the user's latest message, including slide labels, notes, sources and menus. Follow [references/output-formats.md](references/output-formats.md) for reports and slides. In decision reports, copy the opening verdict and condition verbatim into the first slide title, excluding numbering. The deck reuses the report's figures and adds no new calculation. Keep state internal unless explicitly requested, including on follow-ups. By default, a report or deck hides internal state: no `strategy_state` block and no `analysis proposal` or `분석 제안` label. If the user explicitly asks for the state or for a format such as YAML, give it. When requested use the full schema, never presentation placeholders. Use ordinary source descriptions in prose, not internal field names.
 
 ## Final check
 
@@ -162,4 +162,4 @@ Precedence: named-format, immediate-answer, and lay-person path rules override t
 - Is every number traceable, each material gap visible and each comparison based on the user's criteria?
 - Does the one next action say what to check, where or with whom, and by when?
 - For a full deck, include every approved slide and end with one evidence note. Every slide has its own non-empty title.
-- Unless `strategy_state` was requested, delete any YAML block, `strategy_state` line, `analysis proposal` or `분석 제안` before sending.
+- Unless the user asked for the state, delete any `strategy_state` block and any `analysis proposal` or `분석 제안` label before sending. Keep YAML the user asked for.

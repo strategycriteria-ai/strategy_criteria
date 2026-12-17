@@ -296,7 +296,7 @@ OUTPUT_FORMAT_MARKERS = (
     "Pick one tag",
     "미정",
     "Never copy template text",
-    "Do not collapse the deck to 1 slide.",
+    "Do not shorten the deck on your own",
     "5–7",
     "If the user already named a format (written report or slide deck), never ask the format question again",
     "not enough data",
@@ -331,6 +331,8 @@ SKILL_FORMAT_MARKERS = (
     "100 source-derived cards remain the only analytical method",
     "If a required figure is still missing, use Hold, not Proceed.",
     "Never subtract or add the same cost twice.",
+    "use it without a verdict",
+    "Keep YAML the user asked for.",
 )
 ARTIFACT_SUFFIXES = {".jpeg", ".jpg", ".pdf", ".png", ".tar", ".txt", ".zip"}
 
