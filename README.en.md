@@ -1,38 +1,73 @@
-# Strategy Is Criteria
+# <a name="strategy-is-criteria"></a>![Strategy Is Criteria](docs/images/logo.svg)
 
 [한국어](README.md) | [English](README.en.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-**Strategy Is Criteria helps you make a business decision with your AI agent.** Describe the choice and your constraints. The agent picks from 100 methods and explains its recommendation, what could change it and what to check next.
+**Should we increase next month’s ad budget?** Give your AI agent the figures and the rule your team uses to decide. Strategy Is Criteria picks from 100 methods and turns the analysis into **a one-page report for your manager** or **five PowerPoint slides for an executive meeting**.
 
 [Install the skill](#supported-agents) · [More examples](#more-examples) · [About the book](#about-the-book)
 
-**Try this fictional question.** After setup, paste it into a new chat.
+![Divide ad spend by the number of first-time buyers. At 50 buyers the cost is KRW 60,000 each. At 60 it falls to KRW 50,000. Both the report and the slides recommend waiting for verification.](docs/images/report-or-slides.en.svg)
+
+**Try this fictional marketing example.** After setup, paste the question into a new chat.
 
 ```text
 Use Strategy Is Criteria.
-Should I lease a second café?
-I’ll sign only if my forecast of
-90 cups a day covers costs.
+Should we raise next month’s
+ad budget?
 
-Open 25 days a month.
-Fixed costs: KRW 6 million/month.
-Price: KRW 5,000 per cup.
-Ingredients and packaging per cup:
-KRW 2,000 or 2,500. The supplier
-will confirm the price by Friday.
-Give me a brief answer now.
+We spent KRW 3 million this month.
+We can raise the budget only if
+ad spend per first-time buyer is
+KRW 50,000 or less.
+The ads brought in 50 confirmed
+first-time buyers. We’ll check
+the payment records for 10 more
+by Friday.
+
+Write a one-page report for my
+manager with what we know now.
 ```
 
-**Sample answer · Wait for the quote before signing.**
+**Manager’s report, opening section**
 
-At 90 cups a day, the price of ingredients and packaging makes the difference.
+![The report puts the increase on hold. KRW 3 million divided by 50 first-time buyers is KRW 60,000 each. At 60 buyers it is KRW 50,000.](docs/images/outputs/report.en.png)
 
-| Cost per cup | Daily break-even | At 90/day |
-|---|---:|---:|
-| KRW 2,000 | 80 | 10 to spare |
-| KRW 2,500 | 96 | 6 short |
+<details>
+<summary>Read the report excerpt</summary>
 
-**By Friday**, get the price in writing from the supplier. At KRW 2,000, the lease meets your condition. At KRW 2,500, projected sales fall short.
+> **Hold the budget increase until all 10 payments are checked**
+
+With 50 confirmed first-time buyers, ad spend comes to **KRW 60,000** each. Only if all 10 remaining payments are first purchases will we reach 60 buyers and meet the **KRW 50,000** limit.
+
+Check each buyer’s payment history by Friday to rule out repeat purchases.
+
+</details>
+
+**Executive presentation, slide 4 of 5**
+
+To turn the report into slides, continue in the same chat:
+
+```text
+Turn the report into five slides
+for the executive meeting.
+Keep the figures and recommendation.
+Show me the titles first.
+```
+
+![Slide 4 compares scenarios. Ten more first-time buyers would meet the limit. With just nine more, the cost would be about KRW 50,847 per buyer.](docs/images/outputs/slide-4.en.png)
+
+<details>
+<summary>See all five slide titles</summary>
+
+1. **Hold the budget increase until all 10 payments are checked**
+2. We need 60 first-time buyers to meet the KRW 50,000 limit
+3. With 50 confirmed buyers, ad spend is KRW 60,000 each
+4. One repeat buyer puts us over the limit
+5. Check the 10 buyers’ payment histories by Friday
+
+</details>
+
+Approve the outline to get the content and sources for each slide. **Want slides only?** Replace the last request in the first prompt with “Write all five slides for the executive meeting now.” Tools that can create PowerPoint files can deliver a `.pptx`. Otherwise, you get slide text. Layout varies by tool.
 
 ## Before you start
 
@@ -74,25 +109,25 @@ When a fact changes, give the agent the new evidence and ask which options still
 
 ## Choose a written report or a slide deck
 
+![A one-page report and a presentation slide show the same bar chart and decision threshold.](docs/images/report-and-slides.webp)
+
 Name the format in your request. Otherwise, the agent asks once, unless you say “answer now.” The default is a report.
 
-- **Written report (Recommended)** · “Should we open a second café this quarter? Write a report with what we know now.”
+- **Written report (Recommended)** · “Should we raise next month’s ad budget? Write a report with what we know now.”
 - **Slide deck** · “Show the case for a small pilot in 5–7 slides. Start with an outline.” The agent waits for approval unless you request the full deck now.
 - **Same decision, new audience** · “Convert it into a slide deck. Keep the figures, sources and ranking.”
 
 The report and the first slide share the same verdict (**Proceed, Hold or Stop**) and condition. Missing evidence means wait, not reject. If only one check matters, the title names just that check.
 
-> **Hold — decide after checking daily paid orders and monthly fixed costs**
->
-> Paid orders per day: [To verify] · Monthly fixed costs: [To verify]
->
-> Next step: Ask the landlord for a quote separating rent from fixed monthly fees. Due: [To verify]
+If you leave out the Friday deadline, the agent flags the missing date:
+
+> Next step: Check the 10 buyers’ payment histories for previous purchases. Due: [To verify]
 
 A `.pptx` file is available only if the host can create one. [Output formats](references/output-formats.md)
 
 ## More examples
 
-Open a question to see a fictional exchange. For the café follow-up, continue the [first chat](#strategy-is-criteria).
+Open a question to see a fictional exchange.
 
 <details>
 <summary>Research before investing: Revenue grew 20%. Did sales to customers other than the largest one grow too?</summary>
@@ -118,13 +153,13 @@ I used your figures. Without the reports, I can’t verify the filing dates or t
 </details>
 
 <details>
-<summary>Second café: what changes with Friday’s quote?</summary>
+<summary>Second café: would 90 cups a day cover costs?</summary>
 
-> The supplier confirmed on Friday that ingredients and packaging cost KRW 2,500 per cup. Everything else stays the same. At 90 cups a day, how much would we be short each month? Answer now.
+> We open 25 days a month and pay KRW 6 million in fixed costs. Each cup sells for KRW 5,000 and costs KRW 2,500 in ingredients and packaging. At 90 cups a day, how much would we be short each month? Answer now.
 
 **You’d be KRW 375,000 short each month.** Each cup leaves KRW 2,500. Over 25 days, sales of 90 cups a day contribute KRW 5,625,000 toward KRW 6 million in fixed costs.
 
-**Break-even analysis (F077)** now gives one answer: 96 cups a day. The shortfall is 6 cups × KRW 2,500 × 25 days = KRW 375,000 per month.
+**Break-even analysis (F077)** gives a daily target of 96 cups a day. The shortfall is 6 cups × KRW 2,500 × 25 days = KRW 375,000 per month.
 
 </details>
 
@@ -190,7 +225,7 @@ OpenClaw · `openclaw skills check` · [Custom `OPENCLAW_STATE_DIR`](docs/instal
 
 In *CRITERIA: 비즈니스 판단의 기준* (Korean for “Criteria for business decisions”), Joonmo Park and Eungang Choi introduce 100 ways to analyze a business decision. Strategy Is Criteria picks a method that fits your question and puts it to work with your numbers.
 
-Take the [second café example](#strategy-is-criteria). Will 90 cups a day cover costs? At KRW 2,000 per cup in ingredients and packaging, the café breaks even at 80 cups. At KRW 2,500, it needs 96. The sales forecast hasn’t changed, but the supplier’s quote can change the decision.
+In the [ad budget example](#strategy-is-criteria), the decision depends on how many first-time buyers the campaign brought in. In the [market entry example](#quick-start), the question is whether a partner can start on time. The book explains how to choose a method for each kind of question.
 
 You can use the entire skill without buying the book.
 

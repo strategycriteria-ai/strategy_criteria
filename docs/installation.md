@@ -220,7 +220,7 @@ See [Hermes Agent Skills](https://hermes-agent.nousresearch.com/docs/user-guide/
 
 ### Grok Bot
 
-1. In a direct chat with your Bot, [attach the file](https://docs.grok.com/grok-bot/files-and-results). Run the [file check](#chat-file), then paste the [café question and figures](../README.en.md#strategy-is-criteria).
+1. In a direct chat with your Bot, [attach the file](https://docs.grok.com/grok-bot/files-and-results). Run the [file check](#chat-file), then paste the [ad budget question and figures](../README.en.md#strategy-is-criteria).
 2. If the process works, you can ask: “Save this analysis workflow as a private skill called `strategy-is-criteria`. When the reference file is missing, ask me for it.” Skip this step for one-time use.
 3. Ask the Bot to use `strategy-is-criteria` by name. A saved workflow may still need the attachment. If the Bot can’t find the skill, look under **Connect apps → connected count → Private skills**. Private skills can be available to your other Bots. See [Grok Bot skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations).
 

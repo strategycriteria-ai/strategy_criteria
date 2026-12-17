@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="552" viewBox="0 0 720 552" lang="ko" role="img" aria-labelledby="report-or-slides-ko-title report-or-slides-ko-desc" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <title id="report-or-slides-ko-title">다음 달 광고비를 늘려도 될까요?</title>
+  <desc id="report-or-slides-ko-desc">이번 달 광고비 300만 원 · 증액 기준은 첫 결제 고객 1명당 5만 원 이하입니다. · 현재 확인된 50명 · 6만 원 · 10명 모두 첫 결제라면 · 5만 원 · 증액 보류 · 금요일까지 10명의 첫 결제 여부를 확인합니다. · 팀장용 보고서 · 1쪽 · 임원회의용 PPT · 5장</desc>
+  <defs>
+    <marker id="report-or-slides-ko-tip" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#752337" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="720" height="552" fill="#faf9f6"/>
+  <rect x="36" y="28" width="8" height="24" fill="#752337"/>
+  <text x="56" y="48" font-size="23" font-weight="700" fill="#752337" text-anchor="start">이번 달 광고비 300만 원</text>
+  <text x="36" y="100" font-size="36" font-weight="700" fill="#20201f" text-anchor="start">다음 달 광고비를 늘려도 될까요?</text>
+  <text x="36" y="140" font-size="23" font-weight="500" fill="#505655" text-anchor="start">증액 기준은 첫 결제 고객 1명당 5만 원 이하입니다.</text>
+  <path d="M36 164H684M360 184V304" stroke="#d7d3ca" stroke-width="2" fill="none"/>
+  <text x="188" y="208" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">현재 확인된 50명</text>
+  <text x="188" y="264" font-size="46" font-weight="700" fill="#20201f" text-anchor="middle">6만 원</text>
+  <text x="188" y="300" font-size="21" font-weight="500" fill="#505655" text-anchor="middle">300만 원 ÷ 50명</text>
+  <text x="532" y="208" font-size="24" font-weight="600" fill="#20201f" text-anchor="middle">10명 모두 첫 결제라면</text>
+  <text x="532" y="264" font-size="46" font-weight="700" fill="#752337" text-anchor="middle">5만 원</text>
+  <text x="532" y="300" font-size="21" font-weight="500" fill="#505655" text-anchor="middle">300만 원 ÷ 60명</text>
+  <rect x="36" y="328" width="648" height="100" rx="4" fill="#efede8"/>
+  <text x="360" y="368" font-size="30" font-weight="700" fill="#752337" text-anchor="middle">증액 보류</text>
+  <text x="360" y="404" font-size="23" font-weight="500" fill="#20201f" text-anchor="middle">금요일까지 10명의 첫 결제 여부를 확인합니다.</text>
+  <g fill="none" stroke="#752337" stroke-width="2.5">
+    <path d="M360 428V444"/>
+    <path d="M360 444H188V468" marker-end="url(#report-or-slides-ko-tip)"/>
+    <path d="M360 444H532V468" marker-end="url(#report-or-slides-ko-tip)"/>
+  </g>
+  <text x="188" y="504" font-size="26" font-weight="700" fill="#20201f" text-anchor="middle">팀장용 보고서</text>
+  <text x="188" y="536" font-size="22" font-weight="600" fill="#505655" text-anchor="middle">1쪽</text>
+  <text x="532" y="504" font-size="26" font-weight="700" fill="#20201f" text-anchor="middle">임원회의용 PPT</text>
+  <text x="532" y="536" font-size="22" font-weight="600" fill="#505655" text-anchor="middle">5장</text>
+</svg>

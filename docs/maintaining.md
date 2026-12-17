@@ -119,11 +119,13 @@ When documentation changes:
 
 `README.md` is the Korean landing page and the source for `README.en.md`, `README.zh-CN.md`, `README.es.md`, and `README.fr.md`. Translate by meaning, with natural rhythm in each language; do not translate line by line.
 
-`README.ko.md` is a short link for people who bookmarked the previous Korean page. Keep Korean first in all five language selectors. Open each guide with a copyable café question, an answer comparing 80 and 96 cups to expected sales of 90, and the Friday quote check. Put setup instructions after the example, with a link near the top.
+All five pages share the [wordmark](images/logo.svg) and the [report and slide illustration](images/report-and-slides.webp). Keep the `strategy-is-criteria` anchor on the title so older links still work. Use the project name as the logo’s alt text and describe the illustration in each page’s language.
+
+`README.ko.md` is a short link for people who bookmarked the previous Korean page. Keep Korean first in all five language selectors. Open with the ad budget example. Keep the copyable request, one-page report and five-slide outline consistent. KRW 3 million divided by 50 first-time buyers gives KRW 60,000 per buyer. All 10 pending payments must be first purchases to meet the KRW 50,000 limit. Check them by Friday. Put setup instructions after the example, with a link near the top.
 
 Keep the book introduction and MIT license section in every language. Keep the language selector reciprocal and preserve commands, code blocks, paths, filenames, product names, tool IDs, URLs, and the source checksum exactly. Run the validator and unit suite, then review each language as prose; structural parity cannot judge fluency.
 
-Keep the framework selector and both Harborlight replies in [docs/images](images/). Each README uses its own language suffix (`en`, `ko`, `zh-CN`, `es`, or `fr`). Update the SVG labels, title, description, and Markdown alt text together. Check the images at phone and desktop widths.
+Keep the report-or-slides diagram, the framework selector and both Harborlight replies in [docs/images](images/). Each README uses its own language suffix (`en`, `ko`, `zh-CN`, `es`, or `fr`). Update the SVG labels, title, description, and Markdown alt text together. Keep only the report excerpt and the comparison on slide 4 as `outputs/report.<lang>.png` and `outputs/slide-4.<lang>.png` under that directory. Capture the rendered examples without private information or app controls. Check the images at phone and desktop widths.
 
 The selector illustrates three alternatives from [the decision frameworks](../references/domain-6-problem-decision.md), not a required sequence. In [Harborlight](use-case-market-entry.md), the first review uses F090. The second checks new evidence against the existing deadline without adding another framework.
 
@@ -141,13 +143,13 @@ git status --short --branch
 git ls-files
 ```
 
-Confirm the repository contains no manuscript or generated artifacts:
+Check tracked files for manuscripts and generated artifacts:
 
 ```bash
 git ls-files | rg '\.(pdf|txt|zip|tar|png|jpe?g)$'
 ```
 
-No match is expected. Keep the PDF, extracted text, temporary renders, caches, generated ZIPs, credentials, and raw behavioral transcripts outside version control.
+Expect only the ten localized README captures listed above. The validator rejects other PNG paths. Keep the PDF, extracted text, temporary renders, caches, generated ZIPs, credentials, and raw behavioral transcripts outside version control.
 
 After an authorized release, check the public repository:
 

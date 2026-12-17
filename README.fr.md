@@ -1,35 +1,74 @@
-# Strategy Is Criteria
+# <a name="strategy-is-criteria"></a>![Strategy Is Criteria](docs/images/logo.svg)
 
 [한국어](README.md) | [English](README.en.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-Strategy Is Criteria est une compétence pour agents IA qui vous aide à décider quoi faire et quels faits vérifier. L’agent choisit la méthode d’analyse. Après avoir [configuré votre agent](#agents-compatibles), collez cette question dans une nouvelle conversation.
+À partir d’une question métier et de vos chiffres, Strategy Is Criteria prépare **un rapport d’une page pour votre responsable** ou **un PowerPoint (PPT) de 5 diapositives pour la direction**. Vous n’avez pas à choisir la méthode d’analyse.
 
-**Question à copier (cas fictif)**
+![La même décision sur le budget publicitaire présentée dans un rapport d’une page et un diaporama de cinq pages. Les deux recommandent de vérifier les 10 paiements en attente avant toute hausse.](docs/images/report-or-slides.fr.svg)
+
+**Exemple fictif d’une équipe marketing.** [Configurez votre agent](#agents-compatibles), puis collez cette question dans une nouvelle conversation.
 
 ```text
 Utilise Strategy Is Criteria.
-Dois-je signer le bail de mon
-deuxième café ? Je ne signerai que
-si les 90 cafés prévus par jour
-suffisent à couvrir mes frais.
+Notre équipe marketing doit-elle
+augmenter le budget publicitaire
+du mois prochain ?
 
-Ouverture : 25 jours par mois.
-Frais fixes : 6 000 000 KRW par mois.
-Prix du café : 5 000 KRW.
-Ingrédients et emballage par café :
-2 000 ou 2 500 KRW. Le fournisseur
-confirmera son prix d’ici vendredi.
-Réponds brièvement dès maintenant.
+Dépense à ce jour : 3 000 000 KRW.
+On n’augmente le budget que si
+le coût par nouveau client payant
+ne dépasse pas 50 000 KRW.
+La campagne a généré 50 premiers
+paiements confirmés. On doit en
+vérifier 10 autres d’ici vendredi
+dans les relevés de paiement.
+
+Rédige dès maintenant un rapport
+d’une page pour mon responsable.
 ```
 
-**Exemple de réponse · Attendez le devis avant de signer.**
+**Extrait du rapport**
 
-| Coût par tasse | Minimum par jour | À 90 tasses |
-|---|---:|---:|
-| 2 000 KRW | 80 | +10 tasses |
-| 2 500 KRW | 96 | −6 tasses |
+![Le rapport compare le coût par nouveau client payant : 60 000 KRW pour 50 clients et 50 000 KRW pour 60.](docs/images/outputs/report.fr.png)
 
-**Vendredi**, demandez le devis au fournisseur. S’il confirme un coût de 2 000 KRW par tasse, vous pourrez à nouveau envisager de signer.
+<details>
+<summary>Lire le texte du rapport</summary>
+
+> **Attendre de connaître le nombre exact de nouveaux clients payants avant de décider**
+
+Avec 50 clients confirmés, le coût par client atteint 3 000 000 ÷ 50 = **60 000 KRW**. Pour respecter le plafond, il faut confirmer les 10 autres paiements : 3 000 000 ÷ 60 = **50 000 KRW**.
+
+**Prochaine étape :** vérifier les 10 achats dans les relevés de paiement d’ici vendredi.
+
+</details>
+
+**PowerPoint pour la direction, diapositive 4 sur 5**
+
+Si vous avez déjà le rapport, poursuivez dans la même conversation :
+
+```text
+Transforme ce rapport en 5 diapositives
+pour la direction. Garde les chiffres
+et la conclusion. Montre-moi d’abord
+les titres.
+```
+
+![Avec 9 nouveaux clients de plus, le coût par client atteint environ 50 847 KRW. Il faut en confirmer 10 pour respecter le plafond de 50 000 KRW.](docs/images/outputs/slide-4.fr.png)
+
+<details>
+<summary>Voir les cinq titres</summary>
+
+1. **Attendre de connaître le nombre exact de nouveaux clients payants avant de décider**
+2. Le coût par nouveau client payant ne doit pas dépasser 50 000 KRW
+3. Avec 50 clients confirmés, le coût atteint 60 000 KRW par client
+4. Un seul deuxième achat suffit à dépasser le plafond
+5. Les 10 achats sont à vérifier dans les relevés de paiement d’ici vendredi
+
+</details>
+
+Vous voulez seulement le PowerPoint ? Terminez la première demande par « Rédige dès maintenant les 5 diapositives complètes pour la direction. »
+
+Par défaut, l’agent propose un plan de 5 à 7 diapositives. Une fois le plan validé, il rédige les titres et les points clés, puis indique les sources. Vous recevez un fichier `.pptx` si l’outil permet de le créer, sinon le texte des diapositives. La mise en page dépend de l’outil.
 
 [Installation et agents compatibles](#agents-compatibles) · [Essayer l’exemple](#démarrage-rapide) · [Autres exemples](#autres-exemples) · [Le livre](#le-livre)
 
@@ -75,29 +114,17 @@ Si vous avez de nouvelles informations, ajoutez-les à la conversation et demand
 
 ## Choisir entre un rapport écrit et un diaporama
 
-Si vous ne précisez pas le format, l’agent vous pose la question une seule fois, sauf si vous ajoutez « Réponds dès maintenant ». Dans ce cas, vous recevez directement un rapport d’une page.
+![Un rapport d’une page et une diapositive reprennent le même graphique et le même seuil de décision.](docs/images/report-and-slides.webp)
 
-- **Rapport.** « Faut-il ouvrir un deuxième magasin ce trimestre ? Réponds dès maintenant sous forme de rapport écrit. Précise ce qui pourrait changer ta recommandation et ce qu’il faut vérifier en premier. »
-- **Diaporama.** « Prépare un diaporama pour expliquer à l’équipe s’il vaut la peine d’ouvrir un deuxième magasin ce trimestre. »
-- **Changement de format.** « Transforme le rapport précédent en diaporama. Garde la même recommandation et les conditions dont elle dépend. »
+Si vous ne précisez pas le format, l’agent vous pose la question une seule fois. Avec « Réponds dès maintenant » sans autre précision, vous obtenez un rapport d’une page. Pour passer au diaporama, demandez : « Transforme le rapport en diapositives en gardant les chiffres, les sources et la recommandation. »
 
-Pour un diaporama, l’agent propose d’abord les titres de 5 à 7 diapositives et attend votre accord. Si vous ajoutez « Réponds dès maintenant », il rédige toutes les diapositives en une seule réponse. Vous pouvez obtenir un fichier `.pptx` uniquement si votre application permet d’en créer un.
-
-L’agent peut recommander d’**aller de l’avant**, d’**attendre** ou de **renoncer**. Le manque de données ne justifie pas à lui seul un refus. Si une seule vérification suffit pour trancher, l’agent s’en tient à celle-ci.
-
-**Deuxième magasin · Même recommandation dans le rapport et sur la première diapositive**
-
-> **Attendre.** Décidez après avoir vérifié le nombre de commandes payées par jour et le montant des charges fixes mensuelles.
->
-> Commandes payées par jour : `[À vérifier]`. Charges fixes mensuelles : `[À vérifier]`.
->
-> **Prochaine étape.** Demandez au propriétaire un devis qui distingue le loyer des charges fixes mensuelles. Échéance : [À vérifier].
+L’agent peut recommander d’**aller de l’avant**, d’**attendre** ou de **renoncer**. Il signale les chiffres incertains par `[À vérifier]`. Le manque de données ne justifie pas à lui seul un refus.
 
 [Détail des formats](references/output-formats.md)
 
 ## Autres exemples
 
-Ces trois cas sont fictifs. Cliquez sur la question qui vous intéresse. Pour le café, reprenez la conversation du [premier exemple](#strategy-is-criteria).
+Ces trois cas sont fictifs. Cliquez sur la question qui vous intéresse.
 
 <details>
 <summary>Avant d’investir : le chiffre d’affaires a augmenté de 20 %. Qu’en est-il si on exclut le premier client ?</summary>
@@ -125,9 +152,9 @@ Ces trois cas sont fictifs. Cliquez sur la question qui vous intéresse. Pour le
 </details>
 
 <details>
-<summary>Deuxième café : que change le devis reçu vendredi ?</summary>
+<summary>À 90 cafés par jour, combien me manquera-t-il chaque mois pour couvrir mes frais ?</summary>
 
-> Le fournisseur m’a confirmé vendredi que les ingrédients et l’emballage coûtent 2 500 KRW par tasse. Le reste ne change pas. Si je vends 90 cafés par jour, combien me manquera-t-il par mois pour couvrir mes frais ? Réponds maintenant.
+> Je compte ouvrir un deuxième café et vendre 90 tasses par jour, 25 jours par mois. Chaque tasse se vend 5 000 KRW. Le fournisseur confirme que les ingrédients et l’emballage coûtent 2 500 KRW par tasse. Mes charges fixes s’élèvent à 6 000 000 KRW par mois. Combien me manquera-t-il chaque mois pour couvrir mes frais ? Réponds maintenant.
 
 **Il vous manquera 375 000 KRW par mois.** Il reste 2 500 KRW par tasse. À 90 cafés par jour pendant 25 jours, cela représente 5 625 000 KRW pour couvrir 6 000 000 KRW de frais fixes.
 
@@ -201,7 +228,7 @@ OpenClaw · `openclaw skills check` · [Configurer `OPENCLAW_STATE_DIR`](docs/in
 
 Dans *CRITERIA: 비즈니스 판단의 기준* (« Les critères de décision en entreprise »), Joonmo Park et Eungang Choi présentent les 100 méthodes d’analyse qu’utilise Strategy Is Criteria. Vous pouvez utiliser l’outil sans acheter le livre.
 
-Dans l’[exemple du café](#strategy-is-criteria), l’une de ces méthodes, le calcul du seuil de rentabilité, permet de savoir si vendre 90 tasses par jour suffit. À 2 000 KRW de coût variable par tasse, vous couvrez vos frais dès 80 tasses par jour. Si ce coût passe à 2 500 KRW, il faut en vendre 96. Les 90 tasses prévues ne suffisent plus.
+Dans l’[exemple de la campagne](#strategy-is-criteria), combien de clients doivent effectuer un premier achat pour respecter le plafond de dépenses ? Il en faut 60. On en a confirmé 50. Si un seul des 10 autres achats n’est pas un premier achat, le coût dépasse le plafond.
 
 ## Six étapes de décision et six domaines d’analyse
 

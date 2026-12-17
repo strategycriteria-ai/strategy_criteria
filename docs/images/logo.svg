@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="404" height="66" viewBox="0 0 404 66" role="img" aria-labelledby="name meaning" lang="en">
+  <title id="name">Strategy Is Criteria</title>
+  <desc id="meaning">The opening of the letter C frames an equals sign.</desc>
+  <style>
+    .ink { fill: #20201f }
+    .wine { fill: #752337 }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #faf9f6 }
+      .wine { fill: #ed9aae }
+    }
+  </style>
+  <g class="wine">
+    <path d="M51 14A27 27 0 1 0 51 52L45 46A18.5 18.5 0 1 1 45 20Z"/>
+    <path d="M29 24H58V30H29ZM29 36H58V42H29Z"/>
+  </g>
+  <text class="ink" x="77" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="40" letter-spacing="-1.2" textLength="317" lengthAdjust="spacingAndGlyphs">Strategy <tspan class="wine" font-style="italic">Is</tspan> Criteria</text>
+</svg>

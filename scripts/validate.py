@@ -17,6 +17,13 @@ README_ES = ROOT / "README.es.md"
 README_FR = ROOT / "README.fr.md"
 LOCALIZED_READMES = (README, README_EN, README_ZH_CN, README_ES, README_FR)
 LANGUAGE_TARGETS = tuple(path.name for path in LOCALIZED_READMES)
+README_TITLE = '# <a name="strategy-is-criteria"></a>![Strategy Is Criteria](docs/images/logo.svg)'
+README_LANGUAGES = {path: path.stem.partition(".")[2] or "ko" for path in LOCALIZED_READMES}
+PREVIEWS = {
+    lang: tuple(ROOT / "docs/images/outputs" / f"{name}.{lang}.png" for name in ("report", "slide-4"))
+    for lang in README_LANGUAGES.values()
+}
+APPROVED_PNGS = {file for pair in PREVIEWS.values() for file in pair}
 INDEX = ROOT / "references/tool-index.md"
 OUTPUT_FORMATS = ROOT / "references/output-formats.md"
 LICENSE = ROOT / "LICENSE"
@@ -147,6 +154,11 @@ DOCUMENTATION_MARKERS = {
     README: (
         "이렇게 물어보세요",
         "답변 예시",
+        "기한: [확인 필요]",
+        "어떤 형식으로 받을까요?",
+        "진행·보류·중단",
+        "보고서로 써 주세요",
+        "슬라이드로 써 주세요",
         "## 내 상황에 맞게 질문하기",
         "## 설치와 사용법",
         "## 책 소개",
@@ -349,6 +361,54 @@ def major_heading_levels(text: str) -> list[int]:
     return [len(match.group(1)) for match in re.finditer(r"(?m)^(#{1,2}) ", text)]
 
 
+def campaign_numbers(text: str) -> list[int]:
+    """Distinguish customer counts from grouped won amounts in the five locales."""
+    text = re.sub(r"(?<=\d)[, \u00a0\u202f](?=\d{3}(?!\d))", "", text)
+    factors = {"": 1, "만": 10_000, "万": 10_000, "million": 1_000_000}
+    return [
+        int(amount) * factors[unit.lower()]
+        for amount, unit in re.findall(r"(\d+) *(만|万|million)?", text, re.I)
+    ]
+
+
+def validate_intro(path: Path, intro: str, errors: list[str]) -> None:
+    lang = README_LANGUAGES[path]
+    blocks = fenced_blocks(intro)
+    if len(blocks) != 2 or not all(block.startswith("```text\n") for block in blocks):
+        errors.append(f"{path.name} must open with copyable report and slide prompts")
+        return
+    prompt, conversion = blocks
+    before, _, answer = intro.partition(prompt)
+    report, _, deck = answer.partition(conversion)
+    if "Strategy Is Criteria" not in prompt or not {50, 10, 3_000_000, 50_000} <= set(campaign_numbers(prompt)):
+        errors.append(f"{path.name} missing ad budget, cost limit or customer counts in question")
+    if not re.search(r"(?<!\d)5(?!\d)|\b(?:five|cinco|cinq)\b|五", conversion, re.I):
+        errors.append(f"{path.name} conversion prompt must request five slides")
+    image_re = re.compile(r"!\[([^\]\n]*)\]\(([^)\n]+)\)")
+    numbers = campaign_numbers(image_re.sub("", report))
+    costs = [value for value in numbers if value in (60_000, 50_000)]
+    if 50 not in numbers or 60 not in numbers or costs[:2] != [60_000, 50_000]:
+        errors.append(f"{path.name} missing or incorrect current and conditional campaign costs")
+    reports = re.findall(r"(?m)^> \*\*(.+)\*\*$", report)
+    slides = re.findall(r"(?m)^(\d+)\. (\S.+)$", deck)
+    if [number for number, title in slides] != ["1", "2", "3", "4", "5"]:
+        errors.append(f"{path.name} must show five numbered slide titles")
+    elif len(reports) != 1 or slides[0][1] != f"**{reports[0]}**":
+        errors.append(f"{path.name} report and first slide must show the same verdict")
+    if ".pptx" not in deck:
+        errors.append(f"{path.name} missing PowerPoint file guidance")
+
+    images = image_re.findall(before + report + deck)
+    sources = {src for alt, src in images if alt.strip()}
+    diagram = ROOT / f"docs/images/report-or-slides.{lang}.svg"
+    for image in (diagram, *PREVIEWS[lang]):
+        src = image.relative_to(ROOT).as_posix()
+        if src not in sources:
+            errors.append(f"{path.name} must embed {src} with alt text in the introduction")
+        elif not image.is_file():
+            errors.append(f"{path.name} missing intro image file: {src}")
+
+
 def frontmatter(text: str) -> dict[str, str]:
     lines = text.splitlines()
     if not lines or lines[0] != "---":
@@ -399,10 +459,11 @@ def validate() -> list[str]:
     for path in LOCALIZED_READMES:
         text = read(path)
         intro = text.split("\n## ", 1)[0]
-        if not intro.startswith("# Strategy Is Criteria\n\n[한국어](README.md) | [English](README.en.md)"):
-            errors.append(f"{path.name} must link to Korean first and English second")
-        if not re.search(r"(?ms)^```text\n.+?^```\n.*?^\|[^\n]+\|$", intro):
-            errors.append(f"{path.name} must open with a copyable question and a comparison table")
+        if not intro.startswith(README_TITLE + "\n\n[한국어](README.md) | [English](README.en.md)"):
+            errors.append(f"{path.name} must retain the logo, title anchor and Korean-first language selector")
+        if not re.search(r"!\[[^\]\n]+\]\(docs/images/report-and-slides\.webp\)", text):
+            errors.append(f"{path.name} missing report and slide illustration or localized alt text")
+        validate_intro(path, intro, errors)
         for target in LANGUAGE_TARGETS:
             if f"]({target})" not in text:
                 errors.append(f"{path.name} missing language target: {target}")
@@ -466,8 +527,8 @@ def validate() -> list[str]:
     formats = read(OUTPUT_FORMATS)
     require_markers(formats, OUTPUT_FORMAT_MARKERS, "references/output-formats.md", errors)
     hold = re.search(r"`(보류 — [^`\n]+ 확인 후 결정)`", skill_text)
-    if not hold or hold[1] not in formats or hold[1] not in korean:
-        errors.append("Hold example must match the skill, first slide and Korean README")
+    if not hold or hold[1] not in formats:
+        errors.append("Hold example must match the skill and the output format guide")
     notice = read(NOTICE)
     require_markers(notice, NOTICE_MARKERS, "NOTICE", errors)
     license_text = read(LICENSE)
@@ -644,6 +705,11 @@ def validate() -> list[str]:
 
     for path in ROOT.rglob("*"):
         if path.is_dir() or ".git" in path.parts or ".worktrees" in path.parts:
+            continue
+        if path in APPROVED_PNGS and path.resolve() == path:
+            with path.open("rb") as preview:
+                if preview.read(16) != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR":
+                    errors.append(f"invalid PNG preview: {path.relative_to(ROOT)}")
             continue
         if path.suffix.lower() in ARTIFACT_SUFFIXES:
             errors.append(f"artifact not allowed: {path.relative_to(ROOT)}")

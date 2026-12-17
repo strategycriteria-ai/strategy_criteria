@@ -562,6 +562,65 @@ class ValidatorTests(unittest.TestCase):
 
         self.assert_invalid(mutate)
 
+    def test_rejects_unapproved_screenshot_paths(self) -> None:
+        for relative in ("report.ko.png", "docs/images/outputs/slide-3.en.png", "docs/images/outputs/report.de.png"):
+            with self.subTest(relative=relative):
+                def mutate(root: Path, target: str = relative) -> None:
+                    shutil.copyfile(root / "docs/images/outputs/report.ko.png", root / target)
+
+                self.assert_invalid(mutate)
+
+    def test_rejects_non_png_in_approved_screenshot_path(self) -> None:
+        def mutate(root: Path) -> None:
+            (root / "docs/images/outputs/slide-4.es.png").write_bytes(b"not a screenshot")
+
+        self.assert_invalid(mutate)
+
+    def test_rejects_localized_intro_drift(self) -> None:
+        for filename, old, new in (
+            ("README.en.md", 'name="strategy-is-criteria"', 'name="old-title"'),
+            ("README.fr.md", "report-and-slides.webp", "outputs/report.fr.png"),
+            ("README.md", "1. **", "1. **다른 결정: "),
+            ("README.en.md", "\n4. ", "\n3. "),
+            ("README.es.md", ".pptx", ".pdf"),
+            ("README.fr.md", "report-or-slides.fr.svg", "report-or-slides.en.svg"),
+            ("README.es.md", "report.es.png", "report.fr.png"),
+            ("README.zh-CN.md", "slide-4.zh-CN.png", "slide-4.ko.png"),
+        ):
+            with self.subTest(filename=filename, marker=old):
+                def mutate(root: Path, name: str = filename, a: str = old, b: str = new) -> None:
+                    replace(root / name, a, b)
+
+                self.assert_invalid(mutate)
+
+    def test_rejects_changes_to_campaign_figures_or_missing_conversion_prompt(self) -> None:
+        for part, old, new in (
+            (1, "50", "51"),
+            (1, "10", "9"),
+            (2, "60", "59"),
+            (3, "text\n", "plain\n"),
+        ):
+            with self.subTest(part=part, old=old):
+                def mutate(root: Path, index: int = part, a: str = old, b: str = new) -> None:
+                    path = root / "README.zh-CN.md"
+                    parts = path.read_text(encoding="utf-8").split("```", 4)
+                    self.assertIn(a, parts[index])
+                    parts[index] = parts[index].replace(a, b)
+                    path.write_text("```".join(parts), encoding="utf-8")
+
+                self.assert_invalid(mutate)
+
+    def test_rejects_swapped_current_and_conditional_ad_costs(self) -> None:
+        def mutate(root: Path) -> None:
+            path = root / "README.en.md"
+            parts = path.read_text(encoding="utf-8").split("```", 4)
+            self.assertIn("60,000", parts[2])
+            self.assertIn("50,000", parts[2])
+            parts[2] = parts[2].replace("60,000", "swap").replace("50,000", "60,000").replace("swap", "50,000")
+            path.write_text("```".join(parts), encoding="utf-8")
+
+        self.assert_invalid(mutate)
+
     def test_rejects_missing_notice(self) -> None:
         self.assert_invalid(lambda root: (root / "NOTICE").unlink())
 
@@ -660,8 +719,8 @@ class ValidatorTests(unittest.TestCase):
         def mutate(root: Path) -> None:
             replace(
                 root / "README.md",
-                "어떤 형식으로 받을까요?",
-                "결과를 어떤 모양으로 받을까요?",
+                "```text\n",
+                "```text\n마케팅팀 업무입니다.\n",
             )
 
         result = self.run_validator(mutate)
@@ -889,18 +948,34 @@ class DocumentationTests(unittest.TestCase):
     def test_previous_korean_bookmark_links_home(self) -> None:
         self.assertIn("](README.md)", self.read_doc("README.ko.md"))
 
-    def test_first_answer_compares_daily_sales_to_break_even(self) -> None:
+    def test_first_report_and_five_slide_deck_use_the_same_campaign_decision(self) -> None:
         for path in LOCALIZED_READMES:
             intro = self.read_localized_readme(path).split("\n## ", 1)[0]
-            prompt, answer = intro.split("```text\n", 1)[1].split("\n```", 1)
-            self.assertIn("Strategy Is Criteria", prompt, path.name)
-            self.assertIn("90", prompt, path.name)
-            rows = [line for line in answer.splitlines() if line.startswith("| ")]
-            self.assertEqual(len(rows), 3, path.name)
-            for row, cost in ((rows[1], 2000), (rows[2], 2500)):
-                cups = 6_000_000 // (5000 - cost) // 25
-                values = re.findall(r"\d+", re.sub(r"(?<=\d)[,\s](?=\d)", "", row))
-                self.assertEqual(values, [str(cost), str(cups), str(abs(90 - cups))], path.name)
+            with self.subTest(readme=path.name):
+                self.assertEqual(intro.count("```text\n"), 2)
+                _, prompt, report_text, conversion, answer = intro.split("```", 4)
+                self.assertIn("Strategy Is Criteria", prompt)
+                self.assertRegex(conversion, r"(?i)5|five|cinco|cinq|五")
+                for count in (50, 10):
+                    self.assertRegex(prompt, rf"(?<!\d){count}(?!\d)")
+                self.assertRegex(report_text, r"(?<!\d)60(?!\d)")
+                report = re.findall(r"(?m)^> \*\*(.+)\*\*$", report_text)
+                self.assertEqual(len(report), 1)
+                slides = re.findall(r"(?m)^(\d+)\. (.+)$", answer)
+                self.assertEqual([n for n, title in slides], ["1", "2", "3", "4", "5"])
+                self.assertEqual(slides[0][1], f"**{report[0]}**")
+                self.assertIn(".pptx", answer)
+
+    def test_localized_report_and_fourth_slide_previews_in_intro(self) -> None:
+        for path in LOCALIZED_READMES:
+            lang = path.stem.partition(".")[2] or "ko"
+            intro = self.read_localized_readme(path).split("\n## ", 1)[0]
+            for sample in ("report", "slide-4"):
+                src = f"docs/images/outputs/{sample}.{lang}.png"
+                with self.subTest(readme=path.name, src=src):
+                    self.assertRegex(intro, rf"!\[[^\]\n]+\]\({re.escape(src)}\)")
+                    with (ROOT / src).open("rb") as image:
+                        self.assertEqual(image.read(8), b"\x89PNG\r\n\x1a\n")
 
     def test_readme_diagrams_match_reader_language(self) -> None:
         for path in LOCALIZED_READMES:
@@ -912,12 +987,16 @@ class DocumentationTests(unittest.TestCase):
     def assert_diagrams(self, text: str, lang: str) -> None:
         images = re.findall(r"!\[([^\]]*)\]\((docs/images/[^)]+\.svg)\)", text)
         sources = {src for _, src in images}
-        for name in ("framework-choice", "decision-flow", "harborlight"):
+        for name in ("report-or-slides", "framework-choice", "decision-flow", "harborlight"):
             self.assertIn(f"docs/images/{name}.{lang}.svg", sources)
         for alt, src in images:
             self.assertTrue(alt.strip(), src)
             svg = ET.parse(ROOT / src).getroot()
-            self.assertEqual(svg.get("lang"), lang, src)
+            if src == "docs/images/logo.svg":
+                self.assertEqual(alt, "Strategy Is Criteria")
+                self.assertEqual(svg.findtext("{*}title"), alt)
+            else:
+                self.assertEqual(svg.get("lang"), lang, src)
             for tag in ("title", "desc"):
                 self.assertTrue(svg.findtext(f"{{*}}{tag}", "").strip(), src)
 
@@ -937,7 +1016,7 @@ class DocumentationTests(unittest.TestCase):
         text = self.read_doc("README.md")
         for marker in (
             "진행·보류·중단",
-            "보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정",
+            "답변 예시",
             "기한: [확인 필요]",
             "소규모 시범",
             "## 내 상황에 맞게 질문하기",

@@ -1,34 +1,76 @@
-# Strategy Is Criteria
+# <a name="strategy-is-criteria"></a>![Strategy Is Criteria](docs/images/logo.svg)
 
 [한국어](README.md) | [English](README.en.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md)
 
-Strategy Is Criteria es una habilidad para agentes de IA que te ayuda a decidir qué hacer y qué datos comprobar. El agente elige el método de análisis. Tras [configurar tu agente](#agentes-compatibles), pega esta pregunta en un chat nuevo.
+Con una pregunta de negocio y tus cifras, Strategy Is Criteria prepara **un informe de una página para tu responsable** o **un PowerPoint (PPT) de 5 diapositivas para la dirección**. No tienes que elegir el método de análisis.
 
-**Pregunta para copiar (caso ficticio)**
+![Una misma decisión sobre el presupuesto de publicidad en dos formatos: un informe de una página y una presentación de cinco diapositivas. Ambos recomiendan verificar 10 pagos antes de aumentar el gasto.](docs/images/report-or-slides.es.svg)
+
+**Ejemplo ficticio del equipo de marketing.** [Configura tu agente](#agentes-compatibles) y pega esta pregunta en un chat nuevo.
 
 ```text
 Usa Strategy Is Criteria.
-¿Alquilo un segundo local?
-Solo firmaré si cubro los costes
-con los 90 cafés diarios que preveo.
+Somos el equipo de marketing.
+¿Aumentamos el presupuesto de
+publicidad del mes que viene?
 
-Abriré 25 días al mes. Costes fijos:
-6 000 000 KRW al mes.
-Precio por café: 5 000 KRW.
-Ingredientes y envase por café:
-2 000 o 2 500 KRW. El proveedor
-lo confirmará el viernes.
-Dame una respuesta breve ahora.
+Hemos gastado 3 000 000 KRW.
+Solo lo aumentaremos si el gasto
+por cliente nuevo que paga
+no supera los 50 000 KRW.
+Hemos confirmado que la campaña
+atrajo a 50 clientes que pagaron
+por primera vez. Quedan otros 10
+por verificar.
+Revisaremos los registros de pago
+a más tardar el viernes.
+
+Redacta ahora un informe de una
+página para mi responsable.
 ```
 
-**Respuesta de ejemplo · Espera a recibir el presupuesto antes de firmar.**
+**Extracto del informe**
 
-| Coste por café | Mínimo diario | Con 90 cafés |
-|---|---:|---:|
-| 2 000 KRW | 80 | +10 cafés |
-| 2 500 KRW | 96 | −6 cafés |
+![El informe compara el coste por cliente nuevo: 60 000 KRW con 50 clientes y 50 000 KRW con 60.](docs/images/outputs/report.es.png)
 
-**El viernes**, pide el presupuesto al proveedor. Si confirma un coste de 2 000 KRW por café, vuelve a plantearte la firma.
+<details>
+<summary>Leer el texto del informe</summary>
+
+> **Aplazar la decisión hasta confirmar cuántos clientes pagaron por primera vez**
+
+Con los 50 clientes confirmados, el coste es de 3 000 000 ÷ 50 = **60 000 KRW** por cliente. Solo si se confirman los 10 restantes se cumple el límite: 3 000 000 ÷ 60 = **50 000 KRW**.
+
+**Siguiente paso:** comprobar los 10 casos pendientes en los registros de pago a más tardar el viernes.
+
+</details>
+
+**PowerPoint para la dirección, diapositiva 4 de 5**
+
+Si ya tienes el informe, sigue en el mismo chat:
+
+```text
+Convierte el informe en 5 diapositivas
+para la dirección. Conserva las cifras
+y la conclusión. Primero enséñame
+los títulos.
+```
+
+![Con 9 clientes nuevos más, el coste sería de unos 50 847 KRW por cliente. Solo si los 10 son nuevos se cumple el límite de 50 000 KRW.](docs/images/outputs/slide-4.es.png)
+
+<details>
+<summary>Ver los cinco títulos</summary>
+
+1. **Aplazar la decisión hasta confirmar cuántos clientes pagaron por primera vez**
+2. El gasto por nuevo cliente de pago no debe superar los 50 000 KRW
+3. Con 50 clientes confirmados, el coste es de 60 000 KRW por cliente
+4. Con un solo cliente habitual, superamos el límite
+5. Hay que cotejar los 10 casos con los registros de pago a más tardar el viernes
+
+</details>
+
+¿Solo necesitas el PowerPoint? Sustituye la última petición del primer mensaje por «Prepara ahora las 5 diapositivas completas para la dirección».
+
+Por defecto, el agente propone un esquema de 5 a 7 diapositivas. Cuando lo apruebas, redacta los títulos y los puntos clave e indica las fuentes. Recibes un archivo `.pptx` si la herramienta permite crearlo; si no, recibes el texto de las diapositivas. El diseño depende de la herramienta.
 
 [Instalación y agentes compatibles](#agentes-compatibles) · [Probar el ejemplo](#inicio-rápido) · [Más ejemplos](#más-ejemplos) · [El libro](#el-libro)
 
@@ -74,29 +116,17 @@ Si recibes datos nuevos, añádelos a la misma conversación y pregunta si cambi
 
 ## Elige entre un informe escrito y una presentación
 
-Si no indicas el formato, el agente te pregunta una sola vez cuál prefieres, salvo que añadas «Respóndeme ahora». En ese caso, recibes directamente un informe de una página.
+![Un informe de una página y una diapositiva con el mismo gráfico de barras y la misma línea de referencia.](docs/images/report-and-slides.webp)
 
-- **Informe.** «¿Nos conviene abrir un segundo local este trimestre? Respóndeme ahora con un informe escrito. Explica qué podría cambiar la recomendación y qué conviene comprobar primero».
-- **Presentación.** «Prepara una presentación para explicar al equipo si nos conviene abrir un segundo local este trimestre».
-- **Cambio de formato.** «Convierte el informe anterior en diapositivas. Mantén la recomendación y las condiciones de las que depende».
+Si no eliges formato, el agente te pregunta una sola vez. Si dices «Respóndeme ahora» sin especificar el formato, recibes un informe de una página. Para pasar del informe a una presentación, pide «Convierte el informe en diapositivas sin cambiar las cifras, las fuentes ni la recomendación».
 
-Para una presentación, el agente propone primero los títulos de 5 a 7 diapositivas y espera tu aprobación. Si añades «Respóndeme ahora», entrega la presentación completa de una vez. Solo puedes obtener un archivo `.pptx` si la aplicación que utilizas permite crearlo.
-
-La recomendación puede ser **seguir adelante**, **esperar** o **descartar la propuesta**. La falta de datos no es motivo para descartarla. Si una sola comprobación basta para decidir, el agente solo pide esa.
-
-**Segundo local · La misma recomendación en el informe y en la primera diapositiva**
-
-> **Esperar.** Decide cuando hayas comprobado cuántos pedidos se pagan al día y a cuánto ascienden los costes fijos mensuales.
->
-> Pedidos pagados al día: `[Por confirmar]`. Costes fijos mensuales: `[Por confirmar]`.
->
-> **Siguiente paso.** Pide al arrendador un presupuesto que separe el alquiler de los gastos fijos mensuales. Plazo: [Por confirmar].
+El agente puede recomendar **seguir adelante**, **esperar** o **descartar la propuesta**. Marca las cifras pendientes con `[Por confirmar]`. La falta de datos no basta para descartar una propuesta.
 
 [Detalles de los formatos](references/output-formats.md)
 
 ## Más ejemplos
 
-Los tres casos son ficticios. Despliega la pregunta que te interese. Para la cafetería, sigue en el chat del [primer ejemplo](#strategy-is-criteria).
+Los tres casos son ficticios. Despliega la pregunta que te interese.
 
 <details>
 <summary>Antes de invertir: las ventas crecieron un 20 %. ¿También crecieron si excluimos al cliente principal?</summary>
@@ -124,9 +154,9 @@ Los tres casos son ficticios. Despliega la pregunta que te interese. Para la caf
 </details>
 
 <details>
-<summary>Segunda cafetería: ¿qué cambia al llegar el presupuesto del viernes?</summary>
+<summary>¿Cuánto me faltará al mes para cubrir los costes si vendo 90 cafés al día?</summary>
 
-> El proveedor me ha confirmado este viernes que los ingredientes y el envase cuestan 2 500 KRW por café. Lo demás no cambia. Si vendo 90 cafés al día, ¿cuánto me faltará al mes para cubrir los costes? Respóndeme ahora.
+> Quiero abrir una segunda cafetería. Preveo vender 90 cafés al día durante 25 días al mes. Cada café se vende a 5 000 KRW y el proveedor confirma que los ingredientes y el envase cuestan 2 500 KRW por café. Los costes fijos mensuales son de 6 000 000 KRW. ¿Cuánto me faltará al mes para cubrir los costes? Respóndeme ahora.
 
 **Te faltarán 375 000 KRW al mes.** Cada café deja 2 500 KRW. A 90 cafés al día durante 25 días, te quedarán 5 625 000 KRW para cubrir los 6 000 000 KRW de costes fijos.
 
@@ -200,7 +230,7 @@ OpenClaw · `openclaw skills check` · [Configurar `OPENCLAW_STATE_DIR`](docs/in
 
 En *CRITERIA: 비즈니스 판단의 기준* («Criterios para tomar decisiones empresariales»), Joonmo Park y Eungang Choi presentan los 100 métodos de análisis que utiliza Strategy Is Criteria. No necesitas comprar el libro para usar la herramienta.
 
-En el [ejemplo de la cafetería](#strategy-is-criteria), uno de esos métodos, el cálculo del punto de equilibrio, permite saber si basta con vender 90 cafés al día. Con un coste variable de 2 000 KRW por café, cubres los costes a partir de 80. Si el coste sube a 2 500 KRW, necesitas vender 96 al día y los 90 previstos ya no bastan.
+En el [ejemplo de la campaña](#strategy-is-criteria), la pregunta clave es cuántos clientes deben pagar por primera vez para cumplir el límite de gasto. Hacen falta 60. Con 50 confirmados, hay que verificar los 10 restantes. Si uno no corresponde a una primera compra, el coste supera el límite.
 
 ## Seis etapas de decisión y seis áreas de análisis
 
