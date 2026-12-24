@@ -25,6 +25,8 @@ Before analysis, stop if the input includes raw personal data, trade secrets, un
 
 For each proposed action, decide once from the user's criteria and evidence. Reuse the same verdict and governing condition in the report, outline and slide 1, even when converting an earlier answer. A format change is not new evidence. Do not force a verdict on a calculation or factual lookup.
 
+Lead with the recommended action and the one condition that decides it. A recommendation is not authorization. Keep each alternative attached to its own evidence: test mandatory conditions first, then compare eligible options on the user's remaining criteria. In an approval note, retain the proposed commitment (including total cost if supplied), the strongest objection and what would change the choice.
+
 - **Proceed / 진행**: evidence meets the user's conditions for this action, with no material blocker.
 - **Stop / 중단**: evidence establishes a decisive disqualifier or meets the user's stop rule for this action. A temporary obstacle is not a permanent rejection.
 - **Hold / 보류**: a deciding fact, rule or confirmation is still missing or disputed. Missing evidence alone never means Stop. Name the two most important missing measures, e.g. `보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정`. If only one check matters or it is qualitative, name just that. Do not manufacture a second gap.
@@ -34,6 +36,8 @@ For a new fact or rule, explain the change after the verdict line. Update both o
 ## Evidence and next step
 
 Use supplied values, traceable sources or arithmetic from those inputs. Show the formula and label estimates. Never invent a number, cutoff, deadline, owner or source; a calculated break-even point is not the user's approval rule. In reader-facing text mark missing values `[확인 필요]` (English: `[To verify]`; translate for other languages). Leave absent state values empty.
+
+Show the comparison that explains the result: how far an option misses a requirement, or which part accounts for a change. Match units, periods and populations. Test thresholds before rounding; if rounding hides the difference, show it in the totals. A ratio with a zero denominator is undefined; leave it uncalculated if the denominator is unknown. Distinguish exact arithmetic from estimates and conditional results from observations.
 
 Credit first-hand experience as a qualitative observation. Describe what it suggests and what it cannot quantify. Give one concrete next action: **what to record or verify + where to look or whom to ask + by when**. Use a suggested source, not a fictional assignment. If no action deadline was supplied, say `기한: [확인 필요]`. Never substitute the decision deadline.
 
@@ -151,6 +155,8 @@ Read [references/lay-path.md](references/lay-path.md). Give the decision, what c
 ## Output format
 
 Precedence: named-format, immediate-answer, and lay-person path rules override the generic output and `strategy_state` defaults. The 100 source-derived cards remain the only analytical method.
+
+The rules below are presentation defaults. Honor the requested language, length, item count and scope of this reply without bypassing the input boundary. “Verbatim” applies only within one language. For calculation-only requests, return just the requested calculation without a verdict or extras.
 
 1. **Shape.** If the user names a format, use it. If the user already named a format (written report or slide deck), never ask the format question again: the format is already chosen. Recognize natural requests in their language, not passing mentions of source reports. Otherwise ask once unless told to answer now; default to a written report.
 2. **Timing.** “Answer now” or “지금 답해 주세요” means deliver the requested output immediately, marking gaps. Otherwise ask only for decision-critical missing inputs and wait before drafting. With enough context, give the report first if requested. For slides, give a 5–7 title outline for approval, then the full deck; skip the pause for an approved outline or immediate delivery. If both are requested now, deliver both in order.

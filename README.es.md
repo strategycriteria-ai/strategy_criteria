@@ -80,6 +80,10 @@ Las guías y los documentos de referencia enlazados están en inglés.
 
 Sigue las [instrucciones para tu agente](#agentes-compatibles) y cuéntale qué tienes que decidir, para cuándo y qué datos has podido confirmar.
 
+**Para solicitar una aprobación**, indica quién va a leer el texto y distingue los requisitos de las preferencias. «Escribe tres líneas para la responsable de compras. Entre los proveedores que entreguen en un máximo de 10 días naturales, elige el de menor coste total, con envío incluido». Facilita ambas ofertas y los plazos, indicando qué está confirmado y qué es una estimación.
+
+**Si falta la justificación**, pregunta en el mismo chat: «¿Por qué descartaste la oferta más barata? ¿Qué tendría que cambiar para volver a considerarla? Indica un documento que deba comprobar».
+
 ## ¿Cómo elige el agente el método de análisis?
 
 Primero identifica **qué podría cambiar la decisión**. De los 100 marcos de análisis, elige los que se ajustan a la pregunta y se pueden aplicar con los datos disponibles. Descarta los que no aportan información nueva.

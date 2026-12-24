@@ -78,6 +78,10 @@ Les guides et les documents de référence cités sur cette page sont en anglais
 
 Suivez les [instructions pour votre agent](#agents-compatibles), puis précisez la décision à prendre, l’échéance et les faits que vous avez pu vérifier.
 
+**Pour demander un accord**, précisez qui va lire la note et distinguez les impératifs des préférences. « Rédige trois lignes pour la responsable des achats. Parmi les fournisseurs qui peuvent livrer sous 10 jours calendaires, choisis le moins cher, livraison comprise. » Donnez les deux devis et les délais, en distinguant les engagements fermes des estimations.
+
+**Si la recommandation manque de justification**, demandez dans la même conversation : « Pourquoi avoir écarté l’offre la moins chère ? Qu’est-ce qui permettrait de la retenir à nouveau ? Indique un document à vérifier. »
+
 ## Comment l’agent choisit-il sa méthode ?
 
 L’agent cherche d’abord **ce qui pourrait changer votre décision**. Parmi les 100 cadres d’analyse, il retient ceux qui répondent à la question avec les données disponibles. Il écarte ceux qui feraient double emploi.

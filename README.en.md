@@ -73,6 +73,10 @@ Approve the outline to get the content and sources for each slide. **Want slides
 
 **Quick start** · [Choose your agent](#supported-agents), then describe the decision, the deadline and what you already know. For Grok Bot or Muse, [attach the guide](docs/installation.md#chat-file) instead of installing it.
 
+**For an approval request,** name the reader and separate requirements from preferences. “Write three lines for the purchasing manager. Among suppliers that can deliver within 10 calendar days, choose the lowest total cost including shipping.” Provide both quotes and delivery times, noting which terms are confirmed and which are estimates.
+
+**If the recommendation skips the reasoning,** ask in the same chat: “Why did you rule out the cheaper supplier? What would put it back in contention? Name one record to check.”
+
 ## How does the skill choose a framework?
 
 The skill asks **what could change the decision**. From 100 frameworks, it picks only those that fit the question, work with the available evidence and add something new.
