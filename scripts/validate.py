@@ -393,8 +393,18 @@ def validate_intro(path: Path, intro: str, errors: list[str]) -> None:
     slides = re.findall(r"(?m)^(\d+)\. (\S.+)$", deck)
     if [number for number, title in slides] != ["1", "2", "3", "4", "5"]:
         errors.append(f"{path.name} must show five numbered slide titles")
-    elif len(reports) != 1 or slides[0][1] != f"**{reports[0]}**":
-        errors.append(f"{path.name} report and first slide must show the same verdict")
+    else:
+        _, target, current, _, follow_up = (
+            campaign_numbers(title.replace("1인당", "")) for _, title in slides
+        )
+        if len(reports) != 1 or slides[0][1] != f"**{reports[0]}**":
+            errors.append(f"{path.name} report and first slide must show the same verdict")
+        if not target or set(target) - {60, 50_000}:
+            errors.append(f"{path.name} slide 2 must show the required buyer count or cost limit")
+        if sorted(current) != [50, 60_000]:
+            errors.append(f"{path.name} slide 3 must show the confirmed buyer count and current cost")
+        if follow_up != [10]:
+            errors.append(f"{path.name} slide 5 must check the pending payments")
     if ".pptx" not in deck:
         errors.append(f"{path.name} missing PowerPoint file guidance")
 

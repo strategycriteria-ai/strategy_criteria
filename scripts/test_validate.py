@@ -594,15 +594,21 @@ class ValidatorTests(unittest.TestCase):
                 self.assert_invalid(mutate)
 
     def test_rejects_changes_to_campaign_figures_or_missing_conversion_prompt(self) -> None:
-        for part, old, new in (
-            (1, "50", "51"),
-            (1, "10", "9"),
-            (2, "60", "59"),
-            (3, "text\n", "plain\n"),
+        for locale, part, old, new in (
+            ("zh-CN", 1, "50", "51"),
+            ("zh-CN", 1, "10", "9"),
+            ("zh-CN", 2, "60", "59"),
+            ("zh-CN", 3, "text\n", "plain\n"),
+            ("zh-CN", 4, "不超过 5 万韩元", "不超过 6 万韩元"),
+            ("zh-CN", 4, "50 人", "51 人"),
+            ("zh-CN", 4, "6 万韩元", "5 万韩元"),
+            ("zh-CN", 4, "这 10 人", "这 9 人"),
+            ("en", 4, "60 first-time", "59 first-time"),
+            ("en", 4, "KRW 60,000", "KRW 50,000"),
         ):
-            with self.subTest(part=part, old=old):
-                def mutate(root: Path, index: int = part, a: str = old, b: str = new) -> None:
-                    path = root / "README.zh-CN.md"
+            with self.subTest(locale=locale, part=part, old=old):
+                def mutate(root: Path, lang: str = locale, index: int = part, a: str = old, b: str = new) -> None:
+                    path = root / f"README.{lang}.md"
                     parts = path.read_text(encoding="utf-8").split("```", 4)
                     self.assertIn(a, parts[index])
                     parts[index] = parts[index].replace(a, b)
