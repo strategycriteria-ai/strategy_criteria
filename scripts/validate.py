@@ -361,14 +361,41 @@ def major_heading_levels(text: str) -> list[int]:
     return [len(match.group(1)) for match in re.finditer(r"(?m)^(#{1,2}) ", text)]
 
 
+def ungroup_digits(text: str) -> str:
+    return re.sub(r"(?<=\d)[, \u00a0\u202f](?=\d{3}(?!\d))", "", text)
+
+
 def campaign_numbers(text: str) -> list[int]:
-    """Distinguish customer counts from grouped won amounts in the five locales."""
-    text = re.sub(r"(?<=\d)[, \u00a0\u202f](?=\d{3}(?!\d))", "", text)
+    """Normalize grouped amounts and multipliers in the five locales."""
     factors = {"": 1, "만": 10_000, "万": 10_000, "million": 1_000_000}
     return [
         int(amount) * factors[unit.lower()]
-        for amount, unit in re.findall(r"(\d+) *(만|万|million)?", text, re.I)
+        for amount, unit in re.findall(r"(\d+) *(만|万|million)?", ungroup_digits(text), re.I)
     ]
+
+
+def campaign_slide_measures(title: str) -> set[tuple[str, int]]:
+    """Keep the example's buyer counts distinct from costs, even in reordered titles."""
+    measures: set[tuple[str, int]] = set()
+    text = ungroup_digits(title.replace("1인당", ""))
+    for match in re.finditer(
+        r"(?:(?:KRW|₩)\s*)?\d+(?:\s*(?:만|万|million))?(?:\s*(?:원|韩元|KRW))?", text, re.I
+    ):
+        token = match.group()
+        value = campaign_numbers(token)[0]
+        if re.search(r"KRW|₩|원|韩元", token, re.I):
+            if value != 3_000_000:  # The supplied total budget may accompany a per-buyer cost.
+                measures.add(("won", value))
+        elif re.match(
+            r"\s*(?:명|人(?!\s*(?:重复|再次)付费)|(?:confirmed\s+)?(?:first-time\s+)?"
+            r"(?:buyers|customers|payments|clients|clientes|casos|achats)\b)",
+            text[match.end():],
+            re.I,
+        ):
+            measures.add(("count", value))
+        else:
+            measures.add(("unknown", value))
+    return measures
 
 
 def validate_intro(path: Path, intro: str, errors: list[str]) -> None:
@@ -394,16 +421,21 @@ def validate_intro(path: Path, intro: str, errors: list[str]) -> None:
     if [number for number, title in slides] != ["1", "2", "3", "4", "5"]:
         errors.append(f"{path.name} must show five numbered slide titles")
     else:
-        _, target, current, _, follow_up = (
-            campaign_numbers(title.replace("1인당", "")) for _, title in slides
-        )
+        _, target, current, _, follow_up = (campaign_slide_measures(title) for _, title in slides)
         if len(reports) != 1 or slides[0][1] != f"**{reports[0]}**":
             errors.append(f"{path.name} report and first slide must show the same verdict")
-        if not target or set(target) - {60, 50_000}:
+        if not target or target - {("count", 60), ("won", 50_000)}:
             errors.append(f"{path.name} slide 2 must show the required buyer count or cost limit")
-        if sorted(current) != [50, 60_000]:
+        if current != {("count", 50), ("won", 60_000)}:
             errors.append(f"{path.name} slide 3 must show the confirmed buyer count and current cost")
-        if follow_up != [10]:
+        if re.search(
+            r"\b(?:repeat|returning) buyer\s+(?:puts|keeps|leaves)\s+(?:us|the cost)\s+"
+            r"(?:under|below|within)\s+the\s+(?:limit|cap)\b",
+            slides[3][1],
+            re.I,
+        ):
+            errors.append(f"{path.name} slide 4 reverses the effect of a repeat buyer")
+        if follow_up != {("count", 10)}:
             errors.append(f"{path.name} slide 5 must check the pending payments")
     if ".pptx" not in deck:
         errors.append(f"{path.name} missing PowerPoint file guidance")

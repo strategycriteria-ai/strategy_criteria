@@ -601,20 +601,35 @@ class ValidatorTests(unittest.TestCase):
             ("zh-CN", 3, "text\n", "plain\n"),
             ("zh-CN", 4, "不超过 5 万韩元", "不超过 6 万韩元"),
             ("zh-CN", 4, "50 人", "51 人"),
+            ("zh-CN", 4, "50 人首次付费", "50 人重复付费"),
             ("zh-CN", 4, "6 万韩元", "5 万韩元"),
             ("zh-CN", 4, "这 10 人", "这 9 人"),
             ("en", 4, "60 first-time", "59 first-time"),
             ("en", 4, "KRW 60,000", "KRW 50,000"),
+            ("en", 4, "50 confirmed buyers, ad spend is KRW 60,000", "60,000 confirmed buyers, ad spend is KRW 50"),
+            ("en", 4, "puts us over the limit", "keeps us under the limit"),
+            ("es", 4, "60 000 KRW por cliente", "60 000 USD por cliente"),
+            ("fr", 4, "Les 10 achats", "Les 10 jours"),
+            ("ko", 4, "첫 결제 고객 60명", "첫 결제 고객 60원"),
         ):
             with self.subTest(locale=locale, part=part, old=old):
                 def mutate(root: Path, lang: str = locale, index: int = part, a: str = old, b: str = new) -> None:
-                    path = root / f"README.{lang}.md"
+                    path = root / ("README.md" if lang == "ko" else f"README.{lang}.md")
                     parts = path.read_text(encoding="utf-8").split("```", 4)
                     self.assertIn(a, parts[index])
                     parts[index] = parts[index].replace(a, b)
                     path.write_text("```".join(parts), encoding="utf-8")
 
                 self.assert_invalid(mutate)
+
+    def test_allows_campaign_budget_as_context_for_current_cost(self) -> None:
+        def mutate(root: Path) -> None:
+            path = root / "README.md"
+            replace(path, "3. 현재 확인된 50명", "3. 광고비 300만 원, 현재 확인된 50명")
+            self.assertIn("3. 광고비 300만 원", path.read_text(encoding="utf-8"))
+
+        result = self.run_validator(mutate)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_rejects_swapped_current_and_conditional_ad_costs(self) -> None:
         def mutate(root: Path) -> None:
