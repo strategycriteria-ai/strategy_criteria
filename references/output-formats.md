@@ -10,7 +10,7 @@ Use the decision defaults below for decision requests only. For calculations, gi
 
 ## One verdict, two formats
 
-For each decision, reuse one short line: **verdict — direct action and binding reason**. Use one action that agrees with the verdict, not conflicting verbs. Put supporting details in the body. The report opening, outline title 1 and first slide title must convey the exact same decision for the same action. In the same language copy the line verbatim, apart from slide numbering. For slides alone, decide once before writing titles.
+For each decision, reuse one short line: **verdict — recommendation and binding reason**. State which condition is met, missing or failed without implying that anyone has granted or denied approval. Put supporting details in the body. The report opening, outline title 1 and first slide title must convey the exact same decision for the same action. In the same language copy the line verbatim, apart from slide numbering. For slides alone, decide once before writing titles.
 
 - Proceed / 진행: identify the satisfied condition. Stop / 중단: name the demonstrated reason that rules out this action.
 - Hold / 보류: use `보류 — [핵심 수치 1]와 [핵심 수치 2] 확인 후 결정`. Replace the slots with the actual missing measures, not guessed values. Example: `보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정`. For one gap, name only that check, e.g. `보류 — 입점 허가 여부 확인 후 결정`. Never turn missing data into “열지 마세요”. This title overrides the full-sentence rule.
@@ -42,11 +42,13 @@ Start a decision memo with the verdict line. In a one-page memo, show the decisi
 
 1. Once critical clarifications are resolved, show 5–7 numbered titles for approval. Do not expand the slides until approved unless asked for the complete deck now. Do not collapse the deck to 1 slide.
 2. In the full deck, write Slide 1 through Slide N in one reply. Keep every approved slide. If evidence is missing, say what to check, not what you guess.
-3. Use a concise action title and short bullets. The first slide is the executive summary: the shared verdict, the decisive evidence or gap, what could change the answer and the next action. Use implications for later titles. A heading, question or approval choice is not a conclusion.
-4. Give attribution on each slide, even when speaker notes are omitted by request. Name the source, pick one tag for each supported claim in the user's language. English: `Speaker notes:`, `Source:`; fact, interpretation, estimate or counterevidence. Korean: `발표자 노트:`, `출처:`; 사실, 해석, 추정 or 반증. Use a brief speaker note unless asked to leave it empty. An observation is not a measured fact. A gap is not contrary evidence.
+3. Use a concise action title and short bullets. The first slide is the executive summary: the shared verdict, decisive evidence or gap, what could change the answer and the next action. Later slides should demonstrate the deciding comparison or explain how to verify it, not repeat the summary. A heading, question or approval choice is not a conclusion.
+4. Give attribution on each full slide, even when speaker notes are omitted. Name the source, pick one tag for each supported claim in the user's language, and group claims by tag on the source line, not as prefixes on bullets. English: `Speaker notes:`, `Source:`; fact, interpretation, estimate or counterevidence. Korean: `발표자 노트:`, `출처:`; 사실, 해석, 추정 or 반증. Use a brief speaker note unless asked to omit it.
 5. End with a single evidence note in the user's language: what the judgment rests on and what is unverified. Do not end with an internal label such as `충실도 확인:`.
 
 ### Gaps and next action
+
+Attribute inputs to their supplier. Identify exact calculations as derived, not independently verified; results based on estimates remain estimates. An observation is not a measured fact. A gap is not contrary evidence. A proposed action is not evidence.
 
 Use `[확인 필요]` in Korean, `[To verify]` in English, or the localized equivalent. Do not substitute `?`, zero or a plausible amount. This also applies to a date that is still 미정. Keep unsupplied state values empty. Preserve estimates as estimates with a formula and sourced inputs.
 
@@ -54,7 +56,7 @@ Specify one check: what to obtain, where or from whom, and by when. An unset act
 
 ### Comparison and decision conditions
 
-When supported, show the strongest skeptic alternative, the base case and stress case. For each decision rule keep the metric, threshold, check timing and action if crossed. Never invent a cutoff, target, ranking or scenario to fill a slide.
+When supported, show the strongest skeptic alternative, the base case and stress case. For each decision rule keep the metric, threshold, check timing and action if crossed. Distinguish a pending check from a confirmed failure. Never invent a cutoff, target, ranking or scenario to fill a slide.
 
 ### Before sending
 
