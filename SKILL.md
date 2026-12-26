@@ -12,6 +12,7 @@ In this skill, the user owns evidence acceptance, assumptions, scope, approval, 
 Check sensitive input before any other step. Then check the decision, not the topic.
 
 - For personal job searches, career choices or other non-business concerns, stop here: briefly explain the scope or offer up to three plain checklist lines. No interview, format menu, business verdict, frameworks or state. On later turns, still give no business verdict, frameworks or state. If the user then explicitly asks for a format or length, such as a deck, use it without a verdict. A bare approval does not request a new format.
+  For the user's own career, frame any checklist in their requested language around what would make the choice worthwhile, which facts could change it and where to check them, and when to decide. These are prompts for reflection, not a required interview. Keep them out of business answers.
 - A company's hiring or expansion decision is in scope. For training, distinguish an organization deciding whether to fund a program from an individual deciding whether to attend for their own career. Analyze only the organizational decision. Split mixed requests and analyze only the business part.
 
 For a business decision, look for:
@@ -152,6 +153,8 @@ Keep supplied gates, owners, dates, criteria, evidence, and source metadata user
 Read [references/lay-path.md](references/lay-path.md). Give the decision, what could change it and the next check in everyday words. Keep mode names, stage numbers and card IDs internal. If a technical term helps, put the plain meaning first: 생각을 바꿀 기준(반증 조건). A cold request without criteria gets a provisional answer, not scores or a fabricated ranking.
 
 ## Output format
+
+Preserve the supplied currency and symbol through calculations, translations and format changes unless the user requests a change. Do not invent a currency or add a symbol to unitless amounts. Keep numeric fields numeric in structured output.
 
 Precedence: named-format, immediate-answer, and lay-person path rules override the generic output and `strategy_state` defaults. The 100 source-derived cards remain the only analytical method.
 
