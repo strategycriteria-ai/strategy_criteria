@@ -8,7 +8,7 @@ Always answer in the user's language: the language the user asks for, otherwise 
 
 ## One verdict, two formats
 
-For each decision, reuse one line: **verdict — condition**. The report opening, outline title 1 and first slide title must convey the exact same decision for the same action. In the same language copy the line verbatim, apart from slide numbering. For slides alone, decide once before writing titles.
+For each business decision, reuse one line: **verdict — condition**. The report opening, outline title 1 and first slide title must convey the exact same decision for the same action. In the same language copy the line verbatim, apart from slide numbering. When translating or shortening, preserve the decision, what was counted, its units and its verification status. Do not replace a stated criterion with a proxy. For slides alone, decide once before writing titles.
 
 - Proceed / 진행: identify the satisfied condition. Stop / 중단: name the demonstrated reason that rules out this action.
 - Hold / 보류: use `보류 — [핵심 수치 1]와 [핵심 수치 2] 확인 후 결정`. Replace the slots with the actual missing measures, not guessed values. Example: `보류 — 하루 유료 주문 수와 월 고정비 확인 후 결정`. For one gap, name only that check, e.g. `보류 — 입점 허가 여부 확인 후 결정`. Never turn missing data into “열지 마세요”. This title overrides the full-sentence rule.
@@ -28,7 +28,7 @@ Do not stop at “not enough data” when asked for an immediate answer. Show th
 
 ## Written report
 
-Start the one-page memo with the verdict line. Explain why, what would change the decision, and one specific next check. Include only supported analysis. For a combined request put the report before the outline or full deck, as applicable. Changing format is not a reason to redo the analysis.
+For a business decision, start the one-page memo with the verdict line. Explain why, what would change the decision, and one specific next check. Include only supported analysis. For a combined request put the report before the outline or full deck, as applicable. Changing format is not a reason to redo the analysis. For calculation-only requests give only the requested calculation. A request for YAML alone selects a format, not the internal state schema.
 
 ## Slide deck
 
